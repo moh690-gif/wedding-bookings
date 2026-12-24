@@ -393,12 +393,13 @@
     .excel-table tbody td.nowrap-cell { white-space: nowrap; }
     .excel-table tbody td.notes-cell { max-width: 130px; white-space: normal; font-size: 0.72rem; color: var(--ink-muted); }
 
-    .excel-table tbody tr.row-men { background: rgba(254, 249, 195, 0.35); }
-    .excel-table tbody tr.row-women { background: rgba(252, 231, 243, 0.45); }
-    .excel-table tbody tr.row-baby-boy { background: rgba(224, 242, 254, 0.55); }
-    .excel-table tbody tr.row-baby-girl { background: rgba(252, 231, 243, 0.55); }
-    .excel-table tbody tr.row-replace { background: rgba(243, 241, 237, 0.55); }
-    .excel-table tbody tr.row-grad { background: rgba(238, 242, 250, 0.48); }
+    /* Clean White Rows for regular bookings; ONLY Baby rows and 3+ crowd alerts are tinted */
+    .excel-table tbody tr.row-men,
+    .excel-table tbody tr.row-women,
+    .excel-table tbody tr.row-replace,
+    .excel-table tbody tr.row-grad { background: #FFFFFF; }
+    .excel-table tbody tr.row-baby-boy { background: rgba(224, 242, 254, 0.6); }
+    .excel-table tbody tr.row-baby-girl { background: rgba(252, 231, 243, 0.6); }
 
     .excel-table tbody tr.crowd-mild { background: var(--crowd-mild-bg) !important; }
     .excel-table tbody tr.crowd-mild td:first-child { box-shadow: inset -4px 0 0 #DF8A8A; }
@@ -476,12 +477,12 @@
       box-shadow: 0 4px 14px rgba(30, 27, 24, 0.04);
     }
 
-    .m-card.row-men { border-right: 4px solid #EAB308; background: rgba(254, 249, 195, 0.25); }
-    .m-card.row-women { border-right: 4px solid #EC4899; background: rgba(252, 231, 243, 0.25); }
-    .m-card.row-baby-boy { border-right: 4px solid #38BDF8; background: rgba(224, 242, 254, 0.3); }
-    .m-card.row-baby-girl { border-right: 4px solid #F472B6; background: rgba(252, 231, 243, 0.3); }
-    .m-card.row-replace { border-right: 4px solid var(--replace-accent); }
-    .m-card.row-grad { border-right: 4px solid var(--grad-accent); }
+    .m-card.row-men { border-right: 4px solid #EAB308; background: #FFFFFF; }
+    .m-card.row-women { border-right: 4px solid #EC4899; background: #FFFFFF; }
+    .m-card.row-baby-boy { border-right: 4px solid #38BDF8; background: rgba(224, 242, 254, 0.35); }
+    .m-card.row-baby-girl { border-right: 4px solid #F472B6; background: rgba(252, 231, 243, 0.35); }
+    .m-card.row-replace { border-right: 4px solid var(--replace-accent); background: #FFFFFF; }
+    .m-card.row-grad { border-right: 4px solid var(--grad-accent); background: #FFFFFF; }
     .m-card.crowd-mild { background: var(--crowd-mild-bg); border-color: var(--crowd-mild-border); border-right: 4px solid #DF8A8A; }
     .m-card.crowd-high { background: var(--crowd-high-bg); border-color: var(--crowd-high-border); border-right: 5px solid var(--danger); }
     .m-card.is-selected { box-shadow: 0 0 0 2px var(--gold); }
@@ -596,16 +597,16 @@
 
     .drawer-foot { padding: 14px 22px; border-top: 1px solid var(--line); background: #FCFBF8; display: flex; align-items: center; gap: 10px; }
 
-    /* Print Studio */
-    .studio-backdrop { position: fixed; inset: 0; background: rgba(30, 27, 24, 0.55); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 130; }
+    /* Print Studio (Fixed Fluid Layout - never overflows when font is enlarged) */
+    .studio-backdrop { position: fixed; inset: 0; background: rgba(30, 27, 24, 0.55); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 130; }
     .studio-backdrop.open { display: flex; }
 
-    .studio-modal { background: #F7F4EE; border-radius: var(--r-xl); width: 100%; max-width: 1320px; max-height: 94vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .studio-modal { background: #F7F4EE; border-radius: var(--r-xl); width: 100%; max-width: 1380px; max-height: 95vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); }
     .studio-header { background: #FFFFFF; padding: 12px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
     .studio-back-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--field-bg); color: var(--ink); font-size: 0.95rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .studio-back-btn:hover { background: #EAE2D3; }
     .studio-toolbar-toggle { display: none; }
-    .studio-toolbar { background: #FCFBF8; padding: 12px 22px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+    .studio-toolbar { background: #FCFBF8; padding: 12px 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
     .studio-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .studio-row + .studio-row { padding-top: 10px; border-top: 1px dashed var(--line); }
     .studio-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -614,22 +615,71 @@
     .color-swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.16); cursor: pointer; }
     .color-swatch.active { box-shadow: 0 0 0 2px var(--espresso); }
     .col-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line-strong); font-size: 0.76rem; cursor: pointer; }
-    .studio-canvas { padding: 18px; overflow: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-x pan-y; }
-    .print-sheet { background: #FFFFFF; border: 1px solid #DFD8CC; border-radius: 10px; padding: 22px 24px; min-width: 1020px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06); --sheet-accent: #A9833D; }
-    .sheet-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--sheet-accent); }
-    .sheet-title-edit { font-size: 1.35rem; font-weight: 700; outline: none; padding: 2px 6px; border-radius: 6px; }
-    .sheet-sub-edit { font-size: 0.86rem; color: var(--ink-muted); margin-top: 2px; outline: none; padding: 2px 6px; border-radius: 6px; }
+
+    .studio-canvas {
+      padding: 16px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      flex: 1;
+      min-height: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .print-sheet {
+      background: #FFFFFF;
+      border: 1px solid #DFD8CC;
+      border-radius: 10px;
+      padding: 18px 20px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+      --sheet-accent: #A9833D;
+      overflow: hidden;
+    }
+
+    .sheet-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--sheet-accent); }
+    .sheet-title-edit { font-size: 1.25rem; font-weight: 700; outline: none; padding: 2px 6px; border-radius: 6px; }
+    .sheet-sub-edit { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; outline: none; padding: 2px 6px; border-radius: 6px; }
     .sheet-title-edit:focus, .sheet-sub-edit:focus, .sheet-foot-edit:focus, .print-table td[contenteditable="true"]:focus { background: #FFFBEB; outline: 1.5px dashed var(--sheet-accent); }
-    .sheet-meta-right { text-align: left; font-size: 0.8rem; color: var(--ink-muted); white-space: nowrap; }
-    .print-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    .print-table th { background: var(--sheet-accent); color: #FFFFFF; font-weight: 600; text-align: right; padding: 9px 8px; border: 1px solid rgba(0, 0, 0, 0.14); white-space: nowrap; }
-    .print-table td { padding: 8px; border: 1px solid #D5CFC5; color: #1C1917; vertical-align: middle; white-space: nowrap; }
+    .sheet-meta-right { text-align: left; font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap; }
+
+    .print-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.8rem;
+    }
+
+    .print-table th {
+      background: var(--sheet-accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: right;
+      padding: 7px 5px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      white-space: normal;
+      word-break: break-word;
+      line-height: 1.25;
+    }
+
+    .print-table td {
+      padding: 6px 5px;
+      border: 1px solid #D5CFC5;
+      color: #1C1917;
+      vertical-align: middle;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.3;
+    }
+
     .print-table.striped tbody tr:nth-child(even):not(.row-tinted) { background: #FAF8F5; }
-    .row-paint-controls { display: flex; align-items: center; gap: 5px; }
-    .row-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.22); cursor: pointer; flex-shrink: 0; }
-    .row-clear-btn { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink-muted); font-size: 0.65rem; line-height: 1; display: inline-grid; place-items: center; cursor: pointer; flex-shrink: 0; }
-    .row-color-picker { width: 24px; height: 20px; padding: 1px; border: 1px solid var(--line-strong); border-radius: 6px; background: #FFFFFF; cursor: pointer; flex-shrink: 0; }
-    .sheet-footer { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #D5CFC5; display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-muted); }
+    .row-paint-controls { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .row-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.22); cursor: pointer; flex-shrink: 0; }
+    .row-clear-btn { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-strong); background: #FFFFFF; color: var(--ink-muted); font-size: 0.6rem; line-height: 1; display: inline-grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+    .row-color-picker { width: 22px; height: 18px; padding: 1px; border: 1px solid var(--line-strong); border-radius: 5px; background: #FFFFFF; cursor: pointer; flex-shrink: 0; }
+    .sheet-footer { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #D5CFC5; display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-muted); }
 
     /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(30, 27, 24, 0.45); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 150; }
@@ -704,16 +754,17 @@
       .studio-toolbar.mobile-open { display: flex; }
       .studio-label { min-width: auto; width: 100%; }
       .mobile-sheet-hint { display: block; }
-      .studio-canvas { padding: 12px; }
+      .studio-canvas { padding: 10px; overflow-x: auto; }
+      .print-sheet { min-width: 820px; }
       .mobile-fab { position: fixed; bottom: 16px; left: 14px; right: 14px; height: 50px; padding: 4px 8px 4px 18px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--espresso); color: #FFFDF8; box-shadow: 0 14px 30px rgba(30, 27, 24, 0.24); display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.92rem; cursor: pointer; z-index: 60; }
       .mobile-fab .fab-dot { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #FFFFFF; display: grid; place-items: center; }
     }
 
     @media (max-width: 480px) { .event-type-toggle { grid-template-columns: repeat(2, 1fr); } }
 
-    @page { size: A4 landscape; margin: 10mm; }
+    @page { size: A4 landscape; margin: 6mm; }
 
-    /* Full Multi-Page Print Fix (Prints all 33+ bookings across pages) */
+    /* Full Multi-Page Print Fix (No clipping + fits cleanly on 2 pages) */
     @media print {
       html, body, body.no-scroll {
         height: auto !important;
@@ -756,8 +807,20 @@
         padding: 0 !important;
         min-width: 0 !important;
         width: 100% !important;
+        max-width: 100% !important;
+        overflow: visible !important;
       }
+      .sheet-header {
+        padding-bottom: 6px !important;
+        margin-bottom: 8px !important;
+      }
+      .sheet-title-edit { font-size: 14px !important; }
+      .sheet-sub-edit, .sheet-meta-right { font-size: 10px !important; }
       .print-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        font-size: 9px !important;
+        border-collapse: collapse !important;
         page-break-inside: auto !important;
         break-inside: auto !important;
       }
@@ -768,9 +831,24 @@
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
+      .print-table th,
+      .print-table td {
+        padding: 4px 4px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        line-height: 1.25 !important;
+      }
       .print-table th, .print-table td, .print-table tr {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
+      }
+      .sheet-footer {
+        margin-top: 8px !important;
+        padding-top: 6px !important;
+        font-size: 9px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
     }
   </style>
@@ -1190,9 +1268,9 @@
               تظليل متناوب للصفوف
             </label>
             <select id="printFontSize" class="soft-input" style="width:auto; padding:5px 12px; font-size:0.78rem;">
-              <option value="0.76rem">خط مضغوط (صفحات أقل)</option>
-              <option value="0.83rem" selected>حجم خط متوازن</option>
-              <option value="0.93rem">خط كبير وواضح</option>
+              <option value="0.72rem">خط مضغوط (صفحات أقل)</option>
+              <option value="0.78rem" selected>حجم خط متوازن</option>
+              <option value="0.88rem">خط كبير وواضح</option>
             </select>
           </div>
         </div>
@@ -1285,19 +1363,19 @@
       const ALLOWED_EVENT_TYPES = ['رجالي', 'نسائي', 'مواليد', 'إحلال', 'تخرج'];
 
       const PRINT_COLUMNS = [
-        { key: 'idx', label: '#', visible: true },
-        { key: 'eventType', label: 'نوع الحفل', visible: true },
-        { key: 'clientName', label: 'اسم العميل', visible: true },
-        { key: 'clientPhone', label: 'الجوال', visible: true },
-        { key: 'hallName', label: 'الصالة / القاعة', visible: true },
-        { key: 'groomName', label: 'العريس', visible: true },
-        { key: 'brideName', label: 'العروس', visible: true },
-        { key: 'weekday', label: 'اليوم', visible: true },
-        { key: 'gregorianDate', label: 'الميلادي', visible: true },
-        { key: 'hijriDate', label: 'الهجري', visible: true },
-        { key: 'packageType', label: 'البكج', visible: true },
-        { key: 'notes', label: 'الملاحظات', visible: true },
-        { key: 'bookingStatus', label: 'الحالة', visible: true }
+        { key: 'idx', label: '#', visible: true, w: '3%' },
+        { key: 'eventType', label: 'النوع', visible: true, w: '8%' },
+        { key: 'clientName', label: 'اسم العميل', visible: true, w: '12%' },
+        { key: 'clientPhone', label: 'الجوال', visible: true, w: '9%' },
+        { key: 'hallName', label: 'القاعة', visible: true, w: '10%' },
+        { key: 'groomName', label: 'العريس', visible: true, w: '7%' },
+        { key: 'brideName', label: 'العروس', visible: true, w: '6%' },
+        { key: 'weekday', label: 'اليوم', visible: true, w: '6%' },
+        { key: 'gregorianDate', label: 'الميلادي', visible: true, w: '8%' },
+        { key: 'hijriDate', label: 'الهجري', visible: true, w: '8%' },
+        { key: 'packageType', label: 'البكج', visible: true, w: '6%' },
+        { key: 'notes', label: 'الملاحظات', visible: true, w: '11%' },
+        { key: 'bookingStatus', label: 'الحالة', visible: true, w: '6%' }
       ];
 
       const hijriNumFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
@@ -1596,14 +1674,14 @@
 
       function getEventUi(evType, babyGender = '') {
         const t = normalizeEventType(evType);
-        if (t === 'نسائي') return { type: t, rowTone: 'row-women', badgeCls: 'event-women', bg: '#FCE7F3' };
+        if (t === 'نسائي') return { type: t, rowTone: 'row-women', badgeCls: 'event-women', bg: '#FFFFFF' };
         if (t === 'مواليد') {
           if (babyGender === 'أنثى') return { type: t, rowTone: 'row-baby-girl', badgeCls: 'event-baby-girl', bg: '#FCE7F3' };
           return { type: t, rowTone: 'row-baby-boy', badgeCls: 'event-baby-boy', bg: '#E0F2FE' };
         }
-        if (t === 'إحلال') return { type: t, rowTone: 'row-replace', badgeCls: 'event-replace', bg: '#F3F1ED' };
-        if (t === 'تخرج') return { type: t, rowTone: 'row-grad', badgeCls: 'event-grad', bg: '#EEF2FA' };
-        return { type: 'رجالي', rowTone: 'row-men', badgeCls: 'event-men', bg: '#FEF9C3' };
+        if (t === 'إحلال') return { type: t, rowTone: 'row-replace', badgeCls: 'event-replace', bg: '#FFFFFF' };
+        if (t === 'تخرج') return { type: t, rowTone: 'row-grad', badgeCls: 'event-grad', bg: '#FFFFFF' };
+        return { type: 'رجالي', rowTone: 'row-men', badgeCls: 'event-men', bg: '#FFFFFF' };
       }
 
       function getEventTitleText(b) {
@@ -2123,10 +2201,10 @@
         els.printTable.classList.toggle('striped', els.stripedToggle.checked);
         els.sheetCountMeta.textContent = `إجمالي السجلات: ${studioRows.length}`;
 
-        els.printThead.innerHTML = `<tr>${visibleCols.map(c => `<th>${escapeHtml(c.label)}</th>`).join('')}<th class="no-print" style="width:136px;">تظليل الصف</th></tr>`;
+        els.printThead.innerHTML = `<tr>${visibleCols.map(c => `<th style="width:${c.w || 'auto'};">${escapeHtml(c.label)}</th>`).join('')}<th class="no-print" style="width:94px;">تظليل</th></tr>`;
         els.printTbody.innerHTML = studioRows.map((row, rIdx) => {
-          const bgStyle = row._bg ? `style="background:${row._bg};"` : '';
-          const rowClass = row._bg ? 'class="row-tinted"' : '';
+          const bgStyle = row._bg && row._bg !== '#FFFFFF' ? `style="background:${row._bg};"` : '';
+          const rowClass = row._bg && row._bg !== '#FFFFFF' ? 'class="row-tinted"' : '';
           const pickerVal = /^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF';
           return `
             <tr ${rowClass} ${bgStyle}>
@@ -2134,9 +2212,9 @@
               <td class="no-print">
                 <div class="row-paint-controls" data-row-idx="${rIdx}">
                   <input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${pickerVal}" title="اختر أي لون للصف" aria-label="اختر أي لون للصف" />
-                  <button type="button" class="row-dot" data-paint="#FEF9C3" style="background:#FEF9C3;" title="رجالي أصفر"></button>
-                  <button type="button" class="row-dot" data-paint="#FCE7F3" style="background:#FCE7F3;" title="وردي"></button>
                   <button type="button" class="row-dot" data-paint="#E0F2FE" style="background:#E0F2FE;" title="أزرق فاتح"></button>
+                  <button type="button" class="row-dot" data-paint="#FCE7F3" style="background:#FCE7F3;" title="وردي"></button>
+                  <button type="button" class="row-dot" data-paint="#FDECEC" style="background:#FDECEC;" title="أحمر تنبيه"></button>
                   <button type="button" class="row-clear-btn" data-paint="" title="بدون لون" aria-label="إزالة اللون">✕</button>
                 </div>
               </td>
