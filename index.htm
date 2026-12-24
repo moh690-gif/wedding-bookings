@@ -266,15 +266,42 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 10px 16px;
+      padding: 12px 16px;
       margin-bottom: 14px;
       border-radius: var(--r-lg);
       font-size: 0.84rem;
       font-weight: 600;
+      position: relative;
     }
     .crowd-banner.visible { display: flex; }
     .crowd-banner.mild { background: var(--crowd-mild-bg); border: 1px solid var(--crowd-mild-border); color: var(--crowd-mild-ink); }
     .crowd-banner.high { background: var(--crowd-high-bg); border: 1.5px solid var(--crowd-high-border); color: var(--crowd-high-ink); }
+
+    .crowd-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .crowd-date-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin: 2px 3px;
+    }
+
+    /* Hijri text helper so هـ stays attached to the year */
+    .hijri-val {
+      direction: rtl;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+      display: inline-block;
+    }
 
     /* Filter, Month Explorer & Selection Bar */
     .month-explorer {
@@ -393,13 +420,13 @@
     .excel-table tbody td.nowrap-cell { white-space: nowrap; }
     .excel-table tbody td.notes-cell { max-width: 130px; white-space: normal; font-size: 0.72rem; color: var(--ink-muted); }
 
-    /* Clean White Rows for regular bookings; ONLY Baby rows and 3+ crowd alerts are tinted */
+    /* All regular rows are pure white; ONLY 3+ crowd alerts tint the row red */
     .excel-table tbody tr.row-men,
     .excel-table tbody tr.row-women,
+    .excel-table tbody tr.row-baby-boy,
+    .excel-table tbody tr.row-baby-girl,
     .excel-table tbody tr.row-replace,
     .excel-table tbody tr.row-grad { background: #FFFFFF; }
-    .excel-table tbody tr.row-baby-boy { background: rgba(224, 242, 254, 0.6); }
-    .excel-table tbody tr.row-baby-girl { background: rgba(252, 231, 243, 0.6); }
 
     .excel-table tbody tr.crowd-mild { background: var(--crowd-mild-bg) !important; }
     .excel-table tbody tr.crowd-mild td:first-child { box-shadow: inset -4px 0 0 #DF8A8A; }
@@ -479,8 +506,8 @@
 
     .m-card.row-men { border-right: 4px solid #EAB308; background: #FFFFFF; }
     .m-card.row-women { border-right: 4px solid #EC4899; background: #FFFFFF; }
-    .m-card.row-baby-boy { border-right: 4px solid #38BDF8; background: rgba(224, 242, 254, 0.35); }
-    .m-card.row-baby-girl { border-right: 4px solid #F472B6; background: rgba(252, 231, 243, 0.35); }
+    .m-card.row-baby-boy { border-right: 4px solid #38BDF8; background: #FFFFFF; }
+    .m-card.row-baby-girl { border-right: 4px solid #F472B6; background: #FFFFFF; }
     .m-card.row-replace { border-right: 4px solid var(--replace-accent); background: #FFFFFF; }
     .m-card.row-grad { border-right: 4px solid var(--grad-accent); background: #FFFFFF; }
     .m-card.crowd-mild { background: var(--crowd-mild-bg); border-color: var(--crowd-mild-border); border-right: 4px solid #DF8A8A; }
@@ -491,7 +518,7 @@
     .m-couple { font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
     .m-date-strip { background: var(--field-bg); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 3px; }
     .m-date-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--ink); flex-wrap: wrap; }
-    .m-hijri-line { font-size: 0.79rem; color: var(--ink-muted); direction: ltr; text-align: right; }
+    .m-hijri-line { font-size: 0.79rem; color: var(--ink-muted); text-align: right; }
     .m-hall-line { font-size: 0.84rem; font-weight: 600; color: var(--gold-dark); margin-top: 2px; }
     .m-meta-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 0.83rem; }
     .m-lbl { font-size: 0.72rem; color: var(--ink-subtle); margin-bottom: 1px; }
@@ -540,22 +567,35 @@
     .soft-input:focus { outline: none; background: #FFFFFF; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(169, 131, 61, 0.14); }
     textarea.soft-input { min-height: 68px; resize: vertical; }
 
+    /* Professional SVG Icon Toggle Buttons for Event Type */
     .event-type-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .et-option { position: relative; }
     .et-option input { position: absolute; opacity: 0; pointer-events: none; }
     .et-option label {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 8px; border-radius: var(--r-md);
-      background: var(--field-bg); border: 1.5px solid transparent;
-      font-size: 0.84rem; font-weight: 700; color: var(--ink-muted);
-      cursor: pointer; margin-bottom: 0; transition: all var(--ease);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: var(--r-md);
+      background: var(--field-bg);
+      border: 1.5px solid transparent;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      margin-bottom: 0;
+      transition: all var(--ease);
+      min-height: 44px;
     }
+    .et-option label:hover { border-color: var(--line-strong); color: var(--ink); }
+    .et-option label svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-    .et-option input[value="رجالي"]:checked + label { background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%); color: #991B1B; border-color: #EAB308; }
-    .et-option input[value="نسائي"]:checked + label { background: var(--women-bg); color: var(--women-ink); border-color: var(--women-accent); }
-    .et-option input[value="مواليد"]:checked + label { background: var(--baby-boy-bg); color: var(--baby-boy-ink); border-color: var(--baby-boy-accent); }
-    .et-option input[value="إحلال"]:checked + label { background: var(--replace-bg); color: var(--replace-ink); border-color: var(--replace-accent); }
-    .et-option input[value="تخرج"]:checked + label { background: var(--grad-bg); color: var(--grad-ink); border-color: var(--grad-accent); }
-    .et-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .et-option input[value="رجالي"]:checked + label { background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%); color: #991B1B; border-color: #EAB308; box-shadow: 0 3px 10px rgba(234, 179, 8, 0.22); }
+    .et-option input[value="نسائي"]:checked + label { background: var(--women-bg); color: var(--women-ink); border-color: var(--women-accent); box-shadow: 0 3px 10px rgba(236, 72, 153, 0.16); }
+    .et-option input[value="مواليد"]:checked + label { background: var(--baby-boy-bg); color: var(--baby-boy-ink); border-color: var(--baby-boy-accent); box-shadow: 0 3px 10px rgba(56, 189, 248, 0.18); }
+    .et-option input[value="إحلال"]:checked + label { background: var(--replace-bg); color: var(--replace-ink); border-color: var(--replace-accent); box-shadow: 0 3px 10px rgba(140, 132, 122, 0.16); }
+    .et-option input[value="تخرج"]:checked + label { background: var(--grad-bg); color: var(--grad-ink); border-color: var(--grad-accent); box-shadow: 0 3px 10px rgba(82, 115, 184, 0.18); }
 
     .baby-gender-toggle, .grad-gender-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .baby-gender-toggle input, .grad-gender-toggle input { position: absolute; opacity: 0; pointer-events: none; }
@@ -597,7 +637,7 @@
 
     .drawer-foot { padding: 14px 22px; border-top: 1px solid var(--line); background: #FCFBF8; display: flex; align-items: center; gap: 10px; }
 
-    /* Print Studio (Fixed Fluid Layout - never overflows when font is enlarged) */
+    /* Print Studio (Centered Title + Fixed Fluid Layout) */
     .studio-backdrop { position: fixed; inset: 0; background: rgba(30, 27, 24, 0.55); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 130; }
     .studio-backdrop.open { display: flex; }
 
@@ -638,11 +678,45 @@
       overflow: hidden;
     }
 
-    .sheet-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--sheet-accent); }
-    .sheet-title-edit { font-size: 1.25rem; font-weight: 700; outline: none; padding: 2px 6px; border-radius: 6px; }
-    .sheet-sub-edit { font-size: 0.84rem; color: var(--ink-muted); margin-top: 2px; outline: none; padding: 2px 6px; border-radius: 6px; }
+    .sheet-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--sheet-accent);
+    }
+
+    .sheet-title-edit {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--espresso);
+      outline: none;
+      padding: 2px 10px;
+      border-radius: 6px;
+      line-height: 1.25;
+    }
+
+    .sheet-sub-edit {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      outline: none;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
     .sheet-title-edit:focus, .sheet-sub-edit:focus, .sheet-foot-edit:focus, .print-table td[contenteditable="true"]:focus { background: #FFFBEB; outline: 1.5px dashed var(--sheet-accent); }
-    .sheet-meta-right { text-align: left; font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap; }
+
+    .sheet-meta-right {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
 
     .print-table {
       width: 100%;
@@ -730,6 +804,36 @@
       .metric-num { font-size: 1.45rem; }
       .metric-label { font-size: 0.74rem; }
       .metric-sub { font-size: 0.7rem; }
+
+      /* Clean Mobile Crowd Alert Card Layout */
+      .crowd-banner {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: right;
+        padding: 14px 14px 12px 14px;
+        gap: 10px;
+      }
+      #crowdBannerText {
+        padding-left: 34px;
+        line-height: 1.7;
+        font-size: 0.82rem;
+      }
+      .crowd-banner-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      #filterCrowdedBtn {
+        width: 100%;
+        justify-content: center;
+        height: 38px;
+        background: #FFFFFF;
+      }
+      #dismissCrowdBtn {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+      }
+
       .month-explorer { padding: 10px 12px; gap: 7px; }
       .month-select { flex: 1; min-width: 115px; }
       .month-summary-badge { width: 100%; text-align: center; margin-right: 0; }
@@ -764,7 +868,7 @@
 
     @page { size: A4 landscape; margin: 7mm; }
 
-    /* Full Multi-Page Print Fix (Respects selected font size + clear borders + no clipping) */
+    /* Full Multi-Page Print Fix (Centered Large Title + Respects selected font size + Clear borders) */
     @media print {
       html, body, body.no-scroll {
         height: auto !important;
@@ -811,11 +915,14 @@
         overflow: visible !important;
       }
       .sheet-header {
-        padding-bottom: 6px !important;
-        margin-bottom: 8px !important;
+        display: block !important;
+        text-align: center !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 10px !important;
       }
-      .sheet-title-edit { font-size: 14px !important; }
-      .sheet-sub-edit, .sheet-meta-right { font-size: 10px !important; }
+      .sheet-title-edit { font-size: 20px !important; font-weight: 700 !important; }
+      .sheet-sub-edit { font-size: 12px !important; margin-top: 2px !important; }
+      .sheet-meta-right { font-size: 10px !important; text-align: center !important; margin-top: 3px !important; }
       .print-table {
         width: 100% !important;
         table-layout: fixed !important;
@@ -960,7 +1067,7 @@
     <!-- Same-Day Crowd Alert Banner -->
     <div class="crowd-banner" id="crowdBanner" role="alert">
       <div id="crowdBannerText" style="flex:1;"></div>
-      <div style="display:flex; align-items:center; gap:8px;">
+      <div class="crowd-banner-actions">
         <button type="button" class="btn btn-outline btn-sm" id="filterCrowdedBtn" style="display:none;">عرض اليوم المزدحم</button>
         <button type="button" class="close-circle" id="dismissCrowdBtn" title="إخفاء التنبيه مؤقتاً" aria-label="إخفاء التنبيه مؤقتاً" style="width:30px; height:30px; background:rgba(255,255,255,0.85);">✕</button>
       </div>
@@ -1079,23 +1186,48 @@
         <div class="event-type-toggle">
           <div class="et-option">
             <input type="radio" name="eventType" id="etMen" value="رجالي" checked />
-            <label for="etMen"><span class="et-dot" style="background:#B45309;"></span> رجالي</label>
+            <label for="etMen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" />
+              </svg>
+              <span>رجالي</span>
+            </label>
           </div>
           <div class="et-option">
             <input type="radio" name="eventType" id="etWomen" value="نسائي" />
-            <label for="etWomen"><span class="et-dot" style="background:var(--women-accent);"></span> نسائي</label>
+            <label for="etWomen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="6" r="3.5" /><path d="M9 11h6l3 7h-3v3h-6v-3H6l3-7z" />
+              </svg>
+              <span>نسائي</span>
+            </label>
           </div>
           <div class="et-option">
             <input type="radio" name="eventType" id="etBaby" value="مواليد" />
-            <label for="etBaby"><span class="et-dot" style="background:var(--baby-boy-accent);"></span> مواليد</label>
+            <label for="etBaby">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" /><circle cx="9.5" cy="10.5" r="0.8" fill="currentColor" /><circle cx="14.5" cy="10.5" r="0.8" fill="currentColor" /><path d="M9.5 14.5c.8 1 1.6 1.5 2.5 1.5s1.7-.5 2.5-1.5" /><path d="M12 4c1 0 1.8.8 1.8 1.8" />
+              </svg>
+              <span>مواليد</span>
+            </label>
           </div>
           <div class="et-option">
             <input type="radio" name="eventType" id="etReplace" value="إحلال" />
-            <label for="etReplace"><span class="et-dot" style="background:var(--replace-accent);"></span> إحلال</label>
+            <label for="etReplace">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span>إحلال</span>
+            </label>
           </div>
           <div class="et-option">
             <input type="radio" name="eventType" id="etGrad" value="تخرج" />
-            <label for="etGrad"><span class="et-dot" style="background:var(--grad-accent);"></span> حفل تخرج</label>
+            <label for="etGrad">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /><path d="M22 10v6" />
+              </svg>
+              <span>حفل تخرج</span>
+            </label>
           </div>
         </div>
       </div>
@@ -1182,8 +1314,8 @@
 
         <label>التاريخ الهجري (اختر طريقة العرض والإدخال)</label>
         <div class="hijri-mode-toggle" role="group" aria-label="صيغة التاريخ الهجري">
-          <button type="button" class="hijri-mode-btn active" id="hijriModeNumBtn" data-hmode="num">أرقام (1448/10/07)</button>
-          <button type="button" class="hijri-mode-btn" id="hijriModeNameBtn" data-hmode="name">اسم الشهر (7 شوال 1448)</button>
+          <button type="button" class="hijri-mode-btn active" id="hijriModeNumBtn" data-hmode="num">أرقام (1448هـ/10/07)</button>
+          <button type="button" class="hijri-mode-btn" id="hijriModeNameBtn" data-hmode="name">اسم الشهر (7 شوال 1448هـ)</button>
         </div>
 
         <div class="hijri-row">
@@ -1289,10 +1421,8 @@
       <div class="studio-canvas">
         <div class="print-sheet" id="printSheet">
           <div class="sheet-header">
-            <div>
-              <div class="sheet-title-edit" contenteditable="true" id="sheetTitleEdit">جدول حجوزات الأعراس والمناسبات</div>
-              <div class="sheet-sub-edit" contenteditable="true" id="sheetSubEdit">كشف تفصيلي ببيانات العملاء والمواعيد والخدمات</div>
-            </div>
+            <div class="sheet-title-edit" contenteditable="true" id="sheetTitleEdit">جدول حجوزات الأعراس والمناسبات</div>
+            <div class="sheet-sub-edit" contenteditable="true" id="sheetSubEdit">كشف تفصيلي ببيانات العملاء والمواعيد والخدمات</div>
             <div class="sheet-meta-right" id="sheetDateMeta"></div>
           </div>
 
@@ -1525,14 +1655,15 @@
         } catch { return null; }
       }
 
+      // Displays هـ directly attached to the year (17/07/1448هـ)
       function formatHijriNumeric(parts) {
         if (!parts) return '—';
-        return `${parts.year}/${String(parts.month).padStart(2, '0')}/${String(parts.day).padStart(2, '0')} هـ`;
+        return `${String(parts.day).padStart(2, '0')}/${String(parts.month).padStart(2, '0')}/${parts.year}هـ`;
       }
 
       function formatHijriText(parts) {
         if (!parts) return '—';
-        return `${parts.day} ${HIJRI_MONTHS[parts.month - 1]} ${parts.year} هـ`;
+        return `${parts.day} ${HIJRI_MONTHS[parts.month - 1]} ${parts.year}هـ`;
       }
 
       function formatHijriByMode(parts, mode = hijriInputMode) {
@@ -1602,7 +1733,7 @@
 
       function initHeaderAndHijri() {
         const iso = getTodayIso();
-        els.todayLine.textContent = `${getWeekday(iso)} • ${iso} م • ${formatHijriNumeric(toHijriParts(iso))}`;
+        els.todayLine.innerHTML = `${getWeekday(iso)} • <span dir="ltr">${iso}</span> م • <span class="hijri-val">${formatHijriNumeric(toHijriParts(iso))}</span>`;
         populateHijriMonthOptions();
       }
 
@@ -1677,8 +1808,8 @@
         const t = normalizeEventType(evType);
         if (t === 'نسائي') return { type: t, rowTone: 'row-women', badgeCls: 'event-women', bg: '#FFFFFF' };
         if (t === 'مواليد') {
-          if (babyGender === 'أنثى') return { type: t, rowTone: 'row-baby-girl', badgeCls: 'event-baby-girl', bg: '#FCE7F3' };
-          return { type: t, rowTone: 'row-baby-boy', badgeCls: 'event-baby-boy', bg: '#E0F2FE' };
+          if (babyGender === 'أنثى') return { type: t, rowTone: 'row-baby-girl', badgeCls: 'event-baby-girl', bg: '#FFFFFF' };
+          return { type: t, rowTone: 'row-baby-boy', badgeCls: 'event-baby-boy', bg: '#FFFFFF' };
         }
         if (t === 'إحلال') return { type: t, rowTone: 'row-replace', badgeCls: 'event-replace', bg: '#FFFFFF' };
         if (t === 'تخرج') return { type: t, rowTone: 'row-grad', badgeCls: 'event-grad', bg: '#FFFFFF' };
@@ -1868,11 +1999,11 @@
         currentCrowdSig = crowded.map(([d, c]) => `${d}:${c}`).join('|');
         if (dismissedCrowdSig === currentCrowdSig) { els.crowdBanner.className = 'crowd-banner'; return; }
         const isHigh = topCount >= 5;
-        const summary = crowded.map(([d, c]) => `${d} (${c} حجوزات)`).join(' • ');
+        const summaryHtml = crowded.map(([d, c]) => `<span class="crowd-date-item"><span dir="ltr">${escapeHtml(d)}</span> (${c} حجوزات)</span>`).join(' ');
         els.crowdBanner.className = `crowd-banner visible ${isHigh ? 'high' : 'mild'}`;
-        els.crowdBannerText.textContent = isHigh
-          ? `تحذير ضغط حجوزات مرتفع: يوجد 5 حجوزات أو أكثر في نفس اليوم — ${summary}`
-          : `تنبيه تداخل مواعيد: يوجد 3 حجوزات أو أكثر في نفس التاريخ — ${summary}`;
+        els.crowdBannerText.innerHTML = isHigh
+          ? `<strong>تحذير ضغط حجوزات مرتفع:</strong> يوجد 5 حجوزات أو أكثر في نفس اليوم: ${summaryHtml}`
+          : `<strong>تنبيه تداخل مواعيد:</strong> يوجد 3 حجوزات أو أكثر في نفس التاريخ: ${summaryHtml}`;
         els.filterCrowdedBtn.style.display = 'inline-flex';
       }
 
@@ -1994,7 +2125,7 @@
           const d = daysUntil(next.gregorianDate);
           const when = d === 0 ? 'اليوم' : d === 1 ? 'غداً' : `بعد ${d} يوم`;
           els.nextTitle.textContent = `${getEventTitleText(next)} (${getEventTypeBadgeLabel(next)})`;
-          els.nextSub.textContent = `${when} • ${next.hallName} • ${getNumericHijriForBooking(next)}`;
+          els.nextSub.innerHTML = `${when} • ${escapeHtml(next.hallName)} • <span class="hijri-val">${escapeHtml(getNumericHijriForBooking(next))}</span>`;
           els.editNextBtn.style.display = currentUserRole === 'admin' ? 'grid' : 'none';
         } else {
           nextBookingId = null;
@@ -2069,8 +2200,8 @@
               <td>${escapeHtml(b.groomName)}</td>
               <td>${escapeHtml(b.brideName)}</td>
               <td class="nowrap-cell">${escapeHtml(b.weekday)}</td>
-              <td class="nowrap-cell"><div>${escapeHtml(b.gregorianDate)}</div>${crowdBadge}</td>
-              <td class="nowrap-cell" dir="ltr" style="text-align:right;">${escapeHtml(hijriDisplay)}</td>
+              <td class="nowrap-cell"><div dir="ltr" style="text-align:right;">${escapeHtml(b.gregorianDate)}</div>${crowdBadge}</td>
+              <td class="nowrap-cell" style="text-align:right;"><span class="hijri-val">${escapeHtml(hijriDisplay)}</span></td>
               <td class="nowrap-cell"><span class="pkg-badge">${escapeHtml(b.packageType)}</span></td>
               <td class="notes-cell">${escapeHtml(singleLineNotes)}</td>
               <td>${statusHtml}</td>
@@ -2122,8 +2253,8 @@
                 ${statusHtml}
               </div>
               <div class="m-date-strip">
-                <div class="m-date-line"><span>${escapeHtml(b.weekday)} • ${escapeHtml(b.gregorianDate)} م</span></div>
-                <div class="m-hijri-line">${escapeHtml(getNumericHijriForBooking(b))}</div>
+                <div class="m-date-line"><span>${escapeHtml(b.weekday)} • <span dir="ltr">${escapeHtml(b.gregorianDate)}</span> م</span></div>
+                <div class="m-hijri-line"><span class="hijri-val">${escapeHtml(getNumericHijriForBooking(b))}</span></div>
                 <div class="m-hall-line">${escapeHtml(b.hallName)}</div>
               </div>
               <div class="m-meta-row">
@@ -2174,7 +2305,7 @@
         });
 
         const today = getTodayIso();
-        els.sheetDateMeta.textContent = `تاريخ الطباعة: ${getWeekday(today)} ${today} م / ${formatHijriNumeric(toHijriParts(today))}`;
+        els.sheetDateMeta.innerHTML = `تاريخ الطباعة: ${getWeekday(today)} <span dir="ltr">${today}</span> م / <span class="hijri-val">${formatHijriNumeric(toHijriParts(today))}</span>`;
         renderStudioColumnToggles();
         renderStudioTable();
         els.studioToolbar.classList.remove('mobile-open');
@@ -2211,7 +2342,15 @@
           const pickerVal = /^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF';
           return `
             <tr ${rowClass} ${bgStyle}>
-              ${visibleCols.map(c => `<td contenteditable="true" data-key="${c.key}" ${(c.key === 'clientPhone' || c.key === 'hijriDate') ? 'dir="ltr" style="text-align:right;"' : ''}>${escapeHtml(String(row[c.key] ?? '').replace(/\s+/g, ' ').trim())}</td>`).join('')}
+              ${visibleCols.map(c => {
+                const rawVal = String(row[c.key] ?? '').replace(/\s+/g, ' ').trim();
+                const attrs = c.key === 'clientPhone' ? 'dir="ltr" style="text-align:right;"'
+                  : (c.key === 'hijriDate' ? 'style="text-align:right;"' : '');
+                const content = c.key === 'hijriDate'
+                  ? `<span class="hijri-val">${escapeHtml(rawVal)}</span>`
+                  : escapeHtml(rawVal);
+                return `<td contenteditable="true" data-key="${c.key}" ${attrs}>${content}</td>`;
+              }).join('')}
               <td class="no-print">
                 <div class="row-paint-controls" data-row-idx="${rIdx}">
                   <input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${pickerVal}" title="اختر أي لون للصف" aria-label="اختر أي لون للصف" />
