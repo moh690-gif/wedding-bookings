@@ -1236,7 +1236,7 @@
             <input type="radio" name="eventType" id="etReplace" value="إحلال" />
             <label for="etReplace">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m17 2 4 4-4 4" /><path d="M3 11v-1a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v1a4 4 0 0 1-4 4H3" />
+                <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" />
               </svg>
               <span>إحلال</span>
             </label>
@@ -1859,6 +1859,9 @@
         if (t === 'رجالي') return `<span class="event-badge event-men">${label} <span aria-hidden="true">👤</span></span>`;
         if (t === 'نسائي') return `<span class="event-badge event-women">${label} <span aria-hidden="true">👩</span></span>`;
         if (t === 'مواليد') return `<span class="event-badge ${evUi.badgeCls}">${label} <span aria-hidden="true">${b.babyGender === 'أنثى' ? '👧' : '👶'}</span></span>`;
+        if (t === 'إحلال') {
+          return `<span class="event-badge ${evUi.badgeCls}">${label} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /></svg></span>`;
+        }
         return `<span class="event-badge ${evUi.badgeCls}">${label}</span>`;
       }
 
