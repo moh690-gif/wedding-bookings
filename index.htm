@@ -29,11 +29,11 @@
       --danger: #C82829;
       --danger-bg: #FDF1F1;
 
-      /* Calm Men / Women Event Tones */
-      --men-bg: #EEF1F4;
-      --men-ink: #394856;
-      --men-border: #D3DBE3;
-      --men-accent: #7A8B99;
+      /* Men Event Tone: Warm Yellow/Gold with Red/Crimson Text */
+      --men-bg: #FEF08A;
+      --men-ink: #991B1B;
+      --men-border: #EAB308;
+      --men-accent: #B45309;
 
       --women-bg: #F9F1F2;
       --women-ink: #7D4B55;
@@ -83,7 +83,7 @@
       font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
       background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -105,9 +105,9 @@
     }
 
     .shell {
-      max-width: 1460px;
+      max-width: 100%;
       margin: 0 auto;
-      padding: 24px 22px 92px;
+      padding: 18px 16px 92px;
     }
 
     /* Top Bar */
@@ -117,11 +117,11 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .brand-title h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
@@ -129,7 +129,7 @@
     }
 
     .brand-title .today-line {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -145,12 +145,12 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      height: 40px;
-      padding: 0 14px;
+      height: 38px;
+      padding: 0 13px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--line);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--ink-muted);
       cursor: pointer;
@@ -164,7 +164,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      height: 40px;
+      height: 38px;
       padding: 0 14px;
       width: 240px;
       border-radius: 999px;
@@ -176,7 +176,7 @@
 
     .search-pill:focus-within { border-color: var(--gold); width: 280px; }
     .search-pill svg { color: var(--ink-subtle); flex-shrink: 0; }
-    .search-pill input { width: 100%; border: none; background: transparent; font-size: 0.86rem; }
+    .search-pill input { width: 100%; border: none; background: transparent; font-size: 0.84rem; }
     .search-pill input:focus { outline: none; }
 
     .btn {
@@ -184,11 +184,11 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      height: 40px;
-      padding: 0 16px;
+      height: 38px;
+      padding: 0 15px;
       border-radius: 999px;
       border: 1px solid transparent;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -214,20 +214,25 @@
     .btn-outline { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
     .btn-outline:hover { border-color: var(--gold); background: var(--gold-soft); }
 
-    .btn-sm { height: 33px; padding: 0 12px; font-size: 0.79rem; }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 0.78rem; }
+
+    /* Worker Role Restrictions */
+    body.role-worker .admin-only {
+      display: none !important;
+    }
 
     /* Overview Strip */
     .overview-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 16px;
       align-items: stretch;
     }
 
     .spotlight-card {
       border-radius: var(--r-xl);
-      padding: 20px 24px;
+      padding: 18px 22px;
       color: #FFFDF8;
       background:
         radial-gradient(circle at 15% 15%, rgba(196, 158, 86, 0.28) 0%, transparent 48%),
@@ -237,16 +242,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .spotlight-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .spotlight-kicker { font-size: 0.78rem; color: #DFC695; font-weight: 600; margin-bottom: 3px; }
-    .spotlight-title { font-size: 1.28rem; font-weight: 700; line-height: 1.25; }
-    .spotlight-sub { font-size: 0.84rem; color: rgba(255, 253, 248, 0.8); margin-top: 3px; }
+    .spotlight-kicker { font-size: 0.76rem; color: #DFC695; font-weight: 600; margin-bottom: 2px; }
+    .spotlight-title { font-size: 1.22rem; font-weight: 700; line-height: 1.25; }
+    .spotlight-sub { font-size: 0.82rem; color: rgba(255, 253, 248, 0.8); margin-top: 2px; }
 
     .spotlight-btn {
-      width: 38px; height: 38px; border-radius: 50%;
+      width: 36px; height: 36px; border-radius: 50%;
       border: 1px solid rgba(223, 198, 149, 0.35);
       background: rgba(255, 255, 255, 0.08);
       color: #DFC695;
@@ -254,7 +259,7 @@
     }
 
     .track-row { display: flex; align-items: center; gap: 12px; }
-    .track-pct { font-size: 0.82rem; font-weight: 600; color: #DFC695; white-space: nowrap; }
+    .track-pct { font-size: 0.8rem; font-weight: 600; color: #DFC695; white-space: nowrap; }
     .track-bar { flex: 1; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); }
     .track-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #B89146, #EAD09B); transition: width 300ms ease; }
 
@@ -262,19 +267,19 @@
       background: var(--surface-glass);
       border: 1px solid #FFFFFF;
       border-radius: var(--r-xl);
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
 
-    .metric-cell { padding: 4px 10px; border-left: 1px solid var(--line); }
+    .metric-cell { padding: 4px 8px; border-left: 1px solid var(--line); }
     .metric-cell:last-child { border-left: none; }
-    .metric-label { font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 4px; }
-    .metric-num { font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--espresso); }
-    .metric-sub { font-size: 0.76rem; color: var(--ink-subtle); margin-top: 3px; }
+    .metric-label { font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 3px; }
+    .metric-num { font-size: 1.85rem; font-weight: 700; line-height: 1.1; color: var(--espresso); }
+    .metric-sub { font-size: 0.74rem; color: var(--ink-subtle); margin-top: 2px; }
 
     /* Same-Day Crowd Alert Banner */
     .crowd-banner {
@@ -283,10 +288,10 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 18px;
-      margin-bottom: 16px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
       border-radius: var(--r-lg);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
@@ -313,13 +318,13 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-lg);
-      padding: 10px 14px;
-      margin-bottom: 12px;
+      padding: 9px 14px;
+      margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
     }
 
     .month-explorer-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -327,34 +332,34 @@
 
     .month-select {
       width: auto;
-      min-width: 138px;
-      padding: 7px 12px;
+      min-width: 132px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: var(--field-bg);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
     }
 
     .month-year-input {
-      width: 86px;
-      padding: 7px 10px;
+      width: 84px;
+      padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
       background: var(--field-bg);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-align: center;
     }
 
     .month-summary-badge {
       margin-right: auto;
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       color: var(--gold-dark);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
@@ -364,17 +369,17 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .filter-tabs { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .filter-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .filter-tab {
-      padding: 7px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
-      font-size: 0.81rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -391,32 +396,42 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 12px 18px;
-      margin-bottom: 14px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
       border-radius: var(--r-lg);
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
     }
 
     .selection-bar.visible { display: flex; }
-    .selection-info { font-size: 0.88rem; font-weight: 700; color: var(--gold-dark); }
+    .selection-info { font-size: 0.85rem; font-weight: 700; color: var(--gold-dark); }
     .selection-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Event Type Badges */
     .event-badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 11px;
+      gap: 4px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .event-men { background: var(--men-bg); color: var(--men-ink); border: 1px solid var(--men-border); }
-    .event-women { background: var(--women-bg); color: var(--women-ink); border: 1px solid var(--women-border); }
+    .event-men {
+      background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%);
+      color: #991B1B;
+      border: 1px solid #EAB308;
+      box-shadow: 0 1px 2px rgba(234, 179, 8, 0.25);
+    }
 
-    /* Wide Landscape Table */
+    .event-women { background: var(--women-bg); color: var(--women-ink); border: 1px solid var(--women-border); }
+    .event-baby { background: var(--baby-bg); color: var(--baby-ink); border: 1px solid var(--baby-border); }
+    .event-replace { background: var(--replace-bg); color: var(--replace-ink); border: 1px solid var(--replace-border); }
+    .event-grad { background: var(--grad-bg); color: var(--grad-ink); border: 1px solid var(--grad-border); }
+
+    /* Full-Width Compact Table (No Horizontal Scroll on Desktop) */
     .sheet-panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -425,22 +440,25 @@
       overflow: hidden;
     }
 
-    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-scroll {
+      width: 100%;
+      overflow-x: visible;
+    }
 
     .excel-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1060px;
-      font-size: 0.84rem;
+      table-layout: auto;
+      font-size: 0.76rem;
     }
 
     .excel-table thead th {
       background: #FAF6EE;
       color: var(--espresso);
       font-weight: 700;
-      font-size: 0.79rem;
+      font-size: 0.72rem;
       text-align: right;
-      padding: 13px 11px;
+      padding: 10px 6px;
       border-bottom: 1.5px solid var(--gold-border);
       border-left: 1px solid var(--line);
       white-space: nowrap;
@@ -452,18 +470,30 @@
     .excel-table thead th:last-child { border-left: none; }
 
     .excel-table tbody td {
-      padding: 12px 11px;
+      padding: 8px 6px;
       border-bottom: 1px solid var(--line);
       border-left: 1px solid var(--line);
       vertical-align: middle;
       color: var(--ink);
-      white-space: nowrap;
+      word-break: break-word;
+      line-height: 1.35;
     }
 
     .excel-table tbody td:last-child { border-left: none; }
 
-    .excel-table tbody tr.row-men { background: rgba(238, 241, 244, 0.42); }
-    .excel-table tbody tr.row-women { background: rgba(249, 241, 242, 0.48); }
+    .excel-table tbody td.nowrap-cell { white-space: nowrap; }
+    .excel-table tbody td.notes-cell {
+      max-width: 130px;
+      white-space: normal;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .excel-table tbody tr.row-men { background: rgba(254, 249, 195, 0.35); }
+    .excel-table tbody tr.row-women { background: rgba(249, 241, 242, 0.45); }
+    .excel-table tbody tr.row-baby { background: rgba(236, 247, 243, 0.45); }
+    .excel-table tbody tr.row-replace { background: rgba(243, 241, 237, 0.55); }
+    .excel-table tbody tr.row-grad { background: rgba(238, 242, 250, 0.48); }
 
     /* Same-Day Crowd Row Overrides */
     .excel-table tbody tr.crowd-mild {
@@ -485,11 +515,10 @@
 
     .crowd-pill {
       display: inline-block;
-      margin-top: 0;
-      margin-right: 6px;
-      padding: 2px 8px;
+      margin-top: 2px;
+      padding: 1px 6px;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.65rem;
       font-weight: 700;
       white-space: nowrap;
     }
@@ -505,13 +534,13 @@
       color: #FFFFFF;
     }
 
-    .row-check { width: 17px; height: 17px; accent-color: var(--gold); cursor: pointer; }
+    .row-check { width: 15px; height: 15px; accent-color: var(--gold); cursor: pointer; }
 
     .pkg-badge {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 600;
       background: var(--gold-soft);
       color: var(--gold-dark);
@@ -521,9 +550,9 @@
 
     .status-tag {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -543,17 +572,19 @@
     .status-select {
       appearance: none;
       -webkit-appearance: none;
-      padding: 4px 11px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid transparent;
       text-align: center;
       transition: all var(--ease);
+      max-width: 112px;
     }
 
     .status-select:focus { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+    .status-select:disabled { opacity: 1; cursor: default; }
 
     .excel-table tbody tr.row-archived { opacity: 0.88; }
     .m-card.row-archived { opacity: 0.9; }
@@ -564,10 +595,10 @@
       color: #FFFDF8;
     }
 
-    .cell-actions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .cell-actions { display: flex; align-items: center; gap: 4px; white-space: nowrap; justify-content: center; }
 
     .icon-btn {
-      width: 30px; height: 30px; border-radius: 8px;
+      width: 27px; height: 27px; border-radius: 7px;
       border: 1px solid var(--line); background: var(--surface);
       color: var(--ink-muted); display: grid; place-items: center; cursor: pointer;
       transition: all var(--ease);
@@ -587,8 +618,11 @@
       box-shadow: 0 4px 14px rgba(30, 27, 24, 0.04);
     }
 
-    .m-card.row-men { border-right: 4px solid var(--men-accent); }
+    .m-card.row-men { border-right: 4px solid #EAB308; background: rgba(254, 249, 195, 0.25); }
     .m-card.row-women { border-right: 4px solid var(--women-accent); }
+    .m-card.row-baby { border-right: 4px solid var(--baby-accent); }
+    .m-card.row-replace { border-right: 4px solid var(--replace-accent); }
+    .m-card.row-grad { border-right: 4px solid var(--grad-accent); }
     .m-card.crowd-mild { background: var(--crowd-mild-bg); border-color: var(--crowd-mild-border); border-right: 4px solid #DF8A8A; }
     .m-card.crowd-high { background: var(--crowd-high-bg); border-color: var(--crowd-high-border); border-right: 5px solid var(--danger); }
     .m-card.is-selected { box-shadow: 0 0 0 2px var(--gold); }
@@ -629,17 +663,8 @@
       flex-wrap: wrap;
     }
 
-    .m-hijri-line {
-      font-size: 0.79rem;
-      color: var(--ink-muted);
-    }
-
-    .m-hall-line {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--gold-dark);
-      margin-top: 2px;
-    }
+    .m-hijri-line { font-size: 0.79rem; color: var(--ink-muted); direction: ltr; text-align: right; }
+    .m-hall-line { font-size: 0.84rem; font-weight: 600; color: var(--gold-dark); margin-top: 2px; }
 
     .m-meta-row {
       display: grid;
@@ -730,20 +755,40 @@
 
     textarea.soft-input { min-height: 68px; resize: vertical; }
 
-    .event-type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .event-type-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .et-option input { position: absolute; opacity: 0; pointer-events: none; }
 
     .et-option label {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 14px; border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 8px; border-radius: var(--r-md);
       background: var(--field-bg); border: 1.5px solid transparent;
-      font-size: 0.9rem; font-weight: 700; color: var(--ink-muted);
+      font-size: 0.84rem; font-weight: 700; color: var(--ink-muted);
       cursor: pointer; margin-bottom: 0; transition: all var(--ease);
     }
 
-    .et-option input[value="رجالي"]:checked + label { background: var(--men-bg); color: var(--men-ink); border-color: var(--men-accent); }
+    .et-option input[value="رجالي"]:checked + label {
+      background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%);
+      color: #991B1B;
+      border-color: #EAB308;
+    }
     .et-option input[value="نسائي"]:checked + label { background: var(--women-bg); color: var(--women-ink); border-color: var(--women-accent); }
+    .et-option input[value="مواليد"]:checked + label { background: var(--baby-bg); color: var(--baby-ink); border-color: var(--baby-accent); }
+    .et-option input[value="إحلال"]:checked + label { background: var(--replace-bg); color: var(--replace-ink); border-color: var(--replace-accent); }
+    .et-option input[value="تخرج"]:checked + label { background: var(--grad-bg); color: var(--grad-ink); border-color: var(--grad-accent); }
     .et-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .grad-gender-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grad-gender-toggle input { position: absolute; opacity: 0; pointer-events: none; }
+    .grad-gender-toggle label {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 12px; border-radius: var(--r-md);
+      background: var(--field-bg); border: 1.5px solid transparent;
+      font-size: 0.88rem; font-weight: 700; color: var(--ink-muted);
+      cursor: pointer; margin-bottom: 0; transition: all var(--ease);
+    }
+    .grad-gender-toggle input:checked + label {
+      background: var(--grad-bg); color: var(--grad-ink); border-color: var(--grad-accent);
+    }
 
     .date-panel {
       background: var(--gold-soft);
@@ -760,6 +805,35 @@
       height: 42px; padding: 0 14px; border-radius: var(--r-md);
       background: var(--espresso); color: #FFFDF8; font-weight: 600; font-size: 0.84rem;
       display: grid; place-items: center; min-width: 82px;
+    }
+
+    /* Hijri Format Switcher (Numbers vs Month Name) */
+    .hijri-mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #EFE7D8;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hijri-mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+
+    .hijri-mode-btn.active {
+      background: #FFFFFF;
+      color: var(--gold-dark);
+      box-shadow: 0 2px 6px rgba(30, 27, 24, 0.08);
     }
 
     .hijri-row { display: grid; grid-template-columns: 72px 1fr 94px; gap: 8px; }
@@ -938,7 +1012,7 @@
       display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-muted);
     }
 
-    /* Admin Modal & Lockout Screen */
+    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(30, 27, 24, 0.45); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 20px; z-index: 150;
@@ -955,30 +1029,6 @@
     .modal-card p { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 16px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-    .admin-section { padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .admin-section:last-of-type { border-bottom: none; }
-    .preset-nums { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-
-    .session-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 12px; border-radius: 10px; background: var(--field-bg); margin-bottom: 8px; font-size: 0.82rem;
-    }
-
-    .lockout-overlay {
-      position: fixed; inset: 0; background: rgba(247, 244, 238, 0.96); backdrop-filter: blur(18px);
-      display: none; align-items: center; justify-content: center; padding: 24px; z-index: 200;
-    }
-
-    .lockout-overlay.open { display: flex; }
-
-    .lockout-box {
-      background: #FFFFFF; border: 1px solid var(--gold-border); border-radius: var(--r-xl);
-      padding: 32px 28px; max-width: 440px; width: 100%; text-align: center; box-shadow: var(--shadow-lg);
-    }
-
-    .lockout-box h2 { font-size: 1.25rem; margin-bottom: 8px; color: var(--espresso); }
-    .lockout-box p { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 20px; }
-
     .toast {
       position: fixed; bottom: 24px; left: 24px; background: var(--espresso); color: #FFFDF8;
       padding: 11px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
@@ -987,6 +1037,66 @@
 
     .toast.show { display: block; }
     .toast.toast-warn { background: var(--danger); color: #FFFFFF; }
+
+    /* Firebase Auth Overlay */
+    .fb-auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 14% 6%, rgba(212, 185, 134, 0.28) 0%, transparent 44%),
+        linear-gradient(180deg, #F6F2EA 0%, #FAF8F4 55%, #F4EFE6 100%);
+    }
+    .fb-auth-overlay.open { display: flex; }
+    .fb-auth-card {
+      background: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      border-radius: var(--r-xl);
+      padding: 32px 26px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .fb-auth-card h2 { font-size: 1.3rem; color: var(--espresso); margin-bottom: 6px; }
+    .fb-auth-card p { font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 20px; }
+    .fb-auth-card .field { text-align: right; }
+    .fb-auth-err {
+      display: none;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .fb-logout-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+    .fb-logout-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+    @media (max-width: 1180px) {
+      .excel-table { font-size: 0.72rem; }
+      .excel-table thead th, .excel-table tbody td { padding: 7px 4px; }
+      .excel-table tbody td.notes-cell { max-width: 95px; }
+    }
 
     @media (max-width: 980px) {
       .overview-grid { grid-template-columns: 1fr; }
@@ -1073,11 +1183,15 @@
       }
     }
 
+    @media (max-width: 480px) {
+      .event-type-toggle { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @page { size: A4 landscape; margin: 10mm; }
 
     @media print {
       body { background: #FFFFFF !important; }
-      .shell, .mobile-fab, .drawer-backdrop, .drawer, .modal-backdrop, .lockout-overlay, .toast, .studio-header, .studio-toolbar, .no-print {
+      .shell, .mobile-fab, .drawer-backdrop, .drawer, .modal-backdrop, .toast, .studio-header, .studio-toolbar, .no-print {
         display: none !important;
       }
       .studio-backdrop { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
@@ -1089,112 +1203,21 @@
         print-color-adjust: exact !important;
       }
     }
-
-    /* Firebase Auth Overlay */
-    .fb-auth-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 14% 6%, rgba(212, 185, 134, 0.28) 0%, transparent 44%),
-        linear-gradient(180deg, #F6F2EA 0%, #FAF8F4 55%, #F4EFE6 100%);
-    }
-    .fb-auth-overlay.open { display: flex; }
-    .fb-auth-card {
-      background: #FFFFFF;
-      border: 1px solid var(--gold-border);
-      border-radius: var(--r-xl);
-      padding: 32px 26px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: var(--shadow-lg);
-      text-align: center;
-    }
-    .fb-auth-card h2 { font-size: 1.3rem; color: var(--espresso); margin-bottom: 6px; }
-    .fb-auth-card p { font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 20px; }
-    .fb-auth-card .field { text-align: right; }
-    .fb-auth-err {
-      display: none;
-      margin-bottom: 12px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--danger-bg);
-      color: var(--danger);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .fb-logout-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      color: var(--ink-muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--ease);
-    }
-    .fb-logout-btn:hover { border-color: var(--danger); color: var(--danger); }
-
-
-    .event-baby { background: var(--baby-bg); color: var(--baby-ink); border: 1px solid var(--baby-border); }
-    .event-replace { background: var(--replace-bg); color: var(--replace-ink); border: 1px solid var(--replace-border); }
-    .event-grad { background: var(--grad-bg); color: var(--grad-ink); border: 1px solid var(--grad-border); }
-
-    .excel-table tbody tr.row-baby { background: rgba(236, 247, 243, 0.45); }
-    .excel-table tbody tr.row-replace { background: rgba(243, 241, 237, 0.55); }
-    .excel-table tbody tr.row-grad { background: rgba(238, 242, 250, 0.48); }
-
-    .m-card.row-baby { border-right: 4px solid var(--baby-accent); }
-    .m-card.row-replace { border-right: 4px solid var(--replace-accent); }
-    .m-card.row-grad { border-right: 4px solid var(--grad-accent); }
-
-    .event-type-toggle { grid-template-columns: repeat(3, 1fr); }
-    .event-type-toggle .et-option label { padding: 10px 8px; font-size: 0.84rem; gap: 6px; }
-    .et-option input[value="مواليد"]:checked + label { background: var(--baby-bg); color: var(--baby-ink); border-color: var(--baby-accent); }
-    .et-option input[value="إحلال"]:checked + label { background: var(--replace-bg); color: var(--replace-ink); border-color: var(--replace-accent); }
-    .et-option input[value="تخرج"]:checked + label { background: var(--grad-bg); color: var(--grad-ink); border-color: var(--grad-accent); }
-
-    .grad-gender-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grad-gender-toggle input { position: absolute; opacity: 0; pointer-events: none; }
-    .grad-gender-toggle label {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 9px 12px; border-radius: var(--r-md);
-      background: var(--field-bg); border: 1.5px solid transparent;
-      font-size: 0.88rem; font-weight: 700; color: var(--ink-muted);
-      cursor: pointer; margin-bottom: 0; transition: all var(--ease);
-    }
-    .grad-gender-toggle input:checked + label {
-      background: var(--grad-bg); color: var(--grad-ink); border-color: var(--grad-accent);
-    }
-
-    @media (max-width: 480px) {
-      .event-type-toggle { grid-template-columns: repeat(2, 1fr); }
-    }
-
   </style>
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- Firebase Login Screen -->
+  <!-- Firebase Login Screen (Accepts username admin/worker OR full email) -->
   <div class="fb-auth-overlay open" id="fbAuthOverlay" role="dialog" aria-modal="true" aria-labelledby="fbAuthTitle">
     <div class="fb-auth-card">
       <h2 id="fbAuthTitle">سجل حجوزات الأعراس</h2>
-      <p>سجّل الدخول بحسابك للوصول إلى الحجوزات المتزامنة على السحابة</p>
+      <p>أدخل اسم المستخدم (admin أو worker) أو بريدك الإلكتروني</p>
       <div class="fb-auth-err" id="fbAuthErr"></div>
       <form id="fbLoginForm">
         <div class="field">
-          <label for="fbEmail">البريد الإلكتروني</label>
-          <input type="email" class="soft-input" id="fbEmail" dir="ltr" style="text-align:right;" placeholder="name@example.com" required autocomplete="email" />
+          <label for="fbEmail">اسم المستخدم أو البريد الإلكتروني</label>
+          <input type="text" class="soft-input" id="fbEmail" dir="ltr" style="text-align:right;" placeholder="admin أو worker أو بريدك" required autocomplete="username" />
         </div>
         <div class="field">
           <label for="fbPassword">كلمة المرور</label>
@@ -1204,7 +1227,6 @@
       </form>
     </div>
   </div>
-
 
   <div class="shell">
     <header class="topbar">
@@ -1222,9 +1244,9 @@
           <input type="search" id="searchInput" placeholder="بحث بالاسم، الصالة، الجوال، أو التاريخ..." />
         </div>
 
-        <button type="button" class="capacity-pill" id="openAdminBtn" title="حالة الاتصال بقاعدة البيانات السحابية">
+        <button type="button" class="capacity-pill" id="roleBadgeBtn" title="حالة الاتصال ونوع الحساب">
           <span class="capacity-dot" id="capacityDot" style="background:var(--success);"></span>
-          <span id="capacityText">سحابي • Firebase</span>
+          <span id="capacityText">متصل بالسحابة</span>
         </button>
         <button type="button" class="fb-logout-btn" id="fbLogoutBtn" title="تسجيل الخروج">خروج</button>
 
@@ -1237,7 +1259,7 @@
           <span>تجهيز للطباعة</span>
         </button>
 
-        <button type="button" class="btn btn-espresso btn-desktop-add" id="openNewBtn">
+        <button type="button" class="btn btn-espresso btn-desktop-add admin-only" id="openNewBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
             <path d="M12 5v14M5 12h14" />
           </svg>
@@ -1255,7 +1277,7 @@
             <div class="spotlight-title" id="nextTitle">لا توجد حجوزات قادمة</div>
             <div class="spotlight-sub" id="nextSub">أضف حجزاً جديداً لمتابعة المواعيد</div>
           </div>
-          <button type="button" class="spotlight-btn" id="editNextBtn" title="تعديل المناسبة القادمة" aria-label="تعديل المناسبة القادمة" style="display:none;">
+          <button type="button" class="spotlight-btn admin-only" id="editNextBtn" title="تعديل المناسبة القادمة" aria-label="تعديل المناسبة القادمة" style="display:none;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
@@ -1264,7 +1286,7 @@
         </div>
 
         <div class="track-row">
-          <span class="track-pct" id="trackLabel">0% قادمة</span>
+          <span class="track-pct" id="trackLabel">0% نشطة</span>
           <div class="track-bar">
             <div class="track-fill" id="trackFill" style="width: 10%;"></div>
           </div>
@@ -1299,7 +1321,7 @@
       </div>
     </div>
 
-    <!-- Quick Month Explorer (Gregorian / Hijri lookup) -->
+    <!-- Quick Month Explorer -->
     <div class="month-explorer" aria-label="استعلام سريع حسب الشهر">
       <span class="month-explorer-label">جرد شهر:</span>
       <select class="month-select" id="monthFilterMonth" aria-label="اختر الشهر">
@@ -1340,7 +1362,7 @@
         <button type="button" class="filter-tab" data-filter="VIP">VIP</button>
         <button type="button" class="filter-tab archive-tab" data-filter="archive" id="archiveTabBtn">الأرشيف (0)</button>
       </div>
-      <div style="font-size:0.84rem; color:var(--ink-muted);" id="resultsMeta">0 حجز</div>
+      <div style="font-size:0.82rem; color:var(--ink-muted);" id="resultsMeta">0 حجز</div>
     </div>
 
     <!-- Contextual Selection Action Bar -->
@@ -1353,29 +1375,29 @@
       </div>
     </div>
 
-    <!-- Wide Landscape Excel-Style Table + Mobile Cards -->
+    <!-- Full-Width Table (No Horizontal Scroll) + Mobile Cards -->
     <section class="sheet-panel" aria-label="جدول الحجوزات الكامل">
       <div class="table-scroll">
         <table class="excel-table">
           <thead>
             <tr>
-              <th style="width:42px; text-align:center;">
+              <th style="width:32px; text-align:center;">
                 <input type="checkbox" class="row-check" id="selectAllCheck" title="تحديد الكل" aria-label="تحديد الكل" />
               </th>
-              <th style="width:42px;">#</th>
-              <th>نوع الحفل</th>
+              <th style="width:28px;">#</th>
+              <th>النوع</th>
               <th>اسم العميل</th>
               <th>الجوال</th>
               <th>الصالة / القاعة</th>
               <th>العريس</th>
               <th>العروس</th>
               <th>اليوم</th>
-              <th>التاريخ الميلادي</th>
-              <th>التاريخ الهجري</th>
+              <th>الميلادي</th>
+              <th>الهجري</th>
               <th>البكج</th>
               <th>الملاحظات</th>
               <th>الحالة</th>
-              <th style="width:86px;">إجراءات</th>
+              <th class="admin-only" style="width:66px; text-align:center;">إجراءات</th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
@@ -1387,7 +1409,7 @@
   </div>
 
   <!-- Mobile Bottom Add Button -->
-  <button type="button" class="mobile-fab" id="mobileAddBtn">
+  <button type="button" class="mobile-fab admin-only" id="mobileAddBtn">
     <span class="fab-dot" aria-hidden="true">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
         <path d="M12 5v14M5 12h14" />
@@ -1413,7 +1435,7 @@
         <div class="event-type-toggle">
           <div class="et-option">
             <input type="radio" name="eventType" id="etMen" value="رجالي" checked />
-            <label for="etMen"><span class="et-dot" style="background:var(--men-accent);"></span> رجالي</label>
+            <label for="etMen"><span class="et-dot" style="background:#B45309;"></span> رجالي</label>
           </div>
           <div class="et-option">
             <input type="radio" name="eventType" id="etWomen" value="نسائي" />
@@ -1486,7 +1508,7 @@
         </div>
       </div>
 
-      <!-- Open Manual & Auto Dual Date -->
+      <!-- Dual Date Panel with Numbers / Month Name Toggle -->
       <div class="date-panel">
         <div class="date-top">
           <div>
@@ -1499,7 +1521,12 @@
           </div>
         </div>
 
-        <label>التاريخ الهجري (كتابة يدوية مفتوحة أو تحويل تلقائي)</label>
+        <label>التاريخ الهجري (اختر طريقة العرض والإدخال)</label>
+        <div class="hijri-mode-toggle" role="group" aria-label="صيغة التاريخ الهجري">
+          <button type="button" class="hijri-mode-btn active" id="hijriModeNumBtn" data-hmode="num">أرقام (1448/10/07)</button>
+          <button type="button" class="hijri-mode-btn" id="hijriModeNameBtn" data-hmode="name">اسم الشهر (7 شوال 1448)</button>
+        </div>
+
         <div class="hijri-row">
           <input type="number" class="soft-input" id="hijriDay" min="1" max="30" placeholder="اليوم" aria-label="اليوم الهجري" />
           <select class="soft-input" id="hijriMonth" aria-label="الشهر الهجري"></select>
@@ -1510,7 +1537,7 @@
         <div class="drawer-crowd-warning" id="drawerCrowdWarning"></div>
       </div>
 
-      <!-- Packages: فضي، ذهبي، الألماسي، امتياز، VIP + كتابة يدوية -->
+      <!-- Packages -->
       <div class="field">
         <label>نوع البكج</label>
         <div class="chips-wrap" id="packageChips">
@@ -1626,82 +1653,6 @@
     </div>
   </div>
 
-  <!-- Admin Access & Settings Modal -->
-  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
-    <div class="modal-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-        <h3 id="adminModalTitle" style="margin:0;">إدارة صلاحيات الدخول والحد الأقصى</h3>
-        <button type="button" class="close-circle" id="closeAdminBtn" aria-label="إغلاق">✕</button>
-      </div>
-
-      <div id="adminLoginView">
-        <p>أدخل كلمة سر المشرف للتحكم في عدد الأشخاص المسموح لهم بدخول الموقع، أو لحظر وفك حظر الأجهزة.</p>
-        <form id="adminLoginForm">
-          <div class="field">
-            <label for="adminPasswordInput">كلمة سر المشرف</label>
-            <input type="password" class="soft-input" id="adminPasswordInput" placeholder="أدخل كلمة السر" required />
-          </div>
-          <div class="modal-actions">
-            <button type="submit" class="btn btn-espresso btn-sm">دخول المشرف</button>
-          </div>
-        </form>
-      </div>
-
-      <div id="adminPanelView" style="display:none;">
-        <div class="admin-section">
-          <label>الحد الأقصى للمستخدمين المتصلين في نفس الوقت</label>
-          <div class="preset-nums">
-            <button type="button" class="btn btn-outline btn-sm" data-max-preset="3">3 أشخاص</button>
-            <button type="button" class="btn btn-outline btn-sm" data-max-preset="5">5 أشخاص</button>
-            <button type="button" class="btn btn-outline btn-sm" data-max-preset="8">8 أشخاص</button>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <input type="number" min="1" max="500" class="soft-input" id="maxUsersInput" placeholder="أو اكتب عدداً مخصصاً" />
-            <button type="button" class="btn btn-gold btn-sm" id="saveMaxUsersBtn" style="height:42px;">حفظ الحد</button>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <label>تغيير كلمة سر المشرف</label>
-          <div style="display:flex; gap:8px;">
-            <input type="password" class="soft-input" id="newAdminPasswordInput" placeholder="كلمة سر جديدة (4 أحرف فأكثر)" />
-            <button type="button" class="btn btn-outline btn-sm" id="saveNewPasswordBtn" style="height:42px;">تحديث</button>
-          </div>
-        </div>
-
-        <div class="admin-section">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <label style="margin:0;">المتصلون حالياً (<span id="adminActiveCount">0</span>)</label>
-            <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn">تحديث</button>
-          </div>
-          <div id="activeSessionsList"></div>
-        </div>
-
-        <div class="admin-section">
-          <label>الأجهزة المحظورة</label>
-          <div id="bannedClientsList"></div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px;">
-          <button type="button" class="btn btn-outline btn-sm" id="adminLogoutBtn">خروج المشرف</button>
-          <button type="button" class="btn btn-espresso btn-sm" id="doneAdminBtn">تم</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lockout Screen -->
-  <div class="lockout-overlay" id="lockoutOverlay" role="alertdialog" aria-modal="true">
-    <div class="lockout-box">
-      <h2 id="lockoutTitle">الموقع مكتمل العدد حالياً</h2>
-      <p id="lockoutDesc">وصل الموقع للحد الأقصى المسموح به من المستخدمين في نفس الوقت. يرجى المحاولة لاحقاً بعد خروج أحدهم.</p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="btn btn-gold" id="retryAccessBtn">إعادة المحاولة</button>
-        <button type="button" class="btn btn-outline" id="lockoutAdminBtn">دخول المشرف بكلمة السر</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Delete Confirmation Modal -->
   <div class="modal-backdrop" id="deleteModal" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -1742,6 +1693,7 @@
     };
     window.dispatchEvent(new Event('fb-ready'));
   </script>
+
   <script>
     (() => {
       const HIJRI_MONTHS = [
@@ -1751,6 +1703,8 @@
       ];
       const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
       const PACKAGE_PRESETS = ['فضي', 'ذهبي', 'الألماسي', 'امتياز', 'VIP'];
+      const ALLOWED_STATUSES = new Set(['نشط', 'منتهي', 'تأجل', 'ملغي']);
+      const ALLOWED_EVENT_TYPES = ['رجالي', 'نسائي', 'مواليد', 'إحلال', 'تخرج'];
 
       const PRINT_COLUMNS = [
         { key: 'idx', label: '#', visible: true },
@@ -1776,7 +1730,6 @@
       const els = {
         todayLine: $('todayLine'),
         searchInput: $('searchInput'),
-        openAdminBtn: $('openAdminBtn'),
         capacityDot: $('capacityDot'),
         capacityText: $('capacityText'),
         printAllBtn: $('printAllBtn'),
@@ -1824,6 +1777,8 @@
         brideName: $('brideName'),
         gregorianDate: $('gregorianDate'),
         weekdayPill: $('weekdayPill'),
+        hijriModeNumBtn: $('hijriModeNumBtn'),
+        hijriModeNameBtn: $('hijriModeNameBtn'),
         hijriDay: $('hijriDay'),
         hijriMonth: $('hijriMonth'),
         hijriYear: $('hijriYear'),
@@ -1853,645 +1808,12 @@
         studioCsvBtn: $('studioCsvBtn'),
         doPrintBtn: $('doPrintBtn'),
         closeStudioBtn: $('closeStudioBtn'),
-        adminModal: $('adminModal'),
-        closeAdminBtn: $('closeAdminBtn'),
-        adminLoginView: $('adminLoginView'),
-        adminLoginForm: $('adminLoginForm'),
-        adminPasswordInput: $('adminPasswordInput'),
-        adminPanelView: $('adminPanelView'),
-        maxUsersInput: $('maxUsersInput'),
-        saveMaxUsersBtn: $('saveMaxUsersBtn'),
-        newAdminPasswordInput: $('newAdminPasswordInput'),
-        saveNewPasswordBtn: $('saveNewPasswordBtn'),
-        adminActiveCount: $('adminActiveCount'),
-        refreshAdminBtn: $('refreshAdminBtn'),
-        activeSessionsList: $('activeSessionsList'),
-        bannedClientsList: $('bannedClientsList'),
-        adminLogoutBtn: $('adminLogoutBtn'),
-        doneAdminBtn: $('doneAdminBtn'),
-        lockoutOverlay: $('lockoutOverlay'),
-        lockoutTitle: $('lockoutTitle'),
-        lockoutDesc: $('lockoutDesc'),
-        retryAccessBtn: $('retryAccessBtn'),
-        lockoutAdminBtn: $('lockoutAdminBtn'),
         deleteModal: $('deleteModal'),
         deleteText: $('deleteText'),
         cancelDeleteBtn: $('cancelDeleteBtn'),
         confirmDeleteBtn: $('confirmDeleteBtn'),
         toast: $('toast')
       };
-
-      function getDeviceId() {
-        let did = localStorage.getItem('wb_device_id');
-        if (!did) {
-          did = 'dev_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-          localStorage.setItem('wb_device_id', did);
-        }
-        return did;
-      }
-
-      function getSessionId() {
-        let sid = sessionStorage.getItem('wb_session_id');
-        if (!sid) {
-          sid = 'ses_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-          sessionStorage.setItem('wb_session_id', sid);
-        }
-        return sid;
-      }
-
-      const DEVICE_ID = getDeviceId();
-      const SESSION_ID = getSessionId();
-
-      function getAdminToken() { return sessionStorage.getItem('wb_admin_token') || ''; }
-      function setAdminToken(tok) {
-        if (tok) sessionStorage.setItem('wb_admin_token', tok);
-        else sessionStorage.removeItem('wb_admin_token');
-      }
-
-      /* ---------- Standalone GitHub Pages Engine (LocalStorage + BroadcastChannel) ---------- */
-      const LS_BOOKINGS_KEY = 'wb_bookings_v1';
-      const LS_SETTINGS_KEY = 'wb_settings_v1';
-      const LS_SESSIONS_KEY = 'wb_sessions_v1';
-      const LS_TOKENS_KEY = 'wb_admin_tokens_v1';
-      const SESSION_TTL_MS = 20000;
-      const ADMIN_TOKEN_TTL_MS = 12 * 60 * 60 * 1000;
-      const ALLOWED_STATUSES = new Set(['نشط', 'منتهي', 'تأجل', 'ملغي']);
-      const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('wb_sync_v1') : null;
-
-      function broadcastLocalChange() {
-        if (syncChannel) {
-          try { syncChannel.postMessage({ source: SESSION_ID, ts: Date.now() }); } catch {}
-        }
-      }
-
-      function randomHex(byteCount = 8) {
-        const bytes = new Uint8Array(byteCount);
-        if (window.crypto && window.crypto.getRandomValues) {
-          window.crypto.getRandomValues(bytes);
-        } else {
-          for (let i = 0; i < byteCount; i++) bytes[i] = Math.floor(Math.random() * 256);
-        }
-        return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-      }
-
-      function sha256Hex(str) {
-        const bytes = new TextEncoder().encode(String(str));
-        const K = [
-          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-        ];
-        const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-        const bitLen = bytes.length * 8;
-        const totalLen = Math.ceil((bytes.length + 9) / 64) * 64;
-        const padded = new Uint8Array(totalLen);
-        padded.set(bytes);
-        padded[bytes.length] = 0x80;
-        const dv = new DataView(padded.buffer);
-        dv.setUint32(totalLen - 8, Math.floor(bitLen / 0x100000000), false);
-        dv.setUint32(totalLen - 4, bitLen >>> 0, false);
-
-        const w = new Uint32Array(64);
-        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-        for (let i = 0; i < totalLen; i += 64) {
-          for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
-          for (let j = 16; j < 64; j++) {
-            const s0 = rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3);
-            const s1 = rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10);
-            w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
-          }
-          let [a, b, c, d, e, f, g, h] = H;
-          for (let j = 0; j < 64; j++) {
-            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-            const ch = (e & f) ^ ((~e) & g);
-            const temp1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
-            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-            const maj = (a & b) ^ (a & c) ^ (b & c);
-            const temp2 = (S0 + maj) >>> 0;
-            h = g; g = f; f = e; e = (d + temp1) >>> 0;
-            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-          }
-          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
-          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
-          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
-          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
-        }
-        return H.map(v => v.toString(16).padStart(8, '0')).join('');
-      }
-
-      function readJsonLs(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch {
-          return fallback;
-        }
-      }
-
-      function writeJsonLs(key, val) {
-        localStorage.setItem(key, JSON.stringify(val));
-      }
-
-      function loadLocalSettings() {
-        const existing = readJsonLs(LS_SETTINGS_KEY, null);
-        if (existing && typeof existing === 'object' && existing.adminPasswordHash) {
-          if (!Array.isArray(existing.bannedClients)) existing.bannedClients = [];
-          return existing;
-        }
-        const salt = randomHex(12);
-        const defaults = {
-          maxUsers: 5,
-          adminSalt: salt,
-          adminPasswordHash: sha256Hex(`${salt}:123456`),
-          bannedClients: []
-        };
-        writeJsonLs(LS_SETTINGS_KEY, defaults);
-        return defaults;
-      }
-
-      function createInitialLocalBookings() {
-        const now = new Date();
-        const addDays = (days) => {
-          const d = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate() + days, 12, 0, 0));
-          return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
-        };
-        const enrich = (iso) => ({
-          weekday: getWeekday(iso),
-          hijriDate: formatHijri(toHijriParts(iso))
-        });
-        const d1 = addDays(5);
-        const d2 = addDays(14);
-        const d3 = addDays(25);
-        return [
-          {
-            id: 'w1', eventType: 'رجالي', clientName: 'خالد السبيعي', clientPhone: '0551408822',
-            hallName: 'قاعة الألماس للاحتفالات', groomName: 'فيصل', brideName: 'نورة',
-            gregorianDate: d1, ...enrich(d1), packageType: 'الألماسي',
-            notes: 'تجهيز القاعة الرجالية قبل المغرب.', bookingStatus: 'نشط', archived: false, archivedAt: null, createdAt: Date.now()
-          },
-          {
-            id: 'w2', eventType: 'نسائي', clientName: 'أم بدر الدوسري', clientPhone: '0509123341',
-            hallName: 'قاعة ليالي نجد', groomName: 'بدر', brideName: 'العنود',
-            gregorianDate: d2, ...enrich(d2), packageType: 'ذهبي',
-            notes: 'تنسيق إضاءة ناعمة لممر الزفة.', bookingStatus: 'نشط', archived: false, archivedAt: null, createdAt: Date.now()
-          },
-          {
-            id: 'w3', eventType: 'رجالي', clientName: 'فهد الشمري', clientPhone: '0567741092',
-            hallName: 'قاعة الريان الكبرى', groomName: 'سعود', brideName: 'سارة',
-            gregorianDate: d3, ...enrich(d3), packageType: 'فضي',
-            notes: 'تسليم أولي خلال 48 ساعة.', bookingStatus: 'نشط', archived: false, archivedAt: null, createdAt: Date.now()
-          }
-        ];
-      }
-
-      function loadLocalBookings() {
-        const raw = localStorage.getItem(LS_BOOKINGS_KEY);
-        let list;
-        let changed = false;
-        if (raw === null) {
-          list = createInitialLocalBookings();
-          changed = true;
-        } else {
-          const parsed = readJsonLs(LS_BOOKINGS_KEY, []);
-          list = Array.isArray(parsed) ? parsed : [];
-        }
-        const todayIso = getTodayIso();
-        list.forEach(b => {
-          if (!ALLOWED_STATUSES.has(b.bookingStatus)) {
-            b.bookingStatus = b.archived ? 'منتهي' : 'نشط';
-            changed = true;
-          }
-          if (b.gregorianDate && b.gregorianDate < todayIso) {
-            if (!b.archived) {
-              b.archived = true;
-              b.archivedAt = b.archivedAt || Date.now();
-              changed = true;
-            }
-            if (b.bookingStatus === 'نشط') {
-              b.bookingStatus = 'منتهي';
-              changed = true;
-            }
-          }
-        });
-        if (changed) writeJsonLs(LS_BOOKINGS_KEY, list);
-        return list;
-      }
-
-      function pruneLocalState() {
-        const now = Date.now();
-        const sessions = readJsonLs(LS_SESSIONS_KEY, {});
-        let sChanged = false;
-        Object.keys(sessions).forEach(sid => {
-          if (!sessions[sid] || (now - sessions[sid].lastSeen > SESSION_TTL_MS)) {
-            delete sessions[sid];
-            sChanged = true;
-          }
-        });
-        if (sChanged) writeJsonLs(LS_SESSIONS_KEY, sessions);
-
-        const tokens = readJsonLs(LS_TOKENS_KEY, {});
-        let tChanged = false;
-        Object.keys(tokens).forEach(tok => {
-          if (!tokens[tok] || now > tokens[tok]) {
-            delete tokens[tok];
-            tChanged = true;
-          }
-        });
-        if (tChanged) writeJsonLs(LS_TOKENS_KEY, tokens);
-        return { sessions, tokens };
-      }
-
-      function checkLocalAccess({ touch = true } = {}) {
-        const settings = loadLocalSettings();
-        const { sessions, tokens } = pruneLocalState();
-        const tok = getAdminToken();
-        const isAdmin = Boolean(tok && tokens[tok]);
-        const isBanned = !isAdmin && settings.bannedClients.some(b => b.deviceId === DEVICE_ID);
-        const activeCount = () => Object.keys(sessions).length;
-
-        if (isBanned) {
-          return { allowed: false, status: 'banned', activeCount: activeCount(), maxUsers: settings.maxUsers, isAdmin: false };
-        }
-
-        if (isAdmin) {
-          if (touch) {
-            sessions[SESSION_ID] = {
-              id: SESSION_ID, ip: 'محلي', deviceId: DEVICE_ID,
-              userAgent: navigator.userAgent.slice(0, 80), lastSeen: Date.now(), isAdmin: true
-            };
-            writeJsonLs(LS_SESSIONS_KEY, sessions);
-          }
-          return { allowed: true, status: 'ok', activeCount: activeCount(), maxUsers: settings.maxUsers, isAdmin: true };
-        }
-
-        if (sessions[SESSION_ID]) {
-          if (touch) {
-            sessions[SESSION_ID].lastSeen = Date.now();
-            sessions[SESSION_ID].deviceId = DEVICE_ID;
-            writeJsonLs(LS_SESSIONS_KEY, sessions);
-          }
-          return { allowed: true, status: 'ok', activeCount: activeCount(), maxUsers: settings.maxUsers, isAdmin: false };
-        }
-
-        if (activeCount() >= settings.maxUsers) {
-          return { allowed: false, status: 'full', activeCount: activeCount(), maxUsers: settings.maxUsers, isAdmin: false };
-        }
-
-        if (touch) {
-          sessions[SESSION_ID] = {
-            id: SESSION_ID, ip: 'محلي', deviceId: DEVICE_ID,
-            userAgent: navigator.userAgent.slice(0, 80), lastSeen: Date.now(), isAdmin: false
-          };
-          writeJsonLs(LS_SESSIONS_KEY, sessions);
-        }
-        return { allowed: true, status: 'ok', activeCount: activeCount(), maxUsers: settings.maxUsers, isAdmin: false };
-      }
-
-      async function fbGetBookings() {
-        const snap = await window.fb.getDocs(window.fb.collection(window.fb.db, 'bookings'));
-        const list = [];
-        const todayIso = getTodayIso();
-        snap.forEach(d => {
-          const b = { id: d.id, ...d.data() };
-          if (!ALLOWED_STATUSES.has(b.bookingStatus)) b.bookingStatus = b.archived ? 'منتهي' : 'نشط';
-          if (b.gregorianDate && b.gregorianDate < todayIso) {
-            b.archived = true;
-            if (b.bookingStatus === 'نشط') b.bookingStatus = 'منتهي';
-          }
-          list.push(b);
-        });
-        return list;
-      }
-
-      async function apiFetch(url, options = {}) {
-        const method = (options.method || 'GET').toUpperCase();
-        const body = options.body ? JSON.parse(options.body) : {};
-        const okRes = (data, status = 200) => ({ ok: true, status, data });
-        const errRes = (error, status = 400, extra = {}) => ({ ok: false, status, data: { error, ...extra } });
-
-        if (window.fb && window.fb.auth.currentUser) {
-          const todayIso = getTodayIso();
-          if (method === 'POST' && url === '/api/session/heartbeat') {
-            return okRes({ allowed: true, status: 'ok', activeCount: 1, maxUsers: 1, isAdmin: true });
-          }
-          if (url.startsWith('/api/bookings')) {
-            try {
-              if (method === 'GET' && url === '/api/bookings') {
-                const list = await fbGetBookings();
-                return okRes({ bookings: list });
-              }
-              if (method === 'POST' && url === '/api/bookings') {
-                const gDate = String(body.gregorianDate || '').trim();
-                const isPast = Boolean(gDate && gDate < todayIso);
-                let status = ALLOWED_STATUSES.has(body.bookingStatus) ? body.bookingStatus : 'نشط';
-                if (isPast && status === 'نشط') status = 'منتهي';
-                const isArchived = isPast || status !== 'نشط';
-                const id = 'wb_' + Date.now().toString(36) + randomHex(2);
-                const item = {
-                  id,
-                  eventType: normalizeEventType(body.eventType),
-                  gradGender: body.gradGender === 'خريجة' ? 'خريجة' : (body.gradGender === 'خريج' ? 'خريج' : ''),
-                  clientName: String(body.clientName || '').trim(),
-                  clientPhone: String(body.clientPhone || '').trim(),
-                  hallName: String(body.hallName || '').trim(),
-                  groomName: String(body.groomName || '').trim(),
-                  brideName: String(body.brideName || '').trim(),
-                  gregorianDate: gDate,
-                  hijriDate: String(body.hijriDate || '').trim(),
-                  weekday: String(body.weekday || '').trim(),
-                  packageType: String(body.packageType || 'ذهبي').trim(),
-                  notes: String(body.notes || '').trim(),
-                  bookingStatus: status,
-                  archived: isArchived,
-                  archivedAt: isArchived ? Date.now() : null,
-                  createdAt: Date.now()
-                };
-                if (!item.clientName || !item.clientPhone || !item.hallName || !item.gregorianDate) {
-                  return errRes('يرجى تعبئة الحقول المطلوبة', 400);
-                }
-                await window.fb.setDoc(window.fb.doc(window.fb.db, 'bookings', id), item);
-                const list = await fbGetBookings();
-                return okRes({ booking: item, bookings: list }, 201);
-              }
-              if (method === 'POST' && url.endsWith('/status')) {
-                const id = decodeURIComponent(url.replace('/api/bookings/', '').replace('/status', ''));
-                const existing = bookings.find(b => b.id === id);
-                if (!existing) return errRes('الحجز غير موجود', 404);
-                const status = ALLOWED_STATUSES.has(body.bookingStatus) ? body.bookingStatus : 'نشط';
-                const isPast = Boolean(existing.gregorianDate && existing.gregorianDate < todayIso);
-                if (status === 'نشط' && isPast) {
-                  return errRes('تاريخ الحجز انتهى — عدّل التاريخ لموعد قادم لاستعادته كنشط.', 400);
-                }
-                const updated = {
-                  ...existing,
-                  bookingStatus: status,
-                  archived: status !== 'نشط',
-                  archivedAt: status !== 'نشط' ? Date.now() : null,
-                  updatedAt: Date.now()
-                };
-                await window.fb.setDoc(window.fb.doc(window.fb.db, 'bookings', id), updated);
-                const list = await fbGetBookings();
-                return okRes({ booking: updated, bookings: list });
-              }
-              if (method === 'PUT' && url.startsWith('/api/bookings/')) {
-                const id = decodeURIComponent(url.replace('/api/bookings/', ''));
-                const existing = bookings.find(b => b.id === id);
-                if (!existing) return errRes('الحجز غير موجود', 404);
-                const gDate = String(body.gregorianDate || '').trim();
-                const isPast = Boolean(gDate && gDate < todayIso);
-                let status = ALLOWED_STATUSES.has(body.bookingStatus) ? body.bookingStatus : (existing.bookingStatus || 'نشط');
-                if (isPast && status === 'نشط') status = 'منتهي';
-                if (!isPast && existing.gregorianDate < todayIso && status === 'منتهي') status = 'نشط';
-                const isArchived = isPast || status !== 'نشط';
-                const updated = {
-                  ...existing,
-                  eventType: normalizeEventType(body.eventType),
-                  gradGender: body.gradGender === 'خريجة' ? 'خريجة' : (body.gradGender === 'خريج' ? 'خريج' : ''),
-                  clientName: String(body.clientName || '').trim(),
-                  clientPhone: String(body.clientPhone || '').trim(),
-                  hallName: String(body.hallName || '').trim(),
-                  groomName: String(body.groomName || '').trim(),
-                  brideName: String(body.brideName || '').trim(),
-                  gregorianDate: gDate,
-                  hijriDate: String(body.hijriDate || '').trim(),
-                  weekday: String(body.weekday || '').trim(),
-                  packageType: String(body.packageType || 'ذهبي').trim(),
-                  notes: String(body.notes || '').trim(),
-                  bookingStatus: status,
-                  archived: isArchived,
-                  archivedAt: isArchived ? (existing.archivedAt || Date.now()) : null,
-                  updatedAt: Date.now()
-                };
-                await window.fb.setDoc(window.fb.doc(window.fb.db, 'bookings', id), updated);
-                const list = await fbGetBookings();
-                return okRes({ booking: updated, bookings: list });
-              }
-              if (method === 'DELETE' && url.startsWith('/api/bookings/')) {
-                const id = decodeURIComponent(url.replace('/api/bookings/', ''));
-                await window.fb.deleteDoc(window.fb.doc(window.fb.db, 'bookings', id));
-                const list = await fbGetBookings();
-                return okRes({ bookings: list });
-              }
-            } catch (err) {
-              console.error(err);
-              return errRes('حدث خطأ في الاتصال بقاعدة البيانات: ' + (err.message || err), 500);
-            }
-          }
-        }
-
-
-        if (method === 'POST' && url === '/api/session/heartbeat') {
-          const access = checkLocalAccess({ touch: true });
-          return { ok: access.allowed, status: access.allowed ? 200 : 403, data: access };
-        }
-
-        if (method === 'POST' && url === '/api/admin/login') {
-          const settings = loadLocalSettings();
-          const hash = sha256Hex(`${settings.adminSalt}:${String(body.password || '')}`);
-          if (hash !== settings.adminPasswordHash) return errRes('كلمة السر غير صحيحة', 401);
-          const token = randomHex(16);
-          const tokens = readJsonLs(LS_TOKENS_KEY, {});
-          tokens[token] = Date.now() + ADMIN_TOKEN_TTL_MS;
-          writeJsonLs(LS_TOKENS_KEY, tokens);
-          const sessions = readJsonLs(LS_SESSIONS_KEY, {});
-          sessions[SESSION_ID] = {
-            id: SESSION_ID, ip: 'محلي', deviceId: DEVICE_ID,
-            userAgent: navigator.userAgent.slice(0, 80), lastSeen: Date.now(), isAdmin: true
-          };
-          writeJsonLs(LS_SESSIONS_KEY, sessions);
-          return okRes({ ok: true, adminToken: token, maxUsers: settings.maxUsers });
-        }
-
-        if (method === 'POST' && url === '/api/admin/logout') {
-          const tok = getAdminToken();
-          if (tok) {
-            const tokens = readJsonLs(LS_TOKENS_KEY, {});
-            delete tokens[tok];
-            writeJsonLs(LS_TOKENS_KEY, tokens);
-          }
-          const sessions = readJsonLs(LS_SESSIONS_KEY, {});
-          if (sessions[SESSION_ID]) {
-            sessions[SESSION_ID].isAdmin = false;
-            writeJsonLs(LS_SESSIONS_KEY, sessions);
-          }
-          return okRes({ ok: true });
-        }
-
-        if (url.startsWith('/api/admin/')) {
-          const { sessions, tokens } = pruneLocalState();
-          const tok = getAdminToken();
-          if (!tok || !tokens[tok]) return errRes('غير مصرح — يرجى إدخال كلمة سر المشرف', 401);
-          const settings = loadLocalSettings();
-
-          if (method === 'GET' && url === '/api/admin/status') {
-            const list = Object.values(sessions).map(s => ({
-              ...s,
-              secondsAgo: Math.max(0, Math.round((Date.now() - s.lastSeen) / 1000))
-            }));
-            return okRes({
-              maxUsers: settings.maxUsers,
-              activeCount: list.length,
-              activeSessions: list,
-              bannedClients: settings.bannedClients
-            });
-          }
-
-          if (method === 'POST' && url === '/api/admin/settings') {
-            if (body.maxUsers !== undefined) {
-              const num = Number(body.maxUsers);
-              if (!Number.isInteger(num) || num < 1 || num > 500) {
-                return errRes('يرجى إدخال عدد صحيح بين 1 و 500', 400);
-              }
-              settings.maxUsers = num;
-            }
-            if (body.newPassword && String(body.newPassword).trim().length >= 4) {
-              const newSalt = randomHex(12);
-              settings.adminSalt = newSalt;
-              settings.adminPasswordHash = sha256Hex(`${newSalt}:${String(body.newPassword).trim()}`);
-            }
-            writeJsonLs(LS_SETTINGS_KEY, settings);
-            broadcastLocalChange();
-            return okRes({ ok: true, maxUsers: settings.maxUsers });
-          }
-
-          if (method === 'POST' && url === '/api/admin/ban') {
-            const sess = sessions[String(body.sessionId || '')];
-            if (!sess) return errRes('الجلسة غير موجودة', 404);
-            if (sess.isAdmin) return errRes('لا يمكن حظر جلسة المشرف', 400);
-            if (!settings.bannedClients.some(b => b.deviceId === sess.deviceId)) {
-              settings.bannedClients.push({
-                id: randomHex(6), ip: sess.ip, deviceId: sess.deviceId,
-                userAgent: sess.userAgent, bannedAt: new Date().toISOString()
-              });
-              writeJsonLs(LS_SETTINGS_KEY, settings);
-            }
-            delete sessions[sess.id];
-            writeJsonLs(LS_SESSIONS_KEY, sessions);
-            broadcastLocalChange();
-            return okRes({ ok: true });
-          }
-
-          if (method === 'POST' && url === '/api/admin/unban') {
-            settings.bannedClients = settings.bannedClients.filter(b => b.id !== body.banId);
-            writeJsonLs(LS_SETTINGS_KEY, settings);
-            broadcastLocalChange();
-            return okRes({ ok: true });
-          }
-        }
-
-        if (url.startsWith('/api/bookings')) {
-          const access = checkLocalAccess({ touch: true });
-          if (!access.allowed) return { ok: false, status: 403, data: access };
-
-          const todayIso = getTodayIso();
-          let list = loadLocalBookings();
-
-          if (method === 'GET' && url === '/api/bookings') {
-            return okRes({ bookings: list });
-          }
-
-          if (method === 'POST' && url === '/api/bookings') {
-            const gDate = String(body.gregorianDate || '').trim();
-            const isPast = Boolean(gDate && gDate < todayIso);
-            let status = ALLOWED_STATUSES.has(body.bookingStatus) ? body.bookingStatus : 'نشط';
-            if (isPast && status === 'نشط') status = 'منتهي';
-            const isArchived = isPast || status !== 'نشط';
-            const item = {
-              id: 'wb_' + Date.now().toString(36) + randomHex(2),
-              eventType: normalizeEventType(body.eventType),
-                  gradGender: body.gradGender === 'خريجة' ? 'خريجة' : (body.gradGender === 'خريج' ? 'خريج' : ''),
-              clientName: String(body.clientName || '').trim(),
-              clientPhone: String(body.clientPhone || '').trim(),
-              hallName: String(body.hallName || '').trim(),
-              groomName: String(body.groomName || '').trim(),
-              brideName: String(body.brideName || '').trim(),
-              gregorianDate: gDate,
-              hijriDate: String(body.hijriDate || '').trim(),
-              weekday: String(body.weekday || '').trim(),
-              packageType: String(body.packageType || 'ذهبي').trim(),
-              notes: String(body.notes || '').trim(),
-              bookingStatus: status,
-              archived: isArchived,
-              archivedAt: isArchived ? Date.now() : null,
-              createdAt: Date.now()
-            };
-            if (!item.clientName || !item.clientPhone || !item.hallName || !item.gregorianDate) {
-              return errRes('يرجى تعبئة الحقول المطلوبة', 400);
-            }
-            list.push(item);
-            writeJsonLs(LS_BOOKINGS_KEY, list);
-            broadcastLocalChange();
-            return okRes({ booking: item, bookings: list }, 201);
-          }
-
-          if (method === 'POST' && url.endsWith('/status')) {
-            const id = decodeURIComponent(url.replace('/api/bookings/', '').replace('/status', ''));
-            const idx = list.findIndex(b => b.id === id);
-            if (idx === -1) return errRes('الحجز غير موجود', 404);
-            const status = ALLOWED_STATUSES.has(body.bookingStatus) ? body.bookingStatus : 'نشط';
-            const isPast = Boolean(list[idx].gregorianDate && list[idx].gregorianDate < todayIso);
-            if (status === 'نشط' && isPast) {
-              return errRes('تاريخ الحجز انتهى — عدّل التاريخ لموعد قادم لاستعادته كنشط.', 400);
-            }
-            list[idx].bookingStatus = status;
-            list[idx].archived = status !== 'نشط';
-            list[idx].archivedAt = list[idx].archived ? Date.now() : null;
-            list[idx].updatedAt = Date.now();
-            writeJsonLs(LS_BOOKINGS_KEY, list);
-            broadcastLocalChange();
-            return okRes({ booking: list[idx], bookings: list });
-          }
-
-          if (method === 'PUT' && url.startsWith('/api/bookings/')) {
-            const id = decodeURIComponent(url.replace('/api/bookings/', ''));
-            const idx = list.findIndex(b => b.id === id);
-            if (idx === -1) return errRes('الحجز غير موجود', 404);
-            const gDate = String(body.gregorianDate || '').trim();
-            const isPast = Boolean(gDate && gDate < todayIso);
-            let status = ALLOWED_STATUSES.has(body.bookingStatus) ? body.bookingStatus : (list[idx].bookingStatus || 'نشط');
-            if (isPast && status === 'نشط') status = 'منتهي';
-            if (!isPast && list[idx].gregorianDate < todayIso && status === 'منتهي') status = 'نشط';
-            const isArchived = isPast || status !== 'نشط';
-            list[idx] = {
-              ...list[idx],
-              eventType: normalizeEventType(body.eventType),
-                  gradGender: body.gradGender === 'خريجة' ? 'خريجة' : (body.gradGender === 'خريج' ? 'خريج' : ''),
-              clientName: String(body.clientName || '').trim(),
-              clientPhone: String(body.clientPhone || '').trim(),
-              hallName: String(body.hallName || '').trim(),
-              groomName: String(body.groomName || '').trim(),
-              brideName: String(body.brideName || '').trim(),
-              gregorianDate: gDate,
-              hijriDate: String(body.hijriDate || '').trim(),
-              weekday: String(body.weekday || '').trim(),
-              packageType: String(body.packageType || 'ذهبي').trim(),
-              notes: String(body.notes || '').trim(),
-              bookingStatus: status,
-              archived: isArchived,
-              archivedAt: isArchived ? (list[idx].archivedAt || Date.now()) : null,
-              updatedAt: Date.now()
-            };
-            writeJsonLs(LS_BOOKINGS_KEY, list);
-            broadcastLocalChange();
-            return okRes({ booking: list[idx], bookings: list });
-          }
-
-          if (method === 'DELETE' && url.startsWith('/api/bookings/')) {
-            const id = decodeURIComponent(url.replace('/api/bookings/', ''));
-            list = list.filter(b => b.id !== id);
-            writeJsonLs(LS_BOOKINGS_KEY, list);
-            broadcastLocalChange();
-            return okRes({ bookings: list });
-          }
-        }
-
-        return errRes('Not found', 404);
-      }
 
       let bookings = [];
       let selectedIds = new Set();
@@ -2502,13 +1824,17 @@
       let mostCrowdedDate = '';
       let currentCrowdSig = '';
       let dismissedCrowdSig = '';
+      let hijriInputMode = 'num'; // 'num' or 'name'
+      let currentUserRole = 'admin'; // 'admin' or 'worker'
 
-      function normalizeServicesText(val) {
-        if (Array.isArray(val)) return val.join('، ');
-        return String(val || '').trim();
+      function randomHex(byteCount = 4) {
+        const bytes = new Uint8Array(byteCount);
+        if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+        else for (let i = 0; i < byteCount; i++) bytes[i] = Math.floor(Math.random() * 256);
+        return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
       }
 
-      /* ---------- Open, Error-Free Date Conversion ---------- */
+      /* ---------- Date Helpers (Numeric Hijri Format in Table) ---------- */
       function getTodayIso() {
         const d = new Date();
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -2542,9 +1868,22 @@
         }
       }
 
-      function formatHijri(parts) {
+      // Numeric Hijri format: 1448/10/07 هـ
+      function formatHijriNumeric(parts) {
+        if (!parts) return '—';
+        const mm = String(parts.month).padStart(2, '0');
+        const dd = String(parts.day).padStart(2, '0');
+        return `${parts.year}/${mm}/${dd} هـ`;
+      }
+
+      // Text Month Hijri format: 7 شوال 1448 هـ
+      function formatHijriText(parts) {
         if (!parts) return '—';
         return `${parts.day} ${HIJRI_MONTHS[parts.month - 1]} ${parts.year} هـ`;
+      }
+
+      function formatHijriByMode(parts, mode = hijriInputMode) {
+        return mode === 'name' ? formatHijriText(parts) : formatHijriNumeric(parts);
       }
 
       function hijriToGregorian(hYear, hMonth, hDay) {
@@ -2589,11 +1928,33 @@
         showToast.t = setTimeout(() => els.toast.classList.remove('show'), 3200);
       }
 
+      function populateHijriMonthOptions() {
+        const currentVal = els.hijriMonth.value;
+        els.hijriMonth.innerHTML = '';
+        HIJRI_MONTHS.forEach((m, i) => {
+          const num = i + 1;
+          const label = hijriInputMode === 'num' ? `${String(num).padStart(2, '0')}` : `${num} - ${m}`;
+          els.hijriMonth.add(new Option(label, num));
+        });
+        if (currentVal) els.hijriMonth.value = currentVal;
+      }
+
+      function setHijriInputMode(mode) {
+        hijriInputMode = mode === 'name' ? 'name' : 'num';
+        els.hijriModeNumBtn.classList.toggle('active', hijriInputMode === 'num');
+        els.hijriModeNameBtn.classList.toggle('active', hijriInputMode === 'name');
+        populateHijriMonthOptions();
+        if (parseIsoUtc(els.gregorianDate.value)) {
+          const h = toHijriParts(els.gregorianDate.value);
+          els.dateSummary.textContent = `${getWeekday(els.gregorianDate.value)}، ${formatHijriByMode(h)} • ${els.gregorianDate.value} م`;
+        }
+      }
+
       function initHeaderAndHijri() {
         const iso = getTodayIso();
         const h = toHijriParts(iso);
-        els.todayLine.textContent = `${getWeekday(iso)} • ${iso} م • ${formatHijri(h)}`;
-        HIJRI_MONTHS.forEach((m, i) => els.hijriMonth.add(new Option(`${i + 1} - ${m}`, i + 1)));
+        els.todayLine.textContent = `${getWeekday(iso)} • ${iso} م • ${formatHijriNumeric(h)}`;
+        populateHijriMonthOptions();
       }
 
       function setDateError(msg) {
@@ -2635,7 +1996,7 @@
           els.hijriDay.value = h.day;
           els.hijriMonth.value = h.month;
           els.hijriYear.value = h.year;
-          els.dateSummary.textContent = `${day}، ${formatHijri(h)} • ${iso} م`;
+          els.dateSummary.textContent = `${day}، ${formatHijriByMode(h)} • ${iso} م`;
         }
         updateDrawerCrowdWarning(iso);
       }
@@ -2645,10 +2006,7 @@
         const mRaw = Number(els.hijriMonth.value);
         const yRaw = Number(els.hijriYear.value);
 
-        if (!clamp && (String(els.hijriYear.value).length < 4 || !dRaw || !yRaw)) {
-          return;
-        }
-
+        if (!clamp && (String(els.hijriYear.value).length < 4 || !dRaw || !yRaw)) return;
         if (dRaw < 1 || dRaw > 30 || mRaw < 1 || mRaw > 12 || yRaw < 1357 || yRaw > 1550) {
           setDateError('يرجى إدخال يوم (1-30) وسنة هجرية صحيحة (1357 - 1550).');
           return;
@@ -2661,73 +2019,13 @@
         els.weekdayPill.textContent = getWeekday(iso);
 
         if (actualH) {
-          if (clamp && actualH.day !== dRaw) {
-            els.hijriDay.value = actualH.day;
-          }
-          els.dateSummary.textContent = `${getWeekday(iso)}، ${formatHijri(actualH)} • ${iso} م`;
+          if (clamp && actualH.day !== dRaw) els.hijriDay.value = actualH.day;
+          els.dateSummary.textContent = `${getWeekday(iso)}، ${formatHijriByMode(actualH)} • ${iso} م`;
         }
         updateDrawerCrowdWarning(iso);
       }
 
-      /* ---------- Session & Access Heartbeat ---------- */
-      function applyAccessState(access) {
-        if (!access) return;
-        els.capacityText.textContent = `المتصلون: ${access.activeCount ?? 0} / ${access.maxUsers ?? 5}`;
-        els.capacityDot.style.background = (access.activeCount >= access.maxUsers) ? 'var(--gold)' : 'var(--success)';
-
-        if (access.allowed) {
-          els.lockoutOverlay.classList.remove('open');
-        } else {
-          if (access.status === 'banned') {
-            els.lockoutTitle.textContent = 'تم حظر هذا الجهاز من الدخول';
-            els.lockoutDesc.textContent = 'قام المشرف بحظر وصول هذا الجهاز للموقع. تواصل مع المشرف أو سجل الدخول كمشرف.';
-          } else {
-            els.lockoutTitle.textContent = `الموقع مكتمل العدد (${access.activeCount} / ${access.maxUsers})`;
-            els.lockoutDesc.textContent = 'وصل الموقع للحد الأقصى المسموح به من الأشخاص حالياً. يرجى المحاولة بعد خروج أحد المستخدمين.';
-          }
-          els.lockoutOverlay.classList.add('open');
-        }
-      }
-
-      async function heartbeatAndLoad() {
-        const res = await apiFetch('/api/session/heartbeat', { method: 'POST', body: '{}' });
-        applyAccessState(res.data);
-        if (res.ok && res.data.allowed) {
-          await fetchBookings();
-        }
-      }
-
-      async function fetchBookings() {
-        const res = await apiFetch('/api/bookings');
-        if (res.ok && Array.isArray(res.data.bookings)) {
-          bookings = res.data.bookings;
-          render();
-        } else if (res.status === 403) {
-          applyAccessState(res.data);
-        }
-      }
-
-      /* ---------- Form Drawer ---------- */
-      function getSelectedPackage() {
-        return document.querySelector('input[name="pkg"]:checked')?.value || 'ذهبي';
-      }
-
-      function setSelectedPackage(val) {
-        if (PACKAGE_PRESETS.includes(val)) {
-          const radio = document.querySelector(`input[name="pkg"][value="${val}"]`);
-          if (radio) radio.checked = true;
-          els.customPackageWrap.style.display = 'none';
-          els.customPackageInput.value = '';
-        } else {
-          $('pkgCustom').checked = true;
-          els.customPackageWrap.style.display = 'block';
-          els.customPackageInput.value = val;
-        }
-      }
-
-
-      const ALLOWED_EVENT_TYPES = ['رجالي', 'نسائي', 'مواليد', 'إحلال', 'تخرج'];
-
+      /* ---------- Event Type Helpers ---------- */
       function normalizeEventType(val) {
         return ALLOWED_EVENT_TYPES.includes(val) ? val : 'رجالي';
       }
@@ -2738,7 +2036,7 @@
         if (t === 'مواليد') return { type: t, rowTone: 'row-baby', badgeCls: 'event-baby', bg: '#ECF7F3' };
         if (t === 'إحلال') return { type: t, rowTone: 'row-replace', badgeCls: 'event-replace', bg: '#F3F1ED' };
         if (t === 'تخرج') return { type: t, rowTone: 'row-grad', badgeCls: 'event-grad', bg: '#EEF2FA' };
-        return { type: 'رجالي', rowTone: 'row-men', badgeCls: 'event-men', bg: '#EEF1F4' };
+        return { type: 'رجالي', rowTone: 'row-men', badgeCls: 'event-men', bg: '#FEF9C3' };
       }
 
       function getEventTitleText(b) {
@@ -2757,6 +2055,16 @@
         const t = normalizeEventType(b.eventType);
         if (t === 'تخرج') return `تخرج • ${b.gradGender === 'خريجة' ? 'خريجة' : 'خريج'}`;
         return t;
+      }
+
+      function getEventTypeBadgeHtml(b) {
+        const t = normalizeEventType(b.eventType);
+        const label = escapeHtml(getEventTypeBadgeLabel(b));
+        if (t === 'رجالي') {
+          return `<span class="event-badge event-men">${label} <span aria-hidden="true">👤</span></span>`;
+        }
+        const evUi = getEventUi(t);
+        return `<span class="event-badge ${evUi.badgeCls}">${label}</span>`;
       }
 
       function updateEventTypeFieldsUI() {
@@ -2791,15 +2099,32 @@
         updateEventTypeFieldsUI();
       }
 
+      function getSelectedPackage() {
+        return document.querySelector('input[name="pkg"]:checked')?.value || 'ذهبي';
+      }
+
+      function setSelectedPackage(val) {
+        if (PACKAGE_PRESETS.includes(val)) {
+          const radio = document.querySelector(`input[name="pkg"][value="${val}"]`);
+          if (radio) radio.checked = true;
+          els.customPackageWrap.style.display = 'none';
+          els.customPackageInput.value = '';
+        } else {
+          $('pkgCustom').checked = true;
+          els.customPackageWrap.style.display = 'block';
+          els.customPackageInput.value = val;
+        }
+      }
+
       function syncBodyScrollLock() {
         const hasOverlay = els.bookingDrawer.classList.contains('open')
           || els.studioModal.classList.contains('open')
-          || els.adminModal.classList.contains('open')
           || els.deleteModal.classList.contains('open');
         document.body.classList.toggle('no-scroll', hasOverlay);
       }
 
       function openDrawer(editItem = null) {
+        if (currentUserRole !== 'admin') return;
         els.bookingForm.reset();
         setDateError('');
         if (editItem) {
@@ -2917,6 +2242,11 @@
         els.filterCrowdedBtn.style.display = 'inline-flex';
       }
 
+      function getNumericHijriForBooking(b) {
+        const parts = toHijriParts(b.gregorianDate);
+        return parts ? formatHijriNumeric(parts) : (b.hijriDate || '—');
+      }
+
       function buildSearchableDateTokens(b) {
         const iso = b.gregorianDate || '';
         const parts = iso.split('-');
@@ -2930,20 +2260,12 @@
         const mName = gregMonthsAr[Number(mm) - 1] || '';
         const hParts = toHijriParts(iso);
         const hTokens = hParts
-          ? `${hParts.month}-${hParts.year} ${String(hParts.month).padStart(2, '0')}-${hParts.year} ${hParts.year}-${String(hParts.month).padStart(2, '0')}`
+          ? `${formatHijriNumeric(hParts)} ${formatHijriText(hParts)} ${hParts.month}-${hParts.year} ${String(hParts.month).padStart(2, '0')}-${hParts.year}`
           : '';
         return [
-          iso,
-          `${yyyy}-${mm}`,
-          `${mm}-${yyyy}`,
-          `${mNum}-${yyyy}`,
-          `${mm}/${yyyy}`,
-          `${mNum}/${yyyy}`,
-          `${mName} ${yyyy}`,
-          `شهر ${mNum}`,
-          `شهر ${mm}`,
-          b.hijriDate || '',
-          hTokens
+          iso, `${yyyy}-${mm}`, `${mm}-${yyyy}`, `${mNum}-${yyyy}`,
+          `${mm}/${yyyy}`, `${mNum}/${yyyy}`, `${mName} ${yyyy}`,
+          `شهر ${mNum}`, `شهر ${mm}`, b.hijriDate || '', hTokens
         ].join(' ');
       }
 
@@ -3001,7 +2323,6 @@
             if (activeFilter === 'archive') {
               if (!archived) return false;
             } else if (!isSearchingAny && archived) {
-              // Auto-hide archived bookings from active views unless user is searching or querying a month
               return false;
             }
 
@@ -3048,8 +2369,8 @@
           const d = daysUntil(next.gregorianDate);
           const when = d === 0 ? 'اليوم' : d === 1 ? 'غداً' : `بعد ${d} يوم`;
           els.nextTitle.textContent = `${getEventTitleText(next)} (${getEventTypeBadgeLabel(next)})`;
-          els.nextSub.textContent = `${when} • ${next.hallName} • ${next.hijriDate}`;
-          els.editNextBtn.style.display = 'grid';
+          els.nextSub.textContent = `${when} • ${next.hallName} • ${getNumericHijriForBooking(next)}`;
+          els.editNextBtn.style.display = currentUserRole === 'admin' ? 'grid' : 'none';
         } else {
           nextBookingId = null;
           els.nextTitle.textContent = 'لا توجد حجوزات قادمة';
@@ -3071,11 +2392,11 @@
         updateCrowdBanner(dateCounts);
 
         const list = getFilteredBookings();
-        const today = getTodayIso();
-
         els.resultsMeta.textContent = `عرض ${list.length} من ${bookings.length} حجز`;
         els.selectAllCheck.checked = list.length > 0 && list.every(b => selectedIds.has(b.id));
         updateSelectionBar();
+
+        const isAdmin = currentUserRole === 'admin';
 
         if (list.length === 0) {
           const emptyHtml = `
@@ -3094,53 +2415,53 @@
           const stUi = getStatusUi(b);
           const checked = selectedIds.has(b.id) ? 'checked' : '';
           const evUi = getEventUi(b.eventType);
-          const evType = evUi.type;
           const rowTone = evUi.rowTone;
-          const evBadgeCls = evUi.badgeCls;
 
           const sameDayCount = archived ? 0 : (dateCounts[b.gregorianDate] || 1);
           const crowdClass = sameDayCount >= 5 ? 'crowd-high' : (sameDayCount >= 3 ? 'crowd-mild' : '');
           const crowdBadge = sameDayCount >= 5
-            ? `<span class="crowd-pill crowd-pill-high">تحذير: ${sameDayCount} حجوزات</span>`
-            : (sameDayCount >= 3 ? `<span class="crowd-pill crowd-pill-mild">${sameDayCount} حجوزات</span>` : '');
+            ? `<div class="crowd-pill crowd-pill-high">تحذير: ${sameDayCount}</div>`
+            : (sameDayCount >= 3 ? `<div class="crowd-pill crowd-pill-mild">${sameDayCount} حجوزات</div>` : '');
 
-          const statusSelectHtml = `
-            <select class="status-select ${stUi.cls}" data-status-select="${escapeHtml(b.id)}" aria-label="تغيير حالة الحجز">
-              <option value="نشط" ${stUi.code === 'نشط' ? 'selected' : ''}>${stUi.code === 'نشط' ? escapeHtml(stUi.label) : 'استعادة كنشط'}</option>
-              <option value="منتهي" ${stUi.code === 'منتهي' ? 'selected' : ''}>منتهي • مؤرشف</option>
-              <option value="تأجل" ${stUi.code === 'تأجل' ? 'selected' : ''}>تأجل • مؤرشف</option>
-              <option value="ملغي" ${stUi.code === 'ملغي' ? 'selected' : ''}>ملغي • مؤرشف</option>
-            </select>
-          `;
+          const hijriDisplay = getNumericHijriForBooking(b);
           const singleLineNotes = String(b.notes || '—').replace(/\s+/g, ' ').trim();
+
+          const statusHtml = isAdmin
+            ? `<select class="status-select ${stUi.cls}" data-status-select="${escapeHtml(b.id)}" aria-label="تغيير حالة الحجز">
+                <option value="نشط" ${stUi.code === 'نشط' ? 'selected' : ''}>${stUi.code === 'نشط' ? escapeHtml(stUi.label) : 'استعادة كنشط'}</option>
+                <option value="منتهي" ${stUi.code === 'منتهي' ? 'selected' : ''}>منتهي • مؤرشف</option>
+                <option value="تأجل" ${stUi.code === 'تأجل' ? 'selected' : ''}>تأجل • مؤرشف</option>
+                <option value="ملغي" ${stUi.code === 'ملغي' ? 'selected' : ''}>ملغي • مؤرشف</option>
+              </select>`
+            : `<span class="status-tag ${stUi.cls}">${escapeHtml(stUi.label)}</span>`;
 
           return `
             <tr class="${rowTone} ${crowdClass} ${archived ? 'row-archived' : ''} ${checked ? 'is-selected' : ''}">
               <td style="text-align:center;">
                 <input type="checkbox" class="row-check" data-select="${escapeHtml(b.id)}" ${checked} aria-label="تحديد الحجز" />
               </td>
-              <td>${i + 1}</td>
-              <td><span class="event-badge ${evBadgeCls}">${escapeHtml(getEventTypeBadgeLabel(b))}</span></td>
+              <td style="text-align:center;">${i + 1}</td>
+              <td class="nowrap-cell">${getEventTypeBadgeHtml(b)}</td>
               <td><strong>${escapeHtml(b.clientName)}</strong></td>
-              <td dir="ltr" style="text-align:right;">${escapeHtml(b.clientPhone)}</td>
+              <td class="nowrap-cell" dir="ltr" style="text-align:right;">${escapeHtml(b.clientPhone)}</td>
               <td>${escapeHtml(b.hallName)}</td>
               <td>${escapeHtml(b.groomName)}</td>
               <td>${escapeHtml(b.brideName)}</td>
-              <td>${escapeHtml(b.weekday)}</td>
-              <td><span>${escapeHtml(b.gregorianDate)}</span>${crowdBadge}</td>
-              <td>${escapeHtml(b.hijriDate)}</td>
-              <td><span class="pkg-badge">${escapeHtml(b.packageType)}</span></td>
-              <td style="color:var(--ink-muted);">${escapeHtml(singleLineNotes)}</td>
-              <td>${statusSelectHtml}</td>
-              <td>
+              <td class="nowrap-cell">${escapeHtml(b.weekday)}</td>
+              <td class="nowrap-cell"><div>${escapeHtml(b.gregorianDate)}</div>${crowdBadge}</td>
+              <td class="nowrap-cell" dir="ltr" style="text-align:right;">${escapeHtml(hijriDisplay)}</td>
+              <td class="nowrap-cell"><span class="pkg-badge">${escapeHtml(b.packageType)}</span></td>
+              <td class="notes-cell">${escapeHtml(singleLineNotes)}</td>
+              <td>${statusHtml}</td>
+              <td class="admin-only">
                 <div class="cell-actions">
                   <button type="button" class="icon-btn" data-edit="${escapeHtml(b.id)}" title="تعديل" aria-label="تعديل">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
                     </svg>
                   </button>
                   <button type="button" class="icon-btn del" data-del="${escapeHtml(b.id)}" title="حذف" aria-label="حذف">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <polyline points="3 6 5 6 21 6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                     </svg>
                   </button>
@@ -3155,9 +2476,7 @@
           const stUi = getStatusUi(b);
           const checked = selectedIds.has(b.id) ? 'checked' : '';
           const evUi = getEventUi(b.eventType);
-          const evType = evUi.type;
           const rowTone = evUi.rowTone;
-          const evBadgeCls = evUi.badgeCls;
 
           const sameDayCount = archived ? 0 : (dateCounts[b.gregorianDate] || 1);
           const crowdClass = sameDayCount >= 5 ? 'crowd-high' : (sameDayCount >= 3 ? 'crowd-mild' : '');
@@ -3165,30 +2484,34 @@
             ? `<span class="crowd-pill crowd-pill-high">تحذير: ${sameDayCount} حجوزات</span>`
             : (sameDayCount >= 3 ? `<span class="crowd-pill crowd-pill-mild">${sameDayCount} حجوزات</span>` : '');
 
+          const statusHtml = isAdmin
+            ? `<select class="status-select ${stUi.cls}" data-status-select="${escapeHtml(b.id)}" aria-label="تغيير حالة الحجز">
+                <option value="نشط" ${stUi.code === 'نشط' ? 'selected' : ''}>${stUi.code === 'نشط' ? escapeHtml(stUi.label) : 'استعادة كنشط'}</option>
+                <option value="منتهي" ${stUi.code === 'منتهي' ? 'selected' : ''}>منتهي • مؤرشف</option>
+                <option value="تأجل" ${stUi.code === 'تأجل' ? 'selected' : ''}>تأجل • مؤرشف</option>
+                <option value="ملغي" ${stUi.code === 'ملغي' ? 'selected' : ''}>ملغي • مؤرشف</option>
+              </select>`
+            : `<span class="status-tag ${stUi.cls}">${escapeHtml(stUi.label)}</span>`;
+
           return `
             <article class="m-card ${rowTone} ${crowdClass} ${archived ? 'row-archived' : ''} ${checked ? 'is-selected' : ''}">
               <div class="m-card-head">
                 <div>
                   <div class="m-couple">${escapeHtml(getEventTitleText(b))}</div>
                   <div style="margin-top:4px; display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                    <span class="event-badge ${evBadgeCls}">${escapeHtml(getEventTypeBadgeLabel(b))}</span>
+                    ${getEventTypeBadgeHtml(b)}
                     <span class="pkg-badge">${escapeHtml(b.packageType)}</span>
                     ${crowdBadge}
                   </div>
                 </div>
-                <select class="status-select ${stUi.cls}" data-status-select="${escapeHtml(b.id)}" aria-label="تغيير حالة الحجز">
-                  <option value="نشط" ${stUi.code === 'نشط' ? 'selected' : ''}>${stUi.code === 'نشط' ? escapeHtml(stUi.label) : 'استعادة كنشط'}</option>
-                  <option value="منتهي" ${stUi.code === 'منتهي' ? 'selected' : ''}>منتهي • مؤرشف</option>
-                  <option value="تأجل" ${stUi.code === 'تأجل' ? 'selected' : ''}>تأجل • مؤرشف</option>
-                  <option value="ملغي" ${stUi.code === 'ملغي' ? 'selected' : ''}>ملغي • مؤرشف</option>
-                </select>
+                ${statusHtml}
               </div>
 
               <div class="m-date-strip">
                 <div class="m-date-line">
                   <span>${escapeHtml(b.weekday)} • ${escapeHtml(b.gregorianDate)} م</span>
                 </div>
-                <div class="m-hijri-line">${escapeHtml(b.hijriDate)}</div>
+                <div class="m-hijri-line">${escapeHtml(getNumericHijriForBooking(b))}</div>
                 <div class="m-hall-line">${escapeHtml(b.hallName)}</div>
               </div>
 
@@ -3210,7 +2533,7 @@
                   <input type="checkbox" class="row-check" data-select="${escapeHtml(b.id)}" ${checked} />
                   <span>تحديد للطباعة</span>
                 </label>
-                <div class="cell-actions">
+                <div class="cell-actions admin-only">
                   <button type="button" class="btn btn-outline btn-sm" data-edit="${escapeHtml(b.id)}">تعديل</button>
                   <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" data-del="${escapeHtml(b.id)}">حذف</button>
                 </div>
@@ -3228,7 +2551,6 @@
         }
         const dateCounts = computeDateCounts();
         studioRows = sourceBookings.map((b, i) => {
-          const evType = b.eventType === 'نسائي' ? 'نسائي' : 'رجالي';
           const count = isBookingArchived(b) ? 0 : (dateCounts[b.gregorianDate] || 1);
           let bg = getEventUi(b.eventType).bg;
           if (count >= 5) bg = '#F9CACA';
@@ -3244,7 +2566,7 @@
             brideName: b.brideName,
             weekday: b.weekday,
             gregorianDate: b.gregorianDate,
-            hijriDate: b.hijriDate,
+            hijriDate: getNumericHijriForBooking(b),
             packageType: b.packageType,
             notes: b.notes || '—',
             bookingStatus: b.bookingStatus || (isBookingArchived(b) ? 'منتهي' : 'نشط'),
@@ -3253,7 +2575,7 @@
         });
 
         const today = getTodayIso();
-        els.sheetDateMeta.textContent = `تاريخ الطباعة: ${getWeekday(today)} ${today} م / ${formatHijri(toHijriParts(today))}`;
+        els.sheetDateMeta.textContent = `تاريخ الطباعة: ${getWeekday(today)} ${today} م / ${formatHijriNumeric(toHijriParts(today))}`;
         renderStudioColumnToggles();
         renderStudioTable();
         els.studioToolbar.classList.remove('mobile-open');
@@ -3302,12 +2624,12 @@
             <tr ${rowClass} ${bgStyle}>
               ${visibleCols.map(c => {
                 const cellVal = String(row[c.key] ?? '').replace(/\s+/g, ' ').trim();
-                return `<td contenteditable="true" data-key="${c.key}" ${c.key === 'clientPhone' ? 'dir="ltr" style="text-align:right;"' : ''}>${escapeHtml(cellVal)}</td>`;
+                return `<td contenteditable="true" data-key="${c.key}" ${(c.key === 'clientPhone' || c.key === 'hijriDate') ? 'dir="ltr" style="text-align:right;"' : ''}>${escapeHtml(cellVal)}</td>`;
               }).join('')}
               <td class="no-print">
                 <div class="row-paint-controls" data-row-idx="${rIdx}">
                   <input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${pickerVal}" title="اختر أي لون للصف" aria-label="اختر أي لون للصف" />
-                  <button type="button" class="row-dot" data-paint="#EEF1F4" style="background:#EEF1F4;" title="رجالي هادئ"></button>
+                  <button type="button" class="row-dot" data-paint="#FEF9C3" style="background:#FEF9C3;" title="رجالي أصفر"></button>
                   <button type="button" class="row-dot" data-paint="#F9F1F2" style="background:#F9F1F2;" title="نسائي هادئ"></button>
                   <button type="button" class="row-dot" data-paint="#FDECEC" style="background:#FDECEC;" title="أحمر باهت"></button>
                   <button type="button" class="row-clear-btn" data-paint="" title="بدون لون" aria-label="إزالة اللون">✕</button>
@@ -3318,6 +2640,7 @@
         }).join('');
       }
 
+      /* ---------- XLSX Export ---------- */
       const CRC_TABLE = (() => {
         const tbl = new Uint32Array(256);
         for (let n = 0; n < 256; n++) {
@@ -3330,9 +2653,7 @@
 
       function crc32Bytes(bytes) {
         let c = 0xFFFFFFFF;
-        for (let i = 0; i < bytes.length; i++) {
-          c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
-        }
+        for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
         return (c ^ 0xFFFFFFFF) >>> 0;
       }
 
@@ -3349,11 +2670,8 @@
         return String(value ?? '')
           .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
           .replace(/\r?\n/g, ' ')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&apos;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
       }
 
       function colRef(colIdx0) {
@@ -3382,41 +2700,21 @@
           const lh = new Uint8Array(30 + nameBytes.length);
           const lv = new DataView(lh.buffer);
           lv.setUint32(0, 0x04034B50, true);
-          lv.setUint16(4, 20, true);
-          lv.setUint16(6, 0x0800, true);
-          lv.setUint16(8, 0, true);
-          lv.setUint16(10, 0, true);
-          lv.setUint16(12, 0x5421, true);
-          lv.setUint32(14, crc, true);
-          lv.setUint32(18, size, true);
-          lv.setUint32(22, size, true);
+          lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+          lv.setUint16(12, 0x5421, true); lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true); lv.setUint32(22, size, true);
           lv.setUint16(26, nameBytes.length, true);
-          lv.setUint16(28, 0, true);
           lh.set(nameBytes, 30);
-
           localParts.push(lh, dataBytes);
 
           const ch = new Uint8Array(46 + nameBytes.length);
           const cv = new DataView(ch.buffer);
           cv.setUint32(0, 0x02014B50, true);
-          cv.setUint16(4, 20, true);
-          cv.setUint16(6, 20, true);
-          cv.setUint16(8, 0x0800, true);
-          cv.setUint16(10, 0, true);
-          cv.setUint16(12, 0, true);
-          cv.setUint16(14, 0x5421, true);
-          cv.setUint32(16, crc, true);
-          cv.setUint32(20, size, true);
-          cv.setUint32(24, size, true);
-          cv.setUint16(28, nameBytes.length, true);
-          cv.setUint16(30, 0, true);
-          cv.setUint16(32, 0, true);
-          cv.setUint16(34, 0, true);
-          cv.setUint16(36, 0, true);
-          cv.setUint32(38, 0, true);
-          cv.setUint32(42, offset, true);
+          cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+          cv.setUint16(14, 0x5421, true); cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true); cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
           ch.set(nameBytes, 46);
-
           centralParts.push(ch);
           offset += lh.length + dataBytes.length;
         }
@@ -3425,13 +2723,8 @@
         const eocd = new Uint8Array(22);
         const ev = new DataView(eocd.buffer);
         ev.setUint32(0, 0x06054B50, true);
-        ev.setUint16(4, 0, true);
-        ev.setUint16(6, 0, true);
-        ev.setUint16(8, fileEntries.length, true);
-        ev.setUint16(10, fileEntries.length, true);
-        ev.setUint32(12, cdSize, true);
-        ev.setUint32(16, offset, true);
-        ev.setUint16(20, 0, true);
+        ev.setUint16(8, fileEntries.length, true); ev.setUint16(10, fileEntries.length, true);
+        ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
 
         return new Blob([...localParts, ...centralParts, eocd], { type: mimeType });
       }
@@ -3464,15 +2757,11 @@
 
         const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
           + `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
-          + `<fonts count="2">`
-          + `<font><sz val="11"/><color rgb="FF1C1917"/><name val="Arial"/></font>`
-          + `<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>`
-          + `</fonts>`
+          + `<fonts count="2"><font><sz val="11"/><color rgb="FF1C1917"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font></fonts>`
           + `<fills count="${3 + rowColors.length}">${fillsXml}</fills>`
           + `<borders count="1"><border><left style="thin"><color rgb="FFD5CFC5"/></left><right style="thin"><color rgb="FFD5CFC5"/></right><top style="thin"><color rgb="FFD5CFC5"/></top><bottom style="thin"><color rgb="FFD5CFC5"/></bottom></border></borders>`
           + `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`
-          + `<cellXfs count="${2 + rowColors.length}">${cellXfsXml}</cellXfs>`
-          + `</styleSheet>`;
+          + `<cellXfs count="${2 + rowColors.length}">${cellXfsXml}</cellXfs></styleSheet>`;
 
         const maxLens = visibleCols.map(c => c.label.length);
         rows.forEach(r => {
@@ -3482,58 +2771,20 @@
           });
         });
 
-        const colsXml = visibleCols.map((_, ci) => {
-          const width = Math.min(54, Math.max(10, maxLens[ci] + 5));
-          return `<col min="${ci + 1}" max="${ci + 1}" width="${width}" customWidth="1"/>`;
-        }).join('');
-
-        const headerRowXml = `<row r="1" ht="26" customHeight="1">`
-          + visibleCols.map((c, ci) => `<c r="${colRef(ci)}1" t="inlineStr" s="1"><is><t xml:space="preserve">${xmlSafe(c.label)}</t></is></c>`).join('')
-          + `</row>`;
-
+        const colsXml = visibleCols.map((_, ci) => `<col min="${ci + 1}" max="${ci + 1}" width="${Math.min(54, Math.max(10, maxLens[ci] + 5))}" customWidth="1"/>`).join('');
+        const headerRowXml = `<row r="1" ht="26" customHeight="1">` + visibleCols.map((c, ci) => `<c r="${colRef(ci)}1" t="inlineStr" s="1"><is><t xml:space="preserve">${xmlSafe(c.label)}</t></is></c>`).join('') + `</row>`;
         const bodyRowsXml = rows.map((r, ri) => {
           const rowNum = ri + 2;
           const hex = normalizeHex6(r._bg);
           const styleIdx = (hex && colorToStyleIdx.has(hex)) ? colorToStyleIdx.get(hex) : 0;
-          const cells = visibleCols.map((c, ci) => {
-            const val = String(r[c.key] ?? '').replace(/\s+/g, ' ').trim();
-            return `<c r="${colRef(ci)}${rowNum}" t="inlineStr" s="${styleIdx}"><is><t xml:space="preserve">${xmlSafe(val)}</t></is></c>`;
-          }).join('');
-          return `<row r="${rowNum}" ht="22" customHeight="1">${cells}</row>`;
+          return `<row r="${rowNum}" ht="22" customHeight="1">` + visibleCols.map((c, ci) => `<c r="${colRef(ci)}${rowNum}" t="inlineStr" s="${styleIdx}"><is><t xml:space="preserve">${xmlSafe(String(r[c.key] ?? '').replace(/\s+/g, ' ').trim())}</t></is></c>`).join('') + `</row>`;
         }).join('');
 
-        const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
-          + `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
-          + `<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>`
-          + `<sheetFormatPr defaultRowHeight="21"/>`
-          + `<cols>${colsXml}</cols>`
-          + `<sheetData>${headerRowXml}${bodyRowsXml}</sheetData>`
-          + `</worksheet>`;
-
-        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
-          + `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">`
-          + `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>`
-          + `<Default Extension="xml" ContentType="application/xml"/>`
-          + `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>`
-          + `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
-          + `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`
-          + `</Types>`;
-
-        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
-          + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`
-          + `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>`
-          + `</Relationships>`;
-
-        const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
-          + `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
-          + `<sheets><sheet name="حجوزات الأعراس" sheetId="1" r:id="rId1"/></sheets>`
-          + `</workbook>`;
-
-        const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
-          + `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`
-          + `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>`
-          + `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`
-          + `</Relationships>`;
+        const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><sheetFormatPr defaultRowHeight="21"/><cols>${colsXml}</cols><sheetData>${headerRowXml}${bodyRowsXml}</sheetData></worksheet>`;
+        const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+        const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+        const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="حجوزات الأعراس" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+        const workbookRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
 
         return buildZipStoreBlob([
           { name: '[Content_Types].xml', content: contentTypesXml },
@@ -3556,61 +2807,6 @@
         a.click();
         URL.revokeObjectURL(url);
         showToast('تم تصدير ملف Excel (.xlsx) جاهزاً للفتح مباشرة.');
-      }
-
-      /* ---------- Admin Panel ---------- */
-      async function openAdminModal() {
-        els.adminModal.classList.add('open');
-        syncBodyScrollLock();
-        if (getAdminToken()) {
-          const ok = await refreshAdminStatus();
-          if (ok) {
-            els.adminLoginView.style.display = 'none';
-            els.adminPanelView.style.display = 'block';
-            return;
-          }
-          setAdminToken('');
-        }
-        els.adminLoginView.style.display = 'block';
-        els.adminPanelView.style.display = 'none';
-        setTimeout(() => els.adminPasswordInput.focus(), 100);
-      }
-
-      async function refreshAdminStatus() {
-        const res = await apiFetch('/api/admin/status');
-        if (!res.ok) return false;
-        const { maxUsers, activeCount, activeSessions, bannedClients } = res.data;
-        els.maxUsersInput.value = maxUsers;
-        els.adminActiveCount.textContent = `${activeCount} / ${maxUsers}`;
-        els.capacityText.textContent = `المتصلون: ${activeCount} / ${maxUsers}`;
-
-        els.activeSessionsList.innerHTML = activeSessions.length
-          ? activeSessions.map(s => `
-              <div class="session-row">
-                <div>
-                  <strong>${s.isAdmin ? 'المشرف (أنت)' : 'مستخدم'}</strong>
-                  <div style="color:var(--ink-subtle); font-size:0.76rem;">IP: ${escapeHtml(s.ip)} • ${escapeHtml(s.deviceId.slice(0, 12))} • منذ ${s.secondsAgo} ث</div>
-                </div>
-                ${s.isAdmin ? `<span class="pkg-badge">مشرف</span>` : `
-                  <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" data-ban-sid="${escapeHtml(s.id)}">حظر نهائي</button>
-                `}
-              </div>
-            `).join('')
-          : '<div style="font-size:0.82rem; color:var(--ink-subtle);">لا يوجد متصلون.</div>';
-
-        els.bannedClientsList.innerHTML = bannedClients.length
-          ? bannedClients.map(b => `
-              <div class="session-row">
-                <div>
-                  <strong>IP: ${escapeHtml(b.ip)}</strong>
-                  <div style="color:var(--ink-subtle); font-size:0.76rem;">معرّف: ${escapeHtml((b.deviceId || '').slice(0, 12))}</div>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" data-unban-id="${escapeHtml(b.id)}">فك الحظر</button>
-              </div>
-            `).join('')
-          : '<div style="font-size:0.82rem; color:var(--ink-subtle);">لا توجد أجهزة محظورة.</div>';
-
-        return true;
       }
 
       /* ---------- Event Listeners ---------- */
@@ -3636,11 +2832,12 @@
         els.crowdBanner.className = 'crowd-banner';
       });
 
+      els.hijriModeNumBtn.addEventListener('click', () => setHijriInputMode('num'));
+      els.hijriModeNameBtn.addEventListener('click', () => setHijriInputMode('name'));
+
       els.gregorianDate.addEventListener('change', () => syncFromGregorian(els.gregorianDate.value));
       els.gregorianDate.addEventListener('input', () => {
-        if (/^\d{4}-\d{2}-\d{2}$/.test(els.gregorianDate.value)) {
-          syncFromGregorian(els.gregorianDate.value);
-        }
+        if (/^\d{4}-\d{2}-\d{2}$/.test(els.gregorianDate.value)) syncFromGregorian(els.gregorianDate.value);
       });
 
       [els.hijriDay, els.hijriYear].forEach(el => {
@@ -3649,13 +2846,8 @@
       });
       els.hijriMonth.addEventListener('change', () => syncFromHijri({ clamp: true }));
 
-
-      document.querySelectorAll('input[name="eventType"]').forEach(r => {
-        r.addEventListener('change', updateEventTypeFieldsUI);
-      });
-      document.querySelectorAll('input[name="gradGender"]').forEach(r => {
-        r.addEventListener('change', updateEventTypeFieldsUI);
-      });
+      document.querySelectorAll('input[name="eventType"]').forEach(r => r.addEventListener('change', updateEventTypeFieldsUI));
+      document.querySelectorAll('input[name="gradGender"]').forEach(r => r.addEventListener('change', updateEventTypeFieldsUI));
 
       els.packageChips.addEventListener('change', () => {
         const val = getSelectedPackage();
@@ -3682,6 +2874,10 @@
 
       els.bookingForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (currentUserRole !== 'admin' || !window.fb || !window.fb.auth.currentUser) {
+          showToast('صلاحية التعديل والحفظ متاحة للمشرف فقط.', true);
+          return;
+        }
         const eventType = getSelectedEventType();
         const clientName = els.clientName.value.trim();
         const clientPhone = els.clientPhone.value.trim();
@@ -3701,8 +2897,7 @@
           brideName = '—';
           if (!groomName) { showToast(`يرجى كتابة اسم ال${gradGender}.`, true); return; }
         } else if (eventType === 'إحلال') {
-          groomName = '—';
-          brideName = '—';
+          groomName = '—'; brideName = '—';
         } else if (eventType === 'رجالي') {
           groomName = els.groomName.value.trim();
           brideName = '—';
@@ -3719,43 +2914,40 @@
         }
 
         const selPkg = getSelectedPackage();
-        const packageType = selPkg === 'custom'
-          ? (els.customPackageInput.value.trim() || 'مخصص')
-          : selPkg;
-
+        const packageType = selPkg === 'custom' ? (els.customPackageInput.value.trim() || 'مخصص') : selPkg;
         const notes = els.notes.value.trim();
         const editId = els.editId.value;
         const existingItem = editId ? bookings.find(b => b.id === editId) : null;
-        const bookingStatus = existingItem ? (existingItem.bookingStatus || 'نشط') : 'نشط';
-        const hijriDate = formatHijri(toHijriParts(gregorianDate));
-        const weekday = getWeekday(gregorianDate);
+        const todayIso = getTodayIso();
+        const isPast = Boolean(gregorianDate < todayIso);
+        let bookingStatus = existingItem ? (existingItem.bookingStatus || 'نشط') : 'نشط';
+        if (isPast && bookingStatus === 'نشط') bookingStatus = 'منتهي';
+        if (!isPast && existingItem && existingItem.gregorianDate < todayIso && bookingStatus === 'منتهي') bookingStatus = 'نشط';
+        const isArchived = isPast || bookingStatus !== 'نشط';
 
-        const payload = {
-          eventType, gradGender, bookingStatus, clientName, clientPhone, hallName, groomName, brideName,
-          gregorianDate, hijriDate, weekday, packageType, notes
+        const hParts = toHijriParts(gregorianDate);
+        const hijriDate = formatHijriNumeric(hParts);
+        const weekday = getWeekday(gregorianDate);
+        const id = editId || ('wb_' + Date.now().toString(36) + randomHex(2));
+
+        const item = {
+          id, eventType, gradGender, bookingStatus, clientName, clientPhone, hallName,
+          groomName, brideName, gregorianDate, hijriDate, weekday, packageType, notes,
+          archived: isArchived,
+          archivedAt: isArchived ? (existingItem?.archivedAt || Date.now()) : null,
+          createdAt: existingItem?.createdAt || Date.now(),
+          updatedAt: Date.now()
         };
 
-        const res = editId
-          ? await apiFetch(`/api/bookings/${encodeURIComponent(editId)}`, { method: 'PUT', body: JSON.stringify(payload) })
-          : await apiFetch('/api/bookings', { method: 'POST', body: JSON.stringify(payload) });
-
-        if (!res.ok) {
-          if (res.status === 403) applyAccessState(res.data);
-          else showToast(res.data.error || 'تعذر حفظ الحجز.', true);
-          return;
-        }
-
-        bookings = res.data.bookings || bookings;
-        closeDrawer();
-        render();
-
-        const dayTotal = bookings.filter(b => b.gregorianDate === gregorianDate && !isBookingArchived(b)).length;
-        if (dayTotal >= 5) {
-          showToast(`تحذير: وصلت الحجوزات في ${gregorianDate} إلى ${dayTotal} حجوزات!`, true);
-        } else if (dayTotal >= 3) {
-          showToast(`تنبيه: يوجد الآن ${dayTotal} حجوزات في تاريخ ${gregorianDate}.`, true);
-        } else {
-          showToast(editId ? 'تم تحديث الحجز.' : 'تم حفظ الحجز.');
+        try {
+          await window.fb.setDoc(window.fb.doc(window.fb.db, 'bookings', id), item);
+          closeDrawer();
+          const dayTotal = bookings.filter(b => b.gregorianDate === gregorianDate && !isBookingArchived(b) && b.id !== id).length + (isArchived ? 0 : 1);
+          if (dayTotal >= 5) showToast(`تحذير: وصلت الحجوزات في ${gregorianDate} إلى ${dayTotal} حجوزات!`, true);
+          else if (dayTotal >= 3) showToast(`تنبيه: يوجد الآن ${dayTotal} حجوزات في تاريخ ${gregorianDate}.`, true);
+          else showToast(editId ? 'تم تحديث الحجز.' : 'تم حفظ الحجز.');
+        } catch (err) {
+          showToast('تعذر حفظ الحجز: ' + (err.message || err), true);
         }
       });
 
@@ -3774,6 +2966,7 @@
           render();
           return;
         }
+        if (currentUserRole !== 'admin') return;
 
         const editBtn = e.target.closest('[data-edit]');
         if (editBtn) {
@@ -3795,24 +2988,33 @@
 
       async function handleStatusChange(e) {
         const sel = e.target.closest('[data-status-select]');
-        if (!sel) return;
+        if (!sel || currentUserRole !== 'admin') return;
         const id = sel.dataset.statusSelect;
         const nextStatus = sel.value;
-        const res = await apiFetch(`/api/bookings/${encodeURIComponent(id)}/status`, {
-          method: 'POST',
-          body: JSON.stringify({ bookingStatus: nextStatus })
-        });
-        if (!res.ok) {
-          showToast(res.data.error || 'تعذر تحديث الحالة.', true);
+        const existing = bookings.find(b => b.id === id);
+        if (!existing) return;
+        const todayIso = getTodayIso();
+        const isPast = Boolean(existing.gregorianDate && existing.gregorianDate < todayIso);
+        if (nextStatus === 'نشط' && isPast) {
+          showToast('تاريخ الحجز انتهى — عدّل التاريخ لموعد قادم لاستعادته كنشط.', true);
           render();
           return;
         }
-        bookings = res.data.bookings || bookings;
-        if (nextStatus !== 'نشط') selectedIds.delete(id);
-        render();
-        showToast(nextStatus === 'نشط'
-          ? 'تمت استعادة الحجز إلى القائمة النشطة.'
-          : `تم تحديث الحالة إلى (${nextStatus}) ونقل الحجز للأرشيف.`);
+        try {
+          const updated = {
+            ...existing,
+            bookingStatus: nextStatus,
+            archived: nextStatus !== 'نشط',
+            archivedAt: nextStatus !== 'نشط' ? Date.now() : null,
+            updatedAt: Date.now()
+          };
+          await window.fb.setDoc(window.fb.doc(window.fb.db, 'bookings', id), updated);
+          if (nextStatus !== 'نشط') selectedIds.delete(id);
+          showToast(nextStatus === 'نشط' ? 'تمت استعادة الحجز إلى القائمة النشطة.' : `تم تحديث الحالة إلى (${nextStatus}) ونقل الحجز للأرشيف.`);
+        } catch (err) {
+          showToast('تعذر تحديث الحالة: ' + err.message, true);
+          render();
+        }
       }
 
       els.tableBody.addEventListener('click', handleListClick);
@@ -3833,13 +3035,13 @@
       els.exportCsvSelectedBtn.addEventListener('click', () => {
         const dateCounts = computeDateCounts();
         const chosen = getFilteredBookings().filter(b => selectedIds.has(b.id)).map((b, i) => {
-          const evType = b.eventType === 'نسائي' ? 'نسائي' : 'رجالي';
           const count = isBookingArchived(b) ? 0 : (dateCounts[b.gregorianDate] || 1);
           let bg = getEventUi(b.eventType).bg;
           if (count >= 5) bg = '#F9CACA';
           else if (count >= 3) bg = '#FDECEC';
           return {
             idx: i + 1, ...b, eventType: getEventTypeBadgeLabel(b),
+            hijriDate: getNumericHijriForBooking(b),
             bookingStatus: b.bookingStatus || (isBookingArchived(b) ? 'منتهي' : 'نشط'),
             _bg: bg
           };
@@ -3852,9 +3054,8 @@
         sw.addEventListener('click', () => {
           document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
           sw.classList.add('active');
-          const color = sw.dataset.accent;
-          els.printSheet.style.setProperty('--sheet-accent', color);
-          els.customAccentColor.value = color;
+          els.printSheet.style.setProperty('--sheet-accent', sw.dataset.accent);
+          els.customAccentColor.value = sw.dataset.accent;
         });
       });
 
@@ -3880,25 +3081,10 @@
         if (!dot) return;
         syncStudioCellsFromDom();
         const rIdx = Number(dot.closest('[data-row-idx]').dataset.rowIdx);
-        if (studioRows[rIdx]) {
-          studioRows[rIdx]._bg = dot.dataset.paint;
-          renderStudioTable();
-        }
+        if (studioRows[rIdx]) { studioRows[rIdx]._bg = dot.dataset.paint; renderStudioTable(); }
       });
 
       els.printTbody.addEventListener('input', (e) => {
-        const picker = e.target.closest('[data-paint-picker]');
-        if (!picker) return;
-        const rIdx = Number(picker.dataset.paintPicker);
-        const tr = picker.closest('tr');
-        if (studioRows[rIdx] && tr) {
-          studioRows[rIdx]._bg = picker.value;
-          tr.classList.add('row-tinted');
-          tr.style.background = picker.value;
-        }
-      });
-
-      els.printTbody.addEventListener('change', (e) => {
         const picker = e.target.closest('[data-paint-picker]');
         if (!picker) return;
         const rIdx = Number(picker.dataset.paintPicker);
@@ -3914,92 +3100,19 @@
         syncStudioCellsFromDom();
         studioRows.push({
           idx: String(studioRows.length + 1),
-          eventType: 'رجالي',
-          clientName: 'عميل جديد',
-          clientPhone: '', hallName: '', groomName: '', brideName: '',
-          weekday: '', gregorianDate: '', hijriDate: '', packageType: '', notes: '', bookingStatus: 'نشط',
-          _bg: ''
+          eventType: 'رجالي', clientName: 'عميل جديد', clientPhone: '', hallName: '',
+          groomName: '', brideName: '', weekday: '', gregorianDate: '', hijriDate: '',
+          packageType: '', notes: '', bookingStatus: 'نشط', _bg: ''
         });
         renderStudioTable();
       });
 
       els.studioCsvBtn.addEventListener('click', () => { syncStudioCellsFromDom(); downloadXlsx(studioRows); });
       els.doPrintBtn.addEventListener('click', () => window.print());
-      els.closeStudioBtn.addEventListener('click', () => {
-        els.studioModal.classList.remove('open');
-        syncBodyScrollLock();
-      });
+      els.closeStudioBtn.addEventListener('click', () => { els.studioModal.classList.remove('open'); syncBodyScrollLock(); });
       els.toggleStudioToolsBtn.addEventListener('click', () => {
         const opened = els.studioToolbar.classList.toggle('mobile-open');
         els.toggleToolsArrow.textContent = opened ? '▴' : '▾';
-      });
-
-      /* Admin Modal Events */
-      els.openAdminBtn.addEventListener('click', openAdminModal);
-      els.lockoutAdminBtn.addEventListener('click', openAdminModal);
-      els.retryAccessBtn.addEventListener('click', heartbeatAndLoad);
-      els.closeAdminBtn.addEventListener('click', () => { els.adminModal.classList.remove('open'); syncBodyScrollLock(); });
-      els.doneAdminBtn.addEventListener('click', () => { els.adminModal.classList.remove('open'); syncBodyScrollLock(); });
-      els.refreshAdminBtn.addEventListener('click', refreshAdminStatus);
-
-      els.adminLoginForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const password = els.adminPasswordInput.value;
-        const res = await apiFetch('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) });
-        if (!res.ok) {
-          showToast(res.data.error || 'كلمة السر غير صحيحة.', true);
-          return;
-        }
-        setAdminToken(res.data.adminToken);
-        els.adminPasswordInput.value = '';
-        els.adminLoginView.style.display = 'none';
-        els.adminPanelView.style.display = 'block';
-        await refreshAdminStatus();
-        await heartbeatAndLoad();
-        showToast('تم تفعيل صلاحيات المشرف.');
-      });
-
-      document.querySelectorAll('[data-max-preset]').forEach(btn => {
-        btn.addEventListener('click', () => { els.maxUsersInput.value = btn.dataset.maxPreset; });
-      });
-
-      els.saveMaxUsersBtn.addEventListener('click', async () => {
-        const maxUsers = Number(els.maxUsersInput.value);
-        const res = await apiFetch('/api/admin/settings', { method: 'POST', body: JSON.stringify({ maxUsers }) });
-        if (!res.ok) { showToast(res.data.error || 'تعذر حفظ الحد الأقصى.', true); return; }
-        await refreshAdminStatus();
-        await heartbeatAndLoad();
-        showToast(`تم تحديث الحد الأقصى إلى ${res.data.maxUsers} أشخاص.`);
-      });
-
-      els.saveNewPasswordBtn.addEventListener('click', async () => {
-        const newPassword = els.newAdminPasswordInput.value.trim();
-        if (newPassword.length < 4) { showToast('كلمة السر يجب أن تكون 4 أحرف أو أكثر.', true); return; }
-        const res = await apiFetch('/api/admin/settings', { method: 'POST', body: JSON.stringify({ newPassword }) });
-        if (!res.ok) { showToast(res.data.error || 'تعذر تحديث كلمة السر.', true); return; }
-        els.newAdminPasswordInput.value = '';
-        showToast('تم تحديث كلمة سر المشرف بنجاح.');
-      });
-
-      els.adminPanelView.addEventListener('click', async (e) => {
-        const banBtn = e.target.closest('[data-ban-sid]');
-        if (banBtn) {
-          const res = await apiFetch('/api/admin/ban', { method: 'POST', body: JSON.stringify({ sessionId: banBtn.dataset.banSid }) });
-          if (res.ok) { showToast('تم حظر الجهاز وإخراجه.'); await refreshAdminStatus(); }
-        }
-        const unbanBtn = e.target.closest('[data-unban-id]');
-        if (unbanBtn) {
-          const res = await apiFetch('/api/admin/unban', { method: 'POST', body: JSON.stringify({ banId: unbanBtn.dataset.unbanId }) });
-          if (res.ok) { showToast('تم فك الحظر.'); await refreshAdminStatus(); }
-        }
-      });
-
-      els.adminLogoutBtn.addEventListener('click', async () => {
-        await apiFetch('/api/admin/logout', { method: 'POST', body: '{}' });
-        setAdminToken('');
-        els.adminModal.classList.remove('open');
-        syncBodyScrollLock();
-        showToast('تم تسجيل خروج المشرف.');
       });
 
       /* Delete Confirmation */
@@ -4010,18 +3123,16 @@
       });
 
       els.confirmDeleteBtn.addEventListener('click', async () => {
-        if (!pendingDeleteId) return;
-        const res = await apiFetch(`/api/bookings/${encodeURIComponent(pendingDeleteId)}`, { method: 'DELETE' });
-        if (res.ok) {
-          bookings = res.data.bookings || bookings.filter(b => b.id !== pendingDeleteId);
+        if (!pendingDeleteId || currentUserRole !== 'admin') return;
+        try {
+          await window.fb.deleteDoc(window.fb.doc(window.fb.db, 'bookings', pendingDeleteId));
           selectedIds.delete(pendingDeleteId);
           pendingDeleteId = null;
           els.deleteModal.classList.remove('open');
           syncBodyScrollLock();
-          render();
           showToast('تم حذف الحجز.');
-        } else {
-          showToast(res.data.error || 'تعذر الحذف.', true);
+        } catch (err) {
+          showToast('تعذر الحذف: ' + err.message, true);
         }
       });
 
@@ -4030,29 +3141,11 @@
           closeDrawer();
           els.deleteModal.classList.remove('open');
           els.studioModal.classList.remove('open');
-          els.adminModal.classList.remove('open');
           syncBodyScrollLock();
         }
       });
 
-      window.addEventListener('pagehide', () => {
-        const sessions = readJsonLs(LS_SESSIONS_KEY, {});
-        if (sessions[SESSION_ID]) {
-          delete sessions[SESSION_ID];
-          writeJsonLs(LS_SESSIONS_KEY, sessions);
-          broadcastLocalChange();
-        }
-      });
-
-      window.addEventListener('storage', (e) => {
-        if (e.key === LS_BOOKINGS_KEY || e.key === LS_SETTINGS_KEY) heartbeatAndLoad();
-      });
-
-      if (syncChannel) {
-        syncChannel.addEventListener('message', () => heartbeatAndLoad());
-      }
-
-      /* Boot with Firebase Auth & Real-time Sync */
+      /* ---------- Boot with Firebase Auth & Real-time Sync ---------- */
       initHeaderAndHijri();
 
       const fbAuthOverlay = document.getElementById('fbAuthOverlay');
@@ -4093,9 +3186,13 @@
       function attachFirebaseAuth() {
         window.fb.onAuthStateChanged(window.fb.auth, (user) => {
           if (user) {
+            const email = String(user.email || '').toLowerCase();
+            currentUserRole = (email === 'worker@wedding.local') ? 'worker' : 'admin';
+            document.body.classList.toggle('role-worker', currentUserRole === 'worker');
+
             fbAuthOverlay.classList.remove('open');
-            els.capacityText.textContent = 'متصل بالسحابة';
-            els.capacityDot.style.background = 'var(--success)';
+            els.capacityText.textContent = currentUserRole === 'worker' ? 'حساب عامل (عرض فقط)' : 'مشرف • متصل بالسحابة';
+            els.capacityDot.style.background = currentUserRole === 'worker' ? 'var(--gold)' : 'var(--success)';
             startRealtimeBookings();
           } else {
             if (unsubscribeBookings) { unsubscribeBookings(); unsubscribeBookings = null; }
@@ -4113,14 +3210,14 @@
           fbLoginSubmitBtn.disabled = true;
           fbLoginSubmitBtn.textContent = 'جارٍ الدخول...';
           try {
-            await window.fb.signInWithEmailAndPassword(
-              window.fb.auth,
-              fbEmail.value.trim(),
-              fbPassword.value
-            );
+            let loginId = fbEmail.value.trim();
+            if (!loginId.includes('@')) {
+              loginId = `${loginId.toLowerCase()}@wedding.local`;
+            }
+            await window.fb.signInWithEmailAndPassword(window.fb.auth, loginId, fbPassword.value);
             fbPassword.value = '';
           } catch (err) {
-            fbAuthErr.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+            fbAuthErr.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.';
             fbAuthErr.style.display = 'block';
           } finally {
             fbLoginSubmitBtn.disabled = false;
@@ -4136,11 +3233,8 @@
         }
       }
 
-      if (window.fb) {
-        attachFirebaseAuth();
-      } else {
-        window.addEventListener('fb-ready', attachFirebaseAuth, { once: true });
-      }
+      if (window.fb) attachFirebaseAuth();
+      else window.addEventListener('fb-ready', attachFirebaseAuth, { once: true });
     })();
   </script>
 </body>
