@@ -236,9 +236,6 @@
     .excel-table tbody tr:hover { filter: brightness(0.985); }
     .excel-table tbody tr.is-selected { outline: 2px solid var(--gold); outline-offset: -2px; }
 
-    .crowd-pill { display: inline-block; margin-top: 2px; padding: 1px 6px; border-radius: 999px; font-size: 0.65rem; font-weight: 700; white-space: nowrap; }
-    .crowd-pill-mild { background: #FCD5D5; color: var(--crowd-mild-ink); border: 1px solid var(--crowd-mild-border); }
-    .crowd-pill-high { background: var(--danger); color: #FFFFFF; }
     .row-check { width: 15px; height: 15px; accent-color: var(--gold); cursor: pointer; }
     .pkg-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; background: var(--gold-soft); color: var(--gold-dark); border: 1px solid var(--gold-border); white-space: nowrap; }
     .status-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; }
@@ -275,16 +272,10 @@
     .m-date-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--ink); flex-wrap: wrap; }
     .m-hijri-line { font-size: 0.79rem; color: var(--ink-muted); text-align: right; }
     .m-hall-line { font-size: 0.84rem; font-weight: 600; color: var(--gold-dark); margin-top: 2px; }
-    .m-meta-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 0.83rem; }
-    .m-lbl { font-size: 0.72rem; color: var(--ink-subtle); margin-bottom: 1px; }
-    .m-val { font-weight: 600; color: var(--ink); word-break: break-word; }
-    .m-phone-link { color: var(--ink); text-decoration: none; font-weight: 600; direction: ltr; display: inline-block; }
-    .m-note-chip { font-size: 0.8rem; color: var(--ink-muted); background: #FAF8F4; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; margin-bottom: 8px; }
     .m-card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--line); }
 
     .empty-state { padding: 52px 24px; text-align: center; }
     .empty-state h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .empty-state p { font-size: 0.88rem; color: var(--ink-subtle); }
     .mobile-fab { display: none; }
 
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(30, 27, 24, 0.36); backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity var(--ease); z-index: 90; }
@@ -414,7 +405,7 @@
       .table-scroll { display: none; }
       .mobile-cards { display: grid; padding: 0; }
       .sheet-panel { background: transparent; border: none; box-shadow: none; }
-      .mobile-fab { position: fixed; bottom: 16px; left: 14px; right: 14px; height: 50px; padding: 4px 8px 4px 18px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--espresso); color: #FFFDF8; display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.92rem; cursor: pointer; z-index: 60; }
+      .mobile-fab { position: fixed; bottom: 16px; left: 14px; right: 14px; height: 50px; padding: 4px 8px 4px 18px; border-radius: 999px; border: 1px solid var(--gold-border); background: var(--espresso); color: #FFFDF8; box-shadow: 0 14px 30px rgba(30, 27, 24, 0.24); display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 0.92rem; cursor: pointer; z-index: 60; }
       .mobile-fab .fab-dot { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #FFFFFF; display: grid; place-items: center; }
     }
 
@@ -726,7 +717,7 @@
     </div>
   </div>
 
-  <!-- Account Management Modal (Password & Username) -->
+  <!-- Account Management Modal (Instant Username + Password) -->
   <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -769,15 +760,8 @@
           <label for="accNewUsername">اسم المستخدم الجديد</label>
           <input type="text" class="soft-input" id="accNewUsername" dir="ltr" style="text-align:right;" placeholder="مثال: manager" required />
         </div>
-        <div class="field">
-          <label for="accCurrentPassForUser">كلمة المرور الحالية للتأكيد</label>
-          <input type="password" class="soft-input" id="accCurrentPassForUser" required autocomplete="current-password" />
-        </div>
-        <p style="font-size:0.78rem; color:var(--ink-subtle); margin-bottom:12px;">
-          ملاحظة: في Firebase يُحدّث اسم المستخدم عبر تغيير المعرف المرتبط بالحساب؛ إذا كانت حماية Firebase مفعّلة قد يطلب منك تأكيد الخطوة.
-        </p>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-espresso" id="saveUsernameBtn" style="width:100%;">تحديث اسم المستخدم</button>
+          <button type="submit" class="btn btn-espresso" id="saveUsernameBtn" style="width:100%;">حفظ اسم المستخدم فوراً</button>
         </div>
       </form>
     </div>
@@ -801,9 +785,9 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-      EmailAuthProvider, reauthenticateWithCredential, updatePassword, verifyBeforeUpdateEmail
+      EmailAuthProvider, reauthenticateWithCredential, updatePassword
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, deleteDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-HCGuAFqg4BGdJP38GvR65NimMPT8gt4",
@@ -822,8 +806,8 @@
     window.fb = {
       auth, db,
       signInWithEmailAndPassword, signOut, onAuthStateChanged,
-      EmailAuthProvider, reauthenticateWithCredential, updatePassword, verifyBeforeUpdateEmail,
-      collection, doc, setDoc, deleteDoc, getDocs, onSnapshot
+      EmailAuthProvider, reauthenticateWithCredential, updatePassword,
+      collection, doc, setDoc, getDoc, deleteDoc, getDocs, onSnapshot
     };
     window.dispatchEvent(new Event('fb-ready'));
   </script>
@@ -888,6 +872,7 @@
 
       let bookings = [], selectedIds = new Set(), activeFilter = 'all', pendingDeleteId = null, nextBookingId = null;
       let studioRows = [], mostCrowdedDate = '', currentCrowdSig = '', dismissedCrowdSig = '', hijriInputMode = 'num', currentUserRole = 'admin';
+      let currentDisplayUsername = '';
 
       function randomHex(n = 4) {
         const b = new Uint8Array(n);
@@ -1184,12 +1169,15 @@
         els.accountMsg.textContent = msg || '';
         els.accountMsg.className = msg ? `account-msg ${type}` : 'account-msg';
       }
+      function syncRoleHeaderText() {
+        const label = currentDisplayUsername || (currentUserRole === 'worker' ? 'worker' : 'admin');
+        els.capacityText.textContent = currentUserRole === 'worker' ? `${label} • عرض فقط` : `${label} • متصل`;
+        els.accCurrentUser.textContent = label;
+        els.accCurrentRole.textContent = currentUserRole === 'worker' ? 'عامل (عرض فقط)' : 'مشرف';
+      }
       function openAccountModal() {
         if (!window.fb?.auth?.currentUser) return;
-        const email = String(window.fb.auth.currentUser.email || '');
-        const username = email.endsWith('@wedding.local') ? email.replace('@wedding.local', '') : email;
-        els.accCurrentUser.textContent = username || '—';
-        els.accCurrentRole.textContent = currentUserRole === 'worker' ? 'عامل (عرض فقط)' : 'مشرف';
+        syncRoleHeaderText();
         setAccountMessage('');
         els.changePasswordForm.reset();
         els.changeUsernameForm.reset();
@@ -1233,20 +1221,22 @@
       els.changeUsernameForm.addEventListener('submit', async (e) => {
         e.preventDefault(); setAccountMessage('');
         const user = window.fb?.auth?.currentUser; if (!user) return;
-        let nextUser = $('accNewUsername').value.trim().toLowerCase();
-        if (!nextUser) { setAccountMessage('أدخل اسم مستخدم صالح.', 'err'); return; }
-        const nextEmail = nextUser.includes('@') ? nextUser : `${nextUser}@wedding.local`;
-        const curPass = $('accCurrentPassForUser').value;
+        const cleanUser = $('accNewUsername').value.trim().toLowerCase().replace(/\s+/g, '');
+        if (!cleanUser) { setAccountMessage('أدخل اسم مستخدم صالح.', 'err'); return; }
         const btn = $('saveUsernameBtn'); btn.disabled = true; btn.textContent = 'جارٍ التحديث...';
         try {
-          const cred = window.fb.EmailAuthProvider.credential(user.email, curPass);
-          await window.fb.reauthenticateWithCredential(user, cred);
-          await window.fb.verifyBeforeUpdateEmail(user, nextEmail);
-          setAccountMessage('تم إرسال طلب تحديث اسم المستخدم؛ تحقق من إعدادات الحساب في Firebase إذا لزم التأكيد.', 'ok');
+          await window.fb.setDoc(
+            window.fb.doc(window.fb.db, 'users', user.uid),
+            { username: cleanUser, updatedAt: Date.now() },
+            { merge: true }
+          );
+          currentDisplayUsername = cleanUser;
+          syncRoleHeaderText();
+          setAccountMessage('تم تحديث اسم المستخدم مباشرة.', 'ok');
           els.changeUsernameForm.reset();
         } catch (err) {
-          setAccountMessage('تعذر تحديث اسم المستخدم: ' + (err.message || err), 'err');
-        } finally { btn.disabled = false; btn.textContent = 'تحديث اسم المستخدم'; }
+          setAccountMessage('تعذر الحفظ: ' + (err.message || err), 'err');
+        } finally { btn.disabled = false; btn.textContent = 'حفظ اسم المستخدم فوراً'; }
       });
 
       /* Print Studio & CRUD Listeners */
@@ -1286,6 +1276,7 @@
       els.hijriModeNumBtn.addEventListener('click', () => setHijriInputMode('num'));
       els.hijriModeNameBtn.addEventListener('click', () => setHijriInputMode('name'));
       els.gregorianDate.addEventListener('change', () => syncFromGregorian(els.gregorianDate.value));
+      els.gregorianDate.addEventListener('input', () => { if (/^\d{4}-\d{2}-\d{2}$/.test(els.gregorianDate.value)) syncFromGregorian(els.gregorianDate.value); });
       [els.hijriDay, els.hijriYear].forEach(el => { el.addEventListener('input', () => syncFromHijri({ clamp: false })); el.addEventListener('change', () => syncFromHijri({ clamp: true })); });
       els.hijriMonth.addEventListener('change', () => syncFromHijri({ clamp: true }));
       document.querySelectorAll('input[name="eventType"]').forEach(r => r.addEventListener('change', updateEventTypeFieldsUI));
@@ -1373,19 +1364,35 @@
         }, err => showToast('خطأ في المزامنة: ' + err.message, true));
       }
 
+      async function loadSavedUsername(user) {
+        const email = String(user.email || '').toLowerCase();
+        const fallback = email.endsWith('@wedding.local') ? email.replace('@wedding.local', '') : email;
+        currentDisplayUsername = fallback;
+        try {
+          const snap = await window.fb.getDoc(window.fb.doc(window.fb.db, 'users', user.uid));
+          if (snap.exists() && snap.data()?.username) {
+            currentDisplayUsername = String(snap.data().username);
+          }
+        } catch {
+          // Keep fallback username if users doc is not readable yet
+        }
+        syncRoleHeaderText();
+      }
+
       function attachFirebaseAuth() {
         const fbAuthOverlay = $('fbAuthOverlay'), fbLoginForm = $('fbLoginForm'), fbAuthErr = $('fbAuthErr'), fbEmail = $('fbEmail'), fbPassword = $('fbPassword'), fbLoginSubmitBtn = $('fbLoginSubmitBtn'), fbLogoutBtn = $('fbLogoutBtn');
-        window.fb.onAuthStateChanged(window.fb.auth, user => {
+        window.fb.onAuthStateChanged(window.fb.auth, async user => {
           if (user) {
             const email = String(user.email || '').toLowerCase();
             currentUserRole = email === 'worker@wedding.local' ? 'worker' : 'admin';
             document.body.classList.toggle('role-worker', currentUserRole === 'worker');
             fbAuthOverlay.classList.remove('open');
-            els.capacityText.textContent = currentUserRole === 'worker' ? 'عامل (عرض فقط)' : 'مشرف • متصل';
             els.capacityDot.style.background = currentUserRole === 'worker' ? 'var(--gold)' : 'var(--success)';
+            await loadSavedUsername(user);
             startRealtimeBookings();
           } else {
             if (unsubscribeBookings) { unsubscribeBookings(); unsubscribeBookings = null; }
+            currentDisplayUsername = '';
             fbAuthOverlay.classList.add('open'); els.capacityText.textContent = 'غير متصل'; els.capacityDot.style.background = 'var(--danger)';
             bookings = []; render();
           }
