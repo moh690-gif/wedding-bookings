@@ -762,9 +762,9 @@
 
     @media (max-width: 480px) { .event-type-toggle { grid-template-columns: repeat(2, 1fr); } }
 
-    @page { size: A4 landscape; margin: 6mm; }
+    @page { size: A4 landscape; margin: 7mm; }
 
-    /* Full Multi-Page Print Fix (No clipping + fits cleanly on 2 pages) */
+    /* Full Multi-Page Print Fix (Respects selected font size + clear borders + no clipping) */
     @media print {
       html, body, body.no-scroll {
         height: auto !important;
@@ -819,7 +819,7 @@
       .print-table {
         width: 100% !important;
         table-layout: fixed !important;
-        font-size: 9px !important;
+        font-size: var(--print-fs, 11px) !important;
         border-collapse: collapse !important;
         page-break-inside: auto !important;
         break-inside: auto !important;
@@ -833,11 +833,12 @@
       }
       .print-table th,
       .print-table td {
-        padding: 4px 4px !important;
+        padding: 5px 5px !important;
+        border: 1px solid #BDB5A7 !important;
         white-space: normal !important;
         word-break: break-word !important;
         overflow-wrap: anywhere !important;
-        line-height: 1.25 !important;
+        line-height: 1.35 !important;
       }
       .print-table th, .print-table td, .print-table tr {
         -webkit-print-color-adjust: exact !important;
@@ -846,7 +847,7 @@
       .sheet-footer {
         margin-top: 8px !important;
         padding-top: 6px !important;
-        font-size: 9px !important;
+        font-size: 9.5px !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
@@ -1268,9 +1269,9 @@
               تظليل متناوب للصفوف
             </label>
             <select id="printFontSize" class="soft-input" style="width:auto; padding:5px 12px; font-size:0.78rem;">
-              <option value="0.72rem">خط مضغوط (صفحات أقل)</option>
-              <option value="0.78rem" selected>حجم خط متوازن</option>
-              <option value="0.88rem">خط كبير وواضح</option>
+              <option value="9.5px">خط مضغوط (أقل عدد ورق)</option>
+              <option value="11px" selected>خط متوازن وواضح (موصى به)</option>
+              <option value="12.5px">خط كبير جداً ومريح للقراءة</option>
             </select>
           </div>
         </div>
@@ -2197,7 +2198,9 @@
 
       function renderStudioTable() {
         const visibleCols = PRINT_COLUMNS.filter(c => c.visible);
-        els.printTable.style.fontSize = els.printFontSize.value;
+        const fs = els.printFontSize.value || '11px';
+        els.printSheet.style.setProperty('--print-fs', fs);
+        els.printTable.style.fontSize = fs;
         els.printTable.classList.toggle('striped', els.stripedToggle.checked);
         els.sheetCountMeta.textContent = `إجمالي السجلات: ${studioRows.length}`;
 
