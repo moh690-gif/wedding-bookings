@@ -206,7 +206,8 @@
     .selection-info { font-size: 0.85rem; font-weight: 700; color: var(--gold-dark); }
     .selection-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .event-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .event-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .event-badge svg { width: 13px; height: 13px; flex-shrink: 0; }
     .event-men { background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%); color: #991B1B; border: 1px solid #EAB308; box-shadow: 0 1px 2px rgba(234, 179, 8, 0.25); }
     .event-women { background: var(--women-bg); color: var(--women-ink); border: 1px solid var(--women-border); }
     .event-baby-boy { background: var(--baby-boy-bg); color: var(--baby-boy-ink); border: 1px solid var(--baby-boy-border); }
@@ -252,6 +253,7 @@
     .m-card.row-archived { opacity: 0.9; }
     .cell-actions { display: flex; align-items: center; gap: 4px; white-space: nowrap; justify-content: center; }
     .icon-btn { width: 27px; height: 27px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted); display: grid; place-items: center; cursor: pointer; transition: all var(--ease); }
+    .icon-btn svg { width: 13px; height: 13px; }
     .icon-btn:hover { background: var(--espresso); color: #FFFFFF; border-color: var(--espresso); }
     .icon-btn.del:hover { background: var(--danger); color: #FFFFFF; border-color: var(--danger); }
 
@@ -308,6 +310,7 @@
     .baby-gender-toggle, .grad-gender-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .baby-gender-toggle input, .grad-gender-toggle input { position: absolute; opacity: 0; pointer-events: none; }
     .baby-gender-toggle label, .grad-gender-toggle label { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border-radius: var(--r-md); background: var(--field-bg); border: 1.5px solid transparent; font-size: 0.88rem; font-weight: 700; color: var(--ink-muted); cursor: pointer; margin-bottom: 0; }
+    .baby-gender-toggle label svg, .grad-gender-toggle label svg { width: 16px; height: 16px; flex-shrink: 0; }
     .baby-gender-toggle input[value="ذكر"]:checked + label { background: #E0F2FE; color: #0369A1; border-color: #38BDF8; }
     .baby-gender-toggle input[value="أنثى"]:checked + label { background: #FCE7F3; color: #BE185D; border-color: #F472B6; }
     .grad-gender-toggle input:checked + label { background: var(--grad-bg); color: var(--grad-ink); border-color: var(--grad-accent); }
@@ -507,7 +510,9 @@
       <div id="crowdBannerText" style="flex:1;"></div>
       <div class="crowd-banner-actions">
         <button type="button" class="btn btn-outline btn-sm" id="filterCrowdedBtn" style="display:none;">عرض اليوم المزدحم</button>
-        <button type="button" class="close-circle" id="dismissCrowdBtn" title="إخفاء التنبيه مؤقتاً" style="width:30px; height:30px; background:rgba(255,255,255,0.85);">✕</button>
+        <button type="button" class="close-circle" id="dismissCrowdBtn" title="إخفاء التنبيه مؤقتاً" style="width:30px; height:30px; background:rgba(255,255,255,0.85);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
       </div>
     </div>
 
@@ -587,7 +592,9 @@
   <aside class="drawer" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
     <div class="drawer-head">
       <h2 id="drawerHeading">إضافة حجز جديد</h2>
-      <button type="button" class="close-circle" id="closeDrawerBtn" aria-label="إغلاق">✕</button>
+      <button type="button" class="close-circle" id="closeDrawerBtn" aria-label="إغلاق">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </button>
     </div>
     <form class="drawer-body" id="bookingForm" novalidate>
       <input type="hidden" id="editId" />
@@ -614,7 +621,13 @@
       </div>
 
       <div id="babyNameWrap" style="display:none;">
-        <div class="field"><label>جنس المولود <span class="req">*</span></label><div class="baby-gender-toggle"><div><input type="radio" name="babyGender" id="babyBoy" value="ذكر" checked /><label for="babyBoy">👶 ذكر</label></div><div><input type="radio" name="babyGender" id="babyGirl" value="أنثى" /><label for="babyGirl">👧 أنثى</label></div></div></div>
+        <div class="field">
+          <label>جنس المولود <span class="req">*</span></label>
+          <div class="baby-gender-toggle">
+            <div><input type="radio" name="babyGender" id="babyBoy" value="ذكر" checked /><label for="babyBoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5" /><path d="M19 5l-5.4 5.4M15 5h4v4" /></svg><span>ذكر</span></label></div>
+            <div><input type="radio" name="babyGender" id="babyGirl" value="أنثى" /><label for="babyGirl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5" /><path d="M12 14v7M9 18h6" /></svg><span>أنثى</span></label></div>
+          </div>
+        </div>
         <div class="field"><label for="babyName">اسم المولود <span class="req">*</span></label><input type="text" class="soft-input" id="babyName" /></div>
       </div>
 
@@ -667,7 +680,9 @@
     <div class="studio-modal">
       <div class="studio-header">
         <div style="display:flex; align-items:center; gap:10px;">
-          <button type="button" class="studio-back-btn" id="closeStudioBtn" aria-label="إغلاق">✕</button>
+          <button type="button" class="studio-back-btn" id="closeStudioBtn" aria-label="إغلاق">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
           <div><strong id="studioTitle" style="font-size:1rem;">تجهيز وتنسيق جدول الطباعة</strong></div>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -719,7 +734,9 @@
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 id="accountTitle" style="margin:0;">تغيير كلمة المرور</h3>
-        <button type="button" class="close-circle" id="closeAccountBtn" aria-label="إغلاق">✕</button>
+        <button type="button" class="close-circle" id="closeAccountBtn" aria-label="إغلاق">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
       </div>
 
       <div class="account-meta-box">
@@ -801,6 +818,14 @@
       const PACKAGE_PRESETS = ['فضي', 'ذهبي', 'الألماسي', 'امتياز', 'VIP'];
       const ALLOWED_STATUSES = new Set(['نشط', 'منتهي', 'تأجل', 'ملغي']);
       const ALLOWED_EVENT_TYPES = ['رجالي', 'نسائي', 'مواليد', 'إحلال', 'تخرج'];
+
+      const ICON_EDIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>`;
+      const ICON_TRASH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6M14 11v6" /></svg>`;
+      const ICON_MALE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" /></svg>`;
+      const ICON_FEMALE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3.5" /><path d="M9 11h6l3 7h-3v3h-6v-3H6l3-7z" /></svg>`;
+      const ICON_BABY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="9.5" cy="10.5" r="0.8" fill="currentColor" /><circle cx="14.5" cy="10.5" r="0.8" fill="currentColor" /><path d="M9.5 14.5c.8 1 1.6 1.5 2.5 1.5s1.7-.5 2.5-1.5" /></svg>`;
+      const ICON_REPLACE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg>`;
+      const ICON_GRAD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></svg>`;
 
       const PRINT_COLUMNS = [
         { key: 'idx', label: '#', visible: true, w: '3%' },
@@ -977,11 +1002,11 @@
       }
       function getEventTypeBadgeHtml(b) {
         const t = normalizeEventType(b.eventType), label = escapeHtml(getEventTypeBadgeLabel(b)), evUi = getEventUi(t, b.babyGender);
-        if (t === 'رجالي') return `<span class="event-badge event-men">${label} <span aria-hidden="true">👤</span></span>`;
-        if (t === 'نسائي') return `<span class="event-badge event-women">${label} <span aria-hidden="true">👩</span></span>`;
-        if (t === 'مواليد') return `<span class="event-badge ${evUi.badgeCls}">${label} <span aria-hidden="true">${b.babyGender === 'أنثى' ? '👧' : '👶'}</span></span>`;
-        if (t === 'إحلال') return `<span class="event-badge ${evUi.badgeCls}">${label} <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg></span>`;
-        return `<span class="event-badge ${evUi.badgeCls}">${label}</span>`;
+        if (t === 'رجالي') return `<span class="event-badge event-men">${label} ${ICON_MALE}</span>`;
+        if (t === 'نسائي') return `<span class="event-badge event-women">${label} ${ICON_FEMALE}</span>`;
+        if (t === 'مواليد') return `<span class="event-badge ${evUi.badgeCls}">${label} ${ICON_BABY}</span>`;
+        if (t === 'إحلال') return `<span class="event-badge ${evUi.badgeCls}">${label} ${ICON_REPLACE}</span>`;
+        return `<span class="event-badge ${evUi.badgeCls}">${label} ${ICON_GRAD}</span>`;
       }
 
       function getSelectedEventType() { return document.querySelector('input[name="eventType"]:checked')?.value || 'رجالي'; }
@@ -1132,7 +1157,7 @@
             <td class="nowrap-cell"><span class="hijri-val">${escapeHtml(getNumericHijriForBooking(b))}</span></td>
             <td class="nowrap-cell"><span class="pkg-badge">${escapeHtml(b.packageType)}</span></td>
             <td class="notes-cell">${escapeHtml(b.notes || '—')}</td><td>${statusHtml}</td>
-            <td class="admin-only"><div class="cell-actions"><button type="button" class="icon-btn" data-edit="${escapeHtml(b.id)}" title="تعديل">✎</button><button type="button" class="icon-btn del" data-del="${escapeHtml(b.id)}" title="حذف">🗑</button></div></td>
+            <td class="admin-only"><div class="cell-actions"><button type="button" class="icon-btn" data-edit="${escapeHtml(b.id)}" title="تعديل">${ICON_EDIT}</button><button type="button" class="icon-btn del" data-del="${escapeHtml(b.id)}" title="حذف">${ICON_TRASH}</button></div></td>
           </tr>`;
         }).join('');
 
@@ -1223,7 +1248,7 @@
         els.printTable.style.fontSize = fs; els.printTable.classList.toggle('striped', els.stripedToggle.checked);
         els.sheetCountMeta.textContent = `إجمالي السجلات: ${studioRows.length}`;
         els.printThead.innerHTML = `<tr>${cols.map(c => `<th style="width:${c.w};">${escapeHtml(c.label)}</th>`).join('')}<th class="no-print" style="width:94px;">تظليل</th></tr>`;
-        els.printTbody.innerHTML = studioRows.map((row, rIdx) => `<tr ${row._bg && row._bg !== '#FFFFFF' ? `class="row-tinted" style="background:${row._bg};"` : ''}>${cols.map(c => `<td contenteditable="true" data-key="${c.key}">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}<td class="no-print"><div class="row-paint-controls" data-row-idx="${rIdx}"><input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${/^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF'}" /><button type="button" class="row-dot" data-paint="#E0F2FE" style="background:#E0F2FE;"></button><button type="button" class="row-dot" data-paint="#FCE7F3" style="background:#FCE7F3;"></button><button type="button" class="row-dot" data-paint="#FDECEC" style="background:#FDECEC;"></button><button type="button" class="row-clear-btn" data-paint="">✕</button></div></td></tr>`).join('');
+        els.printTbody.innerHTML = studioRows.map((row, rIdx) => `<tr ${row._bg && row._bg !== '#FFFFFF' ? `class="row-tinted" style="background:${row._bg};"` : ''}>${cols.map(c => `<td contenteditable="true" data-key="${c.key}">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}<td class="no-print"><div class="row-paint-controls" data-row-idx="${rIdx}"><input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${/^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF'}" /><button type="button" class="row-dot" data-paint="#E0F2FE" style="background:#E0F2FE;"></button><button type="button" class="row-dot" data-paint="#FCE7F3" style="background:#FCE7F3;"></button><button type="button" class="row-dot" data-paint="#FDECEC" style="background:#FDECEC;"></button><button type="button" class="row-clear-btn" data-paint=""><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg></button></div></td></tr>`).join('');
       }
 
       els.openNewBtn.addEventListener('click', () => openDrawer(null));
