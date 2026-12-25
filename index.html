@@ -351,7 +351,7 @@
     .status-postponed { background: #FEF4E2; color: #9B6418; border: 1px solid #EDD3A5; }
     .status-cancelled { background: #FBECEC; color: #A83232; border: 1px solid #F0C4C4; }
 
-    .status-select { appearance: none; -webkit-appearance: none; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(28,25,23,0.12); text-align: center; min-width: 118px; white-space: nowrap; }
+    .status-select { appearance: none; -webkit-appearance: none; padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(28,25,23,0.12); text-align: center; width: auto; min-width: 132px; max-width: none; white-space: nowrap; }
     .status-select.status-upcoming { background: var(--success-bg); color: var(--success); border-color: rgba(29,110,85,0.25); }
     .status-select.status-archived { background: #EDE8DE; color: #6E6254; border-color: #DCD3C4; }
     .status-select.status-postponed { background: #FEF4E2; color: #9B6418; border-color: #EDD3A5; }
@@ -508,8 +508,8 @@
     .sheet-header { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--sheet-accent); }
     .sheet-title-edit { font-size: 1.7rem; font-weight: 700; color: var(--espresso); outline: none; }
     .sheet-sub-edit { font-size: 0.96rem; color: var(--ink-muted); outline: none; }
-    .sheet-meta-right { position: absolute; left: 0; bottom: 8px; font-size: 0.72rem; color: var(--ink-muted); }
-    .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
+    .sheet-meta-right { margin-top: 6px; font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; }
+    .print-table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 0.8rem; }
     .print-table th { background: var(--sheet-accent); color: #FFFFFF; font-weight: 600; text-align: right; padding: 7px 5px; border: 1px solid rgba(0, 0, 0, 0.14); }
     .print-table td { padding: 6px 5px; border: 1px solid #D5CFC5; color: #1C1917; word-break: break-word; }
     .print-table.striped tbody tr:nth-child(even):not(.row-tinted) { background: #FAF8F5; }
@@ -576,7 +576,7 @@
       .mobile-fab .fab-dot { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: #FFFFFF; display: grid; place-items: center; }
     }
 
-    @page { size: A4 landscape; margin: 7mm; }
+    @page { size: A4 landscape; margin: 0mm; }
     @media print {
       body:not(.printing-contract) .sidebar,
       body:not(.printing-contract) .shell,
@@ -593,7 +593,12 @@
       body:not(.printing-contract) .studio-canvas { overflow: visible !important; height: auto !important; padding: 0 !important; }
       body:not(.printing-contract) .studio-backdrop,
       body:not(.printing-contract) .studio-backdrop.open { position: static !important; display: block !important; background: none !important; padding: 0 !important; overflow: visible !important; }
-      body:not(.printing-contract) .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; width: 100% !important; overflow: visible !important; }
+
+      html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+      body:not(.printing-contract) .print-sheet { padding: 10mm 10mm !important; }
+      body.printing-contract #contractPrintArea { padding: 10mm 10mm !important; }
+
+      body:not(.printing-contract) .print-sheet { border: none !important; box-shadow: none !important; width: 100% !important; overflow: visible !important; }
       body:not(.printing-contract) .print-table { table-layout: auto !important; width: 100% !important; }
       body:not(.printing-contract) .print-table thead { display: table-header-group; }
       body:not(.printing-contract) .print-table tr { break-inside: avoid; page-break-inside: avoid; }
@@ -737,7 +742,7 @@
       }
       @page {
         size: A4 portrait;
-        margin: 9mm 10mm 11mm 10mm;
+        margin: 0mm;
       }
       body.printing-contract #contractPrintArea {
         display: block !important;
@@ -1038,8 +1043,8 @@
         </button>
       </nav>
       <div class="sidebar-foot">
-        <button type="button" class="btn btn-outline btn-sm" id="openAccountBtn">كلمة المرور</button>
-        <button type="button" class="btn btn-outline btn-sm" id="fbLogoutBtn" style="color:var(--danger); border-color:rgba(200,40,41,0.28);">خروج</button>
+        <button type="button" class="btn btn-outline btn-sm" id="openAccountBtn" title="كلمة المرور"><span class="btn-label">كلمة المرور</span></button>
+        <button type="button" class="btn btn-outline btn-sm" id="fbLogoutBtn" title="خروج" style="color:var(--danger); border-color:rgba(200,40,41,0.28);"><span class="btn-label">خروج</span></button>
       </div>
     </aside>
 
@@ -2422,6 +2427,18 @@
       }
       $('printAllBtn').addEventListener('click', () => openPrintStudio(getFilteredBookings()));
       $('printSelectedBtn').addEventListener('click', () => openPrintStudio(getFilteredBookings().filter(b => selectedIds.has(b.id))));
+      
+      document.querySelectorAll('.color-swatch').forEach(sw => sw.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        const color = sw.dataset.accent || '#A9833D';
+        $('printSheet').style.setProperty('--sheet-accent', color);
+        if ($('customAccentColor')) $('customAccentColor').value = color;
+      }));
+      if ($('customAccentColor')) $('customAccentColor').addEventListener('input', e => {
+        $('printSheet').style.setProperty('--sheet-accent', e.target.value);
+      });
+
       $('doPrintBtn').addEventListener('click', () => window.print());
       $('closeStudioBtn').addEventListener('click', () => $('studioModal').classList.remove('open'));
       $('colTogglesWrap').addEventListener('change', e => { const cb = e.target.closest('input[data-col-key]'); if (!cb) return; const col = PRINT_COLUMNS.find(c => c.key === cb.dataset.colKey); if (col) { col.visible = cb.checked; renderStudioTable(); } });
