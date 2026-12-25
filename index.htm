@@ -374,10 +374,7 @@
     .modal-card p { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 16px; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
-    .account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--field-bg); padding: 4px; border-radius: 12px; margin-bottom: 16px; }
-    .account-tab-btn { border: none; background: transparent; padding: 8px; border-radius: 9px; font-size: 0.82rem; font-weight: 700; color: var(--ink-muted); cursor: pointer; }
-    .account-tab-btn.active { background: #FFFFFF; color: var(--espresso); box-shadow: 0 2px 6px rgba(30, 27, 24, 0.08); }
-    .account-meta-box { background: var(--gold-soft); border: 1px solid var(--gold-border); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 0.82rem; color: var(--gold-dark); display: flex; justify-content: space-between; align-items: center; }
+    .account-meta-box { background: var(--gold-soft); border: 1px solid var(--gold-border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; font-size: 0.82rem; color: var(--gold-dark); display: flex; justify-content: space-between; align-items: center; }
     .account-msg { display: none; padding: 9px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
     .account-msg.err { display: block; background: var(--danger-bg); color: var(--danger); }
     .account-msg.ok { display: block; background: var(--success-bg); color: var(--success); }
@@ -434,7 +431,7 @@
       <form id="fbLoginForm">
         <div class="field">
           <label for="fbEmail">اسم المستخدم</label>
-          <input type="text" class="soft-input" id="fbEmail" dir="ltr" style="text-align:right;" placeholder="مثال: admin أو worker" required autocomplete="username" />
+          <input type="text" class="soft-input" id="fbEmail" dir="ltr" style="text-align:right;" placeholder="مثال: yousef9" required autocomplete="username" />
         </div>
         <div class="field">
           <label for="fbPassword">كلمة المرور</label>
@@ -464,7 +461,7 @@
           <span class="capacity-dot" id="capacityDot" style="background:var(--success);"></span>
           <span id="capacityText">متصل بالسحابة</span>
         </button>
-        <button type="button" class="btn btn-outline" id="openAccountBtn" title="إدارة الحساب وتغيير كلمة المرور">الحساب</button>
+        <button type="button" class="btn btn-outline" id="openAccountBtn" title="تغيير كلمة المرور">الحساب</button>
         <button type="button" class="fb-logout-btn" id="fbLogoutBtn" title="تسجيل الخروج">خروج</button>
 
         <button type="button" class="btn btn-outline" id="printAllBtn">
@@ -717,22 +714,17 @@
     </div>
   </div>
 
-  <!-- Account Management Modal (Instant Username + Password + Force Logout All Sessions) -->
+  <!-- Account Management Modal (Password Only + Force Logout All Sessions) -->
   <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 id="accountTitle" style="margin:0;">إدارة الحساب</h3>
+        <h3 id="accountTitle" style="margin:0;">تغيير كلمة المرور</h3>
         <button type="button" class="close-circle" id="closeAccountBtn" aria-label="إغلاق">✕</button>
       </div>
 
       <div class="account-meta-box">
-        <span>اليوزر الحالي: <strong id="accCurrentUser">—</strong></span>
+        <span>الحساب: <strong id="accCurrentUser">—</strong></span>
         <span id="accCurrentRole">—</span>
-      </div>
-
-      <div class="account-tabs">
-        <button type="button" class="account-tab-btn active" id="accTabPassBtn">تغيير كلمة المرور</button>
-        <button type="button" class="account-tab-btn" id="accTabUserBtn">تغيير اسم المستخدم</button>
       </div>
 
       <div class="account-msg" id="accountMsg"></div>
@@ -752,16 +744,6 @@
         </div>
         <div class="modal-actions">
           <button type="submit" class="btn btn-gold" id="savePasswordBtn" style="width:100%;">حفظ كلمة المرور وإخراج الجميع</button>
-        </div>
-      </form>
-
-      <form id="changeUsernameForm" style="display:none;">
-        <div class="field">
-          <label for="accNewUsername">اسم المستخدم الجديد</label>
-          <input type="text" class="soft-input" id="accNewUsername" dir="ltr" style="text-align:right;" placeholder="مثال: manager" required />
-        </div>
-        <div class="modal-actions">
-          <button type="submit" class="btn btn-espresso" id="saveUsernameBtn" style="width:100%;">حفظ اسم المستخدم فوراً</button>
         </div>
       </form>
     </div>
@@ -787,7 +769,7 @@
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
       EmailAuthProvider, reauthenticateWithCredential, updatePassword
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, getDoc, deleteDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-HCGuAFqg4BGdJP38GvR65NimMPT8gt4",
@@ -807,7 +789,7 @@
       auth, db,
       signInWithEmailAndPassword, signOut, onAuthStateChanged,
       EmailAuthProvider, reauthenticateWithCredential, updatePassword,
-      collection, doc, setDoc, getDoc, deleteDoc, getDocs, onSnapshot
+      collection, doc, setDoc, deleteDoc, getDocs, onSnapshot
     };
     window.dispatchEvent(new Event('fb-ready'));
   </script>
@@ -863,16 +845,15 @@
         customAccentColor: $('customAccentColor'), stripedToggle: $('stripedToggle'), printFontSize: $('printFontSize'),
         addBlankPrintRowBtn: $('addBlankPrintRowBtn'), studioCsvBtn: $('studioCsvBtn'), doPrintBtn: $('doPrintBtn'), closeStudioBtn: $('closeStudioBtn'),
         accountModal: $('accountModal'), openAccountBtn: $('openAccountBtn'), closeAccountBtn: $('closeAccountBtn'),
-        accCurrentUser: $('accCurrentUser'), accCurrentRole: $('accCurrentRole'),
-        accTabPassBtn: $('accTabPassBtn'), accTabUserBtn: $('accTabUserBtn'), accountMsg: $('accountMsg'),
-        changePasswordForm: $('changePasswordForm'), changeUsernameForm: $('changeUsernameForm'),
+        accCurrentUser: $('accCurrentUser'), accCurrentRole: $('accCurrentRole'), accountMsg: $('accountMsg'),
+        changePasswordForm: $('changePasswordForm'),
         deleteModal: $('deleteModal'), deleteText: $('deleteText'), cancelDeleteBtn: $('cancelDeleteBtn'), confirmDeleteBtn: $('confirmDeleteBtn'),
         toast: $('toast')
       };
 
       let bookings = [], selectedIds = new Set(), activeFilter = 'all', pendingDeleteId = null, nextBookingId = null;
       let studioRows = [], mostCrowdedDate = '', currentCrowdSig = '', dismissedCrowdSig = '', hijriInputMode = 'num', currentUserRole = 'admin';
-      let currentDisplayUsername = '';
+      let currentAccountLabel = '';
       let unsubscribeBookings = null, unsubscribeSession = null, sessionLoginTime = Date.now();
 
       function randomHex(n = 4) {
@@ -1165,13 +1146,13 @@
         }).join('');
       }
 
-      /* Account Modal Helpers */
+      /* Account Modal Helpers (Password Only) */
       function setAccountMessage(msg, type = 'err') {
         els.accountMsg.textContent = msg || '';
         els.accountMsg.className = msg ? `account-msg ${type}` : 'account-msg';
       }
       function syncRoleHeaderText() {
-        const label = currentDisplayUsername || (currentUserRole === 'worker' ? 'worker' : 'admin');
+        const label = currentAccountLabel || (currentUserRole === 'worker' ? 'worker' : 'admin');
         els.capacityText.textContent = currentUserRole === 'worker' ? `${label} • عرض فقط` : `${label} • متصل`;
         els.accCurrentUser.textContent = label;
         els.accCurrentRole.textContent = currentUserRole === 'worker' ? 'عامل (عرض فقط)' : 'مشرف';
@@ -1181,11 +1162,6 @@
         syncRoleHeaderText();
         setAccountMessage('');
         els.changePasswordForm.reset();
-        els.changeUsernameForm.reset();
-        els.accTabPassBtn.classList.add('active');
-        els.accTabUserBtn.classList.remove('active');
-        els.changePasswordForm.style.display = 'block';
-        els.changeUsernameForm.style.display = 'none';
         els.accountModal.classList.add('open');
         syncBodyScrollLock();
       }
@@ -1193,14 +1169,6 @@
 
       els.openAccountBtn.addEventListener('click', openAccountModal);
       els.closeAccountBtn.addEventListener('click', closeAccountModal);
-      els.accTabPassBtn.addEventListener('click', () => {
-        setAccountMessage(''); els.accTabPassBtn.classList.add('active'); els.accTabUserBtn.classList.remove('active');
-        els.changePasswordForm.style.display = 'block'; els.changeUsernameForm.style.display = 'none';
-      });
-      els.accTabUserBtn.addEventListener('click', () => {
-        setAccountMessage(''); els.accTabUserBtn.classList.add('active'); els.accTabPassBtn.classList.remove('active');
-        els.changeUsernameForm.style.display = 'block'; els.changePasswordForm.style.display = 'none';
-      });
 
       els.changePasswordForm.addEventListener('submit', async (e) => {
         e.preventDefault(); setAccountMessage('');
@@ -1228,27 +1196,6 @@
         } catch (err) {
           setAccountMessage(err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential' ? 'كلمة المرور الحالية غير صحيحة.' : 'تعذر تغيير كلمة المرور: ' + (err.message || err), 'err');
         } finally { btn.disabled = false; btn.textContent = 'حفظ كلمة المرور وإخراج الجميع'; }
-      });
-
-      els.changeUsernameForm.addEventListener('submit', async (e) => {
-        e.preventDefault(); setAccountMessage('');
-        const user = window.fb?.auth?.currentUser; if (!user) return;
-        const cleanUser = $('accNewUsername').value.trim().toLowerCase().replace(/\s+/g, '');
-        if (!cleanUser) { setAccountMessage('أدخل اسم مستخدم صالح.', 'err'); return; }
-        const btn = $('saveUsernameBtn'); btn.disabled = true; btn.textContent = 'جارٍ التحديث...';
-        try {
-          await window.fb.setDoc(
-            window.fb.doc(window.fb.db, 'users', user.uid),
-            { username: cleanUser, updatedAt: Date.now() },
-            { merge: true }
-          );
-          currentDisplayUsername = cleanUser;
-          syncRoleHeaderText();
-          setAccountMessage('تم تحديث اسم المستخدم مباشرة.', 'ok');
-          els.changeUsernameForm.reset();
-        } catch (err) {
-          setAccountMessage('تعذر الحفظ: ' + (err.message || err), 'err');
-        } finally { btn.disabled = false; btn.textContent = 'حفظ اسم المستخدم فوراً'; }
       });
 
       /* Print Studio & CRUD Listeners */
@@ -1392,37 +1339,23 @@
         );
       }
 
-      async function loadSavedUsername(user) {
-        const email = String(user.email || '').toLowerCase();
-        const fallback = email.endsWith('@wedding.local') ? email.replace('@wedding.local', '') : email;
-        currentDisplayUsername = fallback;
-        try {
-          const snap = await window.fb.getDoc(window.fb.doc(window.fb.db, 'users', user.uid));
-          if (snap.exists() && snap.data()?.username) {
-            currentDisplayUsername = String(snap.data().username);
-          }
-        } catch {
-          // Keep fallback username if users doc is not readable yet
-        }
-        syncRoleHeaderText();
-      }
-
       function attachFirebaseAuth() {
         const fbAuthOverlay = $('fbAuthOverlay'), fbLoginForm = $('fbLoginForm'), fbAuthErr = $('fbAuthErr'), fbEmail = $('fbEmail'), fbPassword = $('fbPassword'), fbLoginSubmitBtn = $('fbLoginSubmitBtn'), fbLogoutBtn = $('fbLogoutBtn');
-        window.fb.onAuthStateChanged(window.fb.auth, async user => {
+        window.fb.onAuthStateChanged(window.fb.auth, user => {
           if (user) {
             const email = String(user.email || '').toLowerCase();
-            currentUserRole = email === 'worker@wedding.local' ? 'worker' : 'admin';
+            currentAccountLabel = email.endsWith('@wedding.local') ? email.replace('@wedding.local', '') : email;
+            currentUserRole = (email === 'worker@wedding.local' || currentAccountLabel === 'worker') ? 'worker' : 'admin';
             document.body.classList.toggle('role-worker', currentUserRole === 'worker');
             fbAuthOverlay.classList.remove('open');
             els.capacityDot.style.background = currentUserRole === 'worker' ? 'var(--gold)' : 'var(--success)';
-            await loadSavedUsername(user);
+            syncRoleHeaderText();
             startRealtimeBookings();
             startSessionWatcher();
           } else {
             if (unsubscribeBookings) { unsubscribeBookings(); unsubscribeBookings = null; }
             if (unsubscribeSession) { unsubscribeSession(); unsubscribeSession = null; }
-            currentDisplayUsername = '';
+            currentAccountLabel = '';
             closeAccountModal();
             fbAuthOverlay.classList.add('open'); els.capacityText.textContent = 'غير متصل'; els.capacityDot.style.background = 'var(--danger)';
             bookings = []; render();
