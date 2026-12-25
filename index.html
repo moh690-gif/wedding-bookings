@@ -581,6 +581,304 @@
       .cp-sign { display: flex; justify-content: space-between; margin-top: 26px; font-size: 12px; font-weight: 700; }
       .cp-sign div { width: 42%; border-top: 1px dashed #444; padding-top: 8px; text-align: center; }
     }
+  
+    /* === Professional Contracts Enhancements & A4 Print Layout === */
+    .c-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .c-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .c-stat-card .lbl { font-size: 0.76rem; color: var(--ink-muted); font-weight: 600; }
+    .c-stat-card .num { font-size: 1.4rem; font-weight: 700; color: var(--espresso); line-height: 1.2; }
+    .c-stat-card.gold-card { background: linear-gradient(135deg, #FBF6EC 0%, #FFFFFF 100%); border-color: var(--gold-border); }
+    .c-stat-card.gold-card .num { color: var(--gold-dark); }
+    .c-stat-card.danger-card .num { color: var(--danger); }
+    .c-stat-card.success-card .num { color: var(--success); }
+
+    .c-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--field-bg);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .c-status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .c-status-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all var(--ease);
+    }
+    .c-status-pill.active[data-cstatus="مسودة"] { background: #EDE8DE; color: #57524C; border-color: #C9BFA9; }
+    .c-status-pill.active[data-cstatus="معتمد"] { background: var(--gold-soft); color: var(--gold-dark); border-color: var(--gold); }
+    .c-status-pill.active[data-cstatus="مدفوع بالكامل"] { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+    .c-status-pill.active[data-cstatus="ملغي"] { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+    .c-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--gold-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .c-list-badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .c-list-badge.st-draft { background: #EDE8DE; color: #57524C; }
+    .c-list-badge.st-approved { background: var(--gold-soft); color: var(--gold-dark); border: 1px solid var(--gold-border); }
+    .c-list-badge.st-paid { background: var(--success-bg); color: var(--success); }
+    .c-list-badge.st-cancelled { background: var(--danger-bg); color: var(--danger); }
+
+    .c-pay-methods {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .c-pay-chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .c-pay-chip.active { background: var(--espresso); color: #FFFDF8; border-color: var(--espresso); }
+
+    .c-discount-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* Professional A4 Print Styles */
+    @media print {
+      body.printing-contract {
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 10mm 11mm;
+      }
+      body.printing-contract #contractPrintArea {
+        display: block !important;
+        padding: 0 !important;
+        color: #1C1917 !important;
+        font-family: 'IBM Plex Sans Arabic', Tahoma, sans-serif !important;
+      }
+      .cp-doc {
+        border: 1.5px solid #A9833D;
+        border-radius: 8px;
+        padding: 14px 16px;
+        background: #FFFFFF;
+      }
+      .cp-top-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2.5px solid #A9833D;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .cp-title-block h1 {
+        font-size: 19px;
+        font-weight: 700;
+        color: #1E1B18;
+        margin-bottom: 2px;
+      }
+      .cp-title-block .cp-sub {
+        font-size: 10.5px;
+        color: #57524C;
+      }
+      .cp-meta-box {
+        text-align: left;
+        font-size: 10px;
+        line-height: 1.6;
+        background: #FAF6EE !important;
+        border: 1px solid #E5D6B8;
+        padding: 6px 10px;
+        border-radius: 6px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-sec-heading {
+        font-size: 11px;
+        font-weight: 700;
+        color: #8D6A2B;
+        background: #FAF6EE !important;
+        border-right: 3px solid #A9833D;
+        padding: 4px 8px;
+        margin: 10px 0 6px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-info-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.2px;
+        margin-bottom: 8px;
+      }
+      .cp-info-table th, .cp-info-table td {
+        border: 1px solid #D5CFC5;
+        padding: 5px 7px;
+        text-align: right;
+      }
+      .cp-info-table th {
+        background: #F4EFE7 !important;
+        color: #1E1B18;
+        font-weight: 700;
+        width: 15%;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-finance-strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .cp-fin-box {
+        border: 1px solid #D5CFC5;
+        border-radius: 6px;
+        padding: 6px 4px;
+        text-align: center;
+        background: #FFFFFF;
+      }
+      .cp-fin-box.highlight {
+        background: #FAF6EE !important;
+        border-color: #A9833D;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-fin-box.rem-box {
+        background: #FDF1F1 !important;
+        border-color: #E2A8A8;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-fin-box .flbl { font-size: 9px; color: #57524C; font-weight: 600; display: block; margin-bottom: 2px; }
+      .cp-fin-box .fval { font-size: 12px; font-weight: 700; color: #1E1B18; }
+      .cp-fin-box.rem-box .fval { color: #B91C1C; }
+
+      .cp-items-grid {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.6px;
+      }
+      .cp-items-grid th, .cp-items-grid td {
+        border: 1px solid #CFC8BC;
+        padding: 3.5px 6px;
+        text-align: right;
+      }
+      .cp-items-grid thead th {
+        background: #1E1B18 !important;
+        color: #FFFFFF !important;
+        font-weight: 700;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-items-grid tr.cp-cat td {
+        background: #EFE8D9 !important;
+        color: #6E521D !important;
+        font-weight: 700;
+        font-size: 9.8px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-items-grid tr.cp-zebra td {
+        background: #FAF8F4 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-terms-box {
+        margin-top: 8px;
+        border: 1px solid #D5CFC5;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 9.2px;
+        line-height: 1.55;
+        background: #FCFBF8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .cp-sign-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        margin-top: 22px;
+        page-break-inside: avoid;
+      }
+      .cp-sign-box {
+        flex: 1;
+        text-align: center;
+        border-top: 1.2px solid #57524C;
+        padding-top: 6px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #1E1B18;
+      }
+      .cp-sign-box span {
+        display: block;
+        font-size: 9px;
+        font-weight: 500;
+        color: #6E6254;
+        margin-top: 2px;
+      }
+      .cp-footer-note {
+        text-align: center;
+        font-size: 8.5px;
+        color: #8C847A;
+        margin-top: 12px;
+        padding-top: 6px;
+        border-top: 1px dashed #D5CFC5;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .c-stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
   </style>
 </head>
 <body>
@@ -761,6 +1059,27 @@
             </div>
           </header>
 
+          
+          <!-- Contracts KPI Summary -->
+          <div class="c-stats-bar" aria-label="ملخص العقود">
+            <div class="c-stat-card gold-card">
+              <span class="lbl">إجمالي العقود</span>
+              <span class="num" id="cStatTotal">0</span>
+            </div>
+            <div class="c-stat-card">
+              <span class="lbl">إجمالي الصافي (ريال)</span>
+              <span class="num" id="cStatNet">0</span>
+            </div>
+            <div class="c-stat-card success-card">
+              <span class="lbl">إجمالي المحصّل (ريال)</span>
+              <span class="num" id="cStatPaid">0</span>
+            </div>
+            <div class="c-stat-card danger-card">
+              <span class="lbl">المتبقي للتحصيل (ريال)</span>
+              <span class="num" id="cStatRem">0</span>
+            </div>
+          </div>
+
           <div class="contract-layout">
             <div class="contracts-list-card">
               <div class="contracts-list-head">
@@ -783,7 +1102,26 @@
               </div>
 
               <form class="contract-editor-body" id="contractForm">
-                <input type="hidden" id="cId" />
+                                <input type="hidden" id="cId" />
+                <input type="hidden" id="cNumber" />
+                <input type="hidden" id="cStatus" value="مسودة" />
+                <div class="c-status-row">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="c-num-badge">رقم العقد: <span id="cNumberDisplay">جديد</span></span>
+                    <span style="font-size:0.78rem; color:var(--ink-muted); font-weight:600;">حالة العقد:</span>
+                    <div class="c-status-pills" id="cStatusPills">
+                      <button type="button" class="c-status-pill active" data-cstatus="مسودة">مسودة</button>
+                      <button type="button" class="c-status-pill" data-cstatus="معتمد">معتمد</button>
+                      <button type="button" class="c-status-pill" data-cstatus="مدفوع بالكامل">مدفوع بالكامل</button>
+                      <button type="button" class="c-status-pill" data-cstatus="ملغي">ملغي</button>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm admin-only" id="duplicateContractBtn" title="إنشاء نسخة جديدة من هذا العقد" style="display:none;">نسخ العقد</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="addCatRowBtn" title="إضافة عنوان قسم جديد">+ عنوان قسم</button>
+                  </div>
+                </div>
+
                 <div class="contract-sec-title">أولاً: البيانات الأساسية والتواريخ</div>
                 <div class="grid-3">
                   <div class="field"><label>اسم العميل <span class="req">*</span></label><input type="text" class="soft-input" id="cClientName" required placeholder="مثال: زواج ال شاجع" /></div>
@@ -831,7 +1169,22 @@
                   <div class="finance-result-box rem"><span class="lbl">المبلغ المتبقي</span><span class="val" id="cRemainingDisplay">0</span></div>
                 </div>
                 <div class="finance-alert" id="cFinanceAlert"></div>
-                <div class="field"><label>تفاصيل الدفعة / طريقة التحويل</label><input type="text" class="soft-input" id="cPaymentNote" placeholder="مثال: تحويل 3000 ريال" /></div>
+                <div class="grid-2" style="margin-bottom:12px;">
+                  <div class="field" style="margin:0;">
+                    <label>طريقة الدفع</label>
+                    <div class="c-pay-methods" id="cPayMethods">
+                      <button type="button" class="c-pay-chip active" data-pm="تحويل بنكي">تحويل بنكي</button>
+                      <button type="button" class="c-pay-chip" data-pm="نقداً">نقداً</button>
+                      <button type="button" class="c-pay-chip" data-pm="شبكة / مدى">شبكة / مدى</button>
+                      <button type="button" class="c-pay-chip" data-pm="دفعات">دفعات</button>
+                    </div>
+                    <input type="hidden" id="cPaymentMethod" value="تحويل بنكي" />
+                  </div>
+                  <div class="field" style="margin:0;">
+                    <label>تفاصيل الدفعة / رقم الحوالة</label>
+                    <input type="text" class="soft-input" id="cPaymentNote" placeholder="مثال: تحويل 3000 ريال - مصرف الراجحي" />
+                  </div>
+                </div>
 
                 <div class="contract-sec-title">
                   <span>ثالثاً: بنود الضيافة والخدمات (الصواني + الأقسام)</span>
@@ -856,9 +1209,17 @@
                   <button type="button" class="btn btn-outline btn-sm" id="resetDefaultItemsBtn">إعادة البنود الافتراضية</button>
                 </div>
 
-                <div class="field" style="margin-top:16px;">
-                  <label>ملاحظات عامة على العقد</label>
-                  <textarea class="soft-input" id="cNotes" placeholder="أي شروط أو ملاحظات إضافية..."></textarea>
+                <div class="grid-2" style="margin-top:16px;">
+                  <div class="field" style="margin:0;">
+                    <label>ملاحظات عامة على العقد</label>
+                    <textarea class="soft-input" id="cNotes" placeholder="أي ملاحظات أو طلبات خاصة..."></textarea>
+                  </div>
+                  <div class="field" style="margin:0;">
+                    <label>الشروط والأحكام (تظهر في الطباعة A4)</label>
+                    <textarea class="soft-input" id="cTerms">1. يُعتبر هذا العقد معتمداً بعد سداد العربون وتوقيع الطرفين.
+2. يُسدد كامل المبلغ المتبقي قبل موعد المناسبة بـ 48 ساعة على الأقل.
+3. أي إضافات أو تعديلات على عدد الصواني تُحسب بشكل مستقل وبموافقة الطرفين.</textarea>
+                  </div>
                 </div>
               </form>
             </div>
@@ -1398,6 +1759,43 @@
       function closeDrawer() { $('drawerBackdrop').classList.remove('open'); $('bookingDrawer').classList.remove('open'); document.body.classList.remove('no-scroll'); }
 
       /* ==================== CONTRACTS LOGIC ==================== */
+
+      function setContractStatusUI(status) {
+        const st = status || 'مسودة';
+        $('cStatus').value = st;
+        document.querySelectorAll('#cStatusPills .c-status-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cstatus === st);
+        });
+      }
+      function setPaymentMethodUI(pm) {
+        const val = pm || 'تحويل بنكي';
+        $('cPaymentMethod').value = val;
+        document.querySelectorAll('#cPayMethods .c-pay-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.pm === val);
+        });
+      }
+      function updateContractStats() {
+        let totalNet = 0, totalPaid = 0, totalRem = 0;
+        contracts.forEach(c => {
+          if (c.status === 'ملغي') return;
+          const net = Math.max(0, (Number(c.agreedAmount) || 0) - (Number(c.discountAmount) || 0));
+          const paid = Number(c.paidAmount) || 0;
+          totalNet += net;
+          totalPaid += paid;
+          totalRem += (net - paid);
+        });
+        if ($('cStatTotal')) $('cStatTotal').textContent = contracts.length;
+        if ($('cStatNet')) $('cStatNet').textContent = totalNet.toLocaleString('en-US');
+        if ($('cStatPaid')) $('cStatPaid').textContent = totalPaid.toLocaleString('en-US');
+        if ($('cStatRem')) $('cStatRem').textContent = totalRem.toLocaleString('en-US');
+      }
+      function getStatusBadgeClass(st) {
+        if (st === 'معتمد') return 'st-approved';
+        if (st === 'مدفوع بالكامل') return 'st-paid';
+        if (st === 'ملغي') return 'st-cancelled';
+        return 'st-draft';
+      }
+
       function populateBookingsDropdown() {
         const sel = $('fillFromBookingSelect');
         sel.innerHTML = `<option value="">تعبئة تلقائية من حجز...</option>` + bookings.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.clientName)} — ${escapeHtml(b.hallName)} (${escapeHtml(b.gregorianDate)})</option>`).join('');
@@ -1475,6 +1873,11 @@
         $('cId').value = '';
         $('contractEditorTitle').textContent = 'عقد اتفاقية ضيافة جديد';
         $('deleteContractBtn').style.display = 'none';
+        if ($('duplicateContractBtn')) $('duplicateContractBtn').style.display = 'none';
+        if ($('cNumber')) $('cNumber').value = '';
+        if ($('cNumberDisplay')) $('cNumberDisplay').textContent = 'جديد';
+        setContractStatusUI('مسودة');
+        setPaymentMethodUI('تحويل بنكي');
         $('cAgreed').value = 0; $('cDiscount').value = 0; $('cPaid').value = 0;
         $('cGregDate').value = getTodayIso();
         syncContractFromGregorian($('cGregDate').value);
@@ -1487,6 +1890,12 @@
         $('cId').value = c.id;
         $('contractEditorTitle').textContent = `تعديل عقد: ${c.clientName}`;
         $('deleteContractBtn').style.display = currentUserRole === 'admin' ? 'inline-flex' : 'none';
+        if ($('duplicateContractBtn')) $('duplicateContractBtn').style.display = currentUserRole === 'admin' ? 'inline-flex' : 'none';
+        if ($('cNumber')) $('cNumber').value = c.contractNumber || c.id.slice(-6).toUpperCase();
+        if ($('cNumberDisplay')) $('cNumberDisplay').textContent = c.contractNumber || c.id.slice(-6).toUpperCase();
+        setContractStatusUI(c.status || 'مسودة');
+        setPaymentMethodUI(c.paymentMethod || 'تحويل بنكي');
+        if ($('cTerms') && c.terms) $('cTerms').value = c.terms;
         $('cClientName').value = c.clientName || '';
         $('cTribe').value = c.tribe || '';
         $('cCoupleNames').value = c.coupleNames || '';
@@ -1531,6 +1940,7 @@
         const activeId = $('cId').value;
         const filtered = contracts.filter(c => !q || [c.clientName, c.hallName, c.packageName, c.tribe, c.coupleNames].join(' ').toLowerCase().includes(q));
         $('contractsCount').textContent = contracts.length;
+        updateContractStats();
         if (!filtered.length) {
           $('contractsListBody').innerHTML = `<div class="empty-state" style="padding:24px;">لا توجد عقود مطابقة</div>`;
           return;
@@ -1540,7 +1950,7 @@
           const rem = net - (Number(c.paidAmount) || 0);
           return `<div class="contract-item ${c.id === activeId ? 'active' : ''}" data-open-contract="${escapeHtml(c.id)}">
             <div class="contract-item-title">${escapeHtml(c.clientName)}</div>
-            <div class="contract-item-meta">${escapeHtml(c.hallName)} • ${escapeHtml(c.packageName)}</div>
+            <div class="contract-item-meta">${escapeHtml(c.hallName)} • ${escapeHtml(c.packageName)}</div><span class="c-list-badge ${getStatusBadgeClass(c.status)}">${escapeHtml(c.status || "مسودة")}</span>
             <div class="contract-item-money">
               <span>الصافي: ${net.toLocaleString('en-US')}</span>
               <span style="color:${rem > 0 ? 'var(--danger)' : 'var(--success)'};">المتبقي: ${rem.toLocaleString('en-US')}</span>
@@ -1550,32 +1960,108 @@
       }
       function printCurrentContract() {
         const { agreed, discount, paid, net, remaining } = calcContractFinance();
+        const cNum = ($('cNumber').value || $('cId').value || 'مسودة').toString().toUpperCase();
+        const cStatus = $('cStatus').value || 'مسودة';
+        const payMethod = $('cPaymentMethod').value || 'تحويل بنكي';
+        const printDate = getTodayIso();
+        const traysTotal = $('cTraysTotal').textContent || '0';
+
         let idx = 0;
+        let zebra = 0;
         const rowsHtml = currentContractItems.map(it => {
-          if (it.type === 'cat') return `<tr class="cp-cat"><td colspan="4">${escapeHtml(it.name)}</td></tr>`;
+          if (it.type === 'cat') {
+            zebra = 0;
+            return `<tr class="cp-cat"><td colspan="4">${escapeHtml(it.name)}</td></tr>`;
+          }
           idx++;
-          return `<tr><td style="text-align:center;width:36px;">${idx}</td><td>${escapeHtml(it.name)}</td><td style="text-align:center;width:70px;">${escapeHtml(it.qty)}</td><td>${escapeHtml(it.note || '')}</td></tr>`;
+          zebra++;
+          const zCls = zebra % 2 === 0 ? ' class="cp-zebra"' : '';
+          return `<tr${zCls}>
+            <td style="text-align:center;width:34px;font-weight:600;">${idx}</td>
+            <td style="font-weight:600;">${escapeHtml(it.name)}</td>
+            <td style="text-align:center;width:64px;font-weight:700;">${escapeHtml(it.qty)}</td>
+            <td>${escapeHtml(it.note || '—')}</td>
+          </tr>`;
         }).join('');
+
+        const termsText = ($('cTerms')?.value || '').trim();
+        const termsHtml = termsText
+          ? `<div class="cp-terms-box"><strong>الشروط والأحكام:</strong><br/>${escapeHtml(termsText).replace(/\n/g, '<br/>')}</div>`
+          : '';
+
+        const notesText = ($('cNotes')?.value || '').trim();
+        const notesHtml = notesText
+          ? `<div class="cp-terms-box" style="margin-top:6px;"><strong>ملاحظات خاصة:</strong> ${escapeHtml(notesText)}</div>`
+          : '';
+
         $('contractPrintArea').innerHTML = `
-          <div class="cp-header">
-            <div><h1>عقد اتفاقية ضيافة</h1></div>
-            <div style="font-size:11px; text-align:left;">الميلادي: ${escapeHtml($('cGregDate').value || '—')}<br/>الهجري: ${escapeHtml($('cHijriDate').value || '—')}</div>
+          <div class="cp-doc">
+            <div class="cp-top-banner">
+              <div class="cp-title-block">
+                <h1>عقد اتفاقية ضيافة ومناسبات</h1>
+                <div class="cp-sub">اتفاقية تقديم خدمات الضيافة والتنظيم وفق البنود والمبالغ الموضحة أدناه</div>
+              </div>
+              <div class="cp-meta-box">
+                <div><strong>رقم العقد:</strong> <span dir="ltr">${escapeHtml(cNum)}</span></div>
+                <div><strong>الحالة:</strong> ${escapeHtml(cStatus)}</div>
+                <div><strong>تاريخ الطباعة:</strong> <span dir="ltr">${escapeHtml(printDate)}</span></div>
+              </div>
+            </div>
+
+            <div class="cp-sec-heading">أولاً: بيانات العميل والمناسبة</div>
+            <table class="cp-info-table">
+              <tr>
+                <th>اسم العميل</th><td><strong>${escapeHtml($('cClientName').value || '—')}</strong></td>
+                <th>القبيلة</th><td>${escapeHtml($('cTribe').value || '—')}</td>
+                <th>أسماء العرسان</th><td>${escapeHtml($('cCoupleNames').value || '—')}</td>
+              </tr>
+              <tr>
+                <th>الجوال 1</th><td dir="ltr">${escapeHtml($('cPhone1').value || '—')}</td>
+                <th>الجوال 2</th><td dir="ltr">${escapeHtml($('cPhone2').value || '—')}</td>
+                <th>البكج المختار</th><td><strong>${escapeHtml($('cPackageName').value || '—')}</strong></td>
+              </tr>
+              <tr>
+                <th>الصالة / القاعة</th><td>${escapeHtml($('cHallName').value || '—')}</td>
+                <th>اليوم / الميلادي</th><td>${escapeHtml($('cWeekday').value || '—')} — <span dir="ltr">${escapeHtml($('cGregDate').value || '—')}</span></td>
+                <th>التاريخ الهجري</th><td>${escapeHtml($('cHijriDate').value || '—')}</td>
+              </tr>
+            </table>
+
+            <div class="cp-sec-heading">ثانياً: الملخص المالي وطريقة السداد</div>
+            <div class="cp-finance-strip">
+              <div class="cp-fin-box"><span class="flbl">المبلغ المتفق عليه</span><span class="fval">${agreed.toLocaleString('en-US')} ريال</span></div>
+              <div class="cp-fin-box"><span class="flbl">خصم مباشر</span><span class="fval">${discount.toLocaleString('en-US')} ريال</span></div>
+              <div class="cp-fin-box highlight"><span class="flbl">الإجمالي الصافي</span><span class="fval">${net.toLocaleString('en-US')} ريال</span></div>
+              <div class="cp-fin-box"><span class="flbl">الواصل (${escapeHtml(payMethod)})</span><span class="fval">${paid.toLocaleString('en-US')} ريال</span></div>
+              <div class="cp-fin-box rem-box"><span class="flbl">المبلغ المتبقي</span><span class="fval">${remaining.toLocaleString('en-US')} ريال</span></div>
+            </div>
+            ${$('cPaymentNote').value.trim() ? `<div style="font-size:9.8px;color:#57524C;margin-bottom:6px;"><strong>تفاصيل الدفعة:</strong> ${escapeHtml($('cPaymentNote').value.trim())}</div>` : ''}
+
+            <div class="cp-sec-heading" style="display:flex;justify-content:space-between;align-items:center;">
+              <span>ثالثاً: بنود الضيافة والخدمات المعتمدة</span>
+              <span style="font-size:9.8px;">إجمالي الصواني: ${escapeHtml(traysTotal)}</span>
+            </div>
+            <table class="cp-items-grid">
+              <thead>
+                <tr>
+                  <th style="width:34px;text-align:center;">م</th>
+                  <th>البيان</th>
+                  <th style="width:64px;text-align:center;">العدد</th>
+                  <th style="width:28%;">ملاحظات</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+
+            ${notesHtml}
+            ${termsHtml}
+
+            <div class="cp-sign-row">
+              <div class="cp-sign-box">توقيع العميل / الطرف الأول<span>الاسم والتوقيع والتاريخ</span></div>
+              <div class="cp-sign-box">توقيع الإدارة / الطرف الثاني<span>الختم والتوقيع المعتمد</span></div>
+            </div>
+            <div class="cp-footer-note">تم إصدار هذا العقد إلكترونياً — يُحفظ نسخة لدى الإدارة ونسخة لدى العميل.</div>
           </div>
-          <table class="cp-grid">
-            <tr><th>اسم العميل</th><td>${escapeHtml($('cClientName').value)}</td><th>القبيلة</th><td>${escapeHtml($('cTribe').value || '—')}</td><th>أسماء العرسان</th><td>${escapeHtml($('cCoupleNames').value || '—')}</td></tr>
-            <tr><th>الجوال 1</th><td dir="ltr">${escapeHtml($('cPhone1').value || '—')}</td><th>الجوال 2</th><td dir="ltr">${escapeHtml($('cPhone2').value || '—')}</td><th>اليوم</th><td>${escapeHtml($('cWeekday').value || '—')}</td></tr>
-            <tr><th>الصالة</th><td>${escapeHtml($('cHallName').value)}</td><th>البكج</th><td>${escapeHtml($('cPackageName').value)}</td><th>تفاصيل الدفع</th><td>${escapeHtml($('cPaymentNote').value || '—')}</td></tr>
-          </table>
-          <table class="cp-grid">
-            <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
-            <tr><td style="text-align:center;font-weight:700;">${agreed.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;">${discount.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;">${net.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;">${paid.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;color:#B91C1C;">${remaining.toLocaleString('en-US')}</td></tr>
-          </table>
-          <table class="cp-grid">
-            <thead><tr><th style="width:36px;text-align:center;">م</th><th>البيان</th><th style="width:70px;text-align:center;">العدد</th><th>ملاحظات</th></tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-          ${$('cNotes').value ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>ملاحظات:</strong> ${escapeHtml($('cNotes').value)}</div>` : ''}
-          <div class="cp-sign"><div>توقيع العميل</div><div>توقيع الإدارة</div></div>
         `;
         document.body.classList.add('printing-contract');
         window.print();
@@ -1660,6 +2146,28 @@
         const del = e.target.closest('[data-ci-del]'); if (!del) return;
         currentContractItems.splice(Number(del.dataset.ciDel), 1); renderContractItems();
       });
+      
+      if ($('cStatusPills')) $('cStatusPills').addEventListener('click', e => {
+        const b = e.target.closest('.c-status-pill'); if (b) setContractStatusUI(b.dataset.cstatus);
+      });
+      if ($('cPayMethods')) $('cPayMethods').addEventListener('click', e => {
+        const b = e.target.closest('.c-pay-chip'); if (b) setPaymentMethodUI(b.dataset.pm);
+      });
+      if ($('addCatRowBtn')) $('addCatRowBtn').addEventListener('click', () => {
+        const name = prompt('اكتب اسم عنوان القسم الجديد:');
+        if (name && name.trim()) { currentContractItems.push({ type: 'cat', name: name.trim() }); renderContractItems(); }
+      });
+      if ($('duplicateContractBtn')) $('duplicateContractBtn').addEventListener('click', () => {
+        $('cId').value = '';
+        if ($('cNumber')) $('cNumber').value = '';
+        if ($('cNumberDisplay')) $('cNumberDisplay').textContent = 'نسخة جديدة';
+        $('contractEditorTitle').textContent = 'نسخة عقد جديدة (اضغط حفظ)';
+        $('deleteContractBtn').style.display = 'none';
+        $('duplicateContractBtn').style.display = 'none';
+        setContractStatusUI('مسودة');
+        showToast('تم نسخ بيانات العقد — عدّل ما تريد ثم اضغط حفظ العقد.');
+      });
+
       $('addContractItemBtn').addEventListener('click', () => { currentContractItems.push({ name: 'بند جديد', qty: 1, note: '' }); renderContractItems(); });
       $('resetDefaultItemsBtn').addEventListener('click', () => { currentContractItems = DEFAULT_CONTRACT_ITEMS.map(x => ({ ...x })); renderContractItems(); });
       $('newContractBtn').addEventListener('click', resetContractForm);
@@ -1681,10 +2189,10 @@
             hallName, packageName, weekday: $('cWeekday').value.trim(),
             gregorianDate: $('cGregDate').value, hijriDate: $('cHijriDate').value.trim(),
             agreedAmount, discountAmount, paidAmount,
-            paymentNote: $('cPaymentNote').value.trim(), notes: $('cNotes').value.trim(),
+            paymentNote: $('cPaymentNote').value.trim(), paymentMethod: $('cPaymentMethod').value || 'تحويل بنكي', status: $('cStatus').value || 'مسودة', contractNumber: $('cNumber').value || ('CT-' + String(Date.now()).slice(-5)), terms: $('cTerms') ? $('cTerms').value.trim() : '', notes: $('cNotes').value.trim(),
             items: currentContractItems, updatedAt: Date.now()
           });
-          $('cId').value = id; $('deleteContractBtn').style.display = 'inline-flex';
+          $('cId').value = id; $('deleteContractBtn').style.display = 'inline-flex'; if ($('duplicateContractBtn')) $('duplicateContractBtn').style.display = 'inline-flex';
           showToast('تم حفظ العقد بنجاح.');
         } catch (err) { showToast('تعذر حفظ العقد: ' + err.message, true); }
       });
