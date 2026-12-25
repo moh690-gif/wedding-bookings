@@ -717,7 +717,7 @@
     </div>
   </div>
 
-  <!-- Account Management Modal (Instant Username + Password) -->
+  <!-- Account Management Modal (Instant Username + Password + Force Logout All Sessions) -->
   <div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -751,7 +751,7 @@
           <input type="password" class="soft-input" id="accConfirmPass" minlength="6" required autocomplete="new-password" />
         </div>
         <div class="modal-actions">
-          <button type="submit" class="btn btn-gold" id="savePasswordBtn" style="width:100%;">حفظ كلمة المرور الجديدة</button>
+          <button type="submit" class="btn btn-gold" id="savePasswordBtn" style="width:100%;">حفظ كلمة المرور وإخراج الجميع</button>
         </div>
       </form>
 
@@ -873,6 +873,7 @@
       let bookings = [], selectedIds = new Set(), activeFilter = 'all', pendingDeleteId = null, nextBookingId = null;
       let studioRows = [], mostCrowdedDate = '', currentCrowdSig = '', dismissedCrowdSig = '', hijriInputMode = 'num', currentUserRole = 'admin';
       let currentDisplayUsername = '';
+      let unsubscribeBookings = null, unsubscribeSession = null, sessionLoginTime = Date.now();
 
       function randomHex(n = 4) {
         const b = new Uint8Array(n);
@@ -1211,11 +1212,22 @@
           const cred = window.fb.EmailAuthProvider.credential(user.email, curPass);
           await window.fb.reauthenticateWithCredential(user, cred);
           await window.fb.updatePassword(user, newPass);
-          setAccountMessage('تم تغيير كلمة المرور بنجاح.', 'ok');
+
+          // إخراج جميع الأجهزة المفتوحة وإرجاعها لصفحة الدخول
+          const logoutStamp = Date.now();
+          await window.fb.setDoc(
+            window.fb.doc(window.fb.db, 'settings', 'session'),
+            { forceLogoutAt: logoutStamp },
+            { merge: true }
+          );
+
+          closeAccountModal();
+          await window.fb.signOut(window.fb.auth);
+          showToast('تم تغيير كلمة المرور وإخراج جميع الجلسات — سجّل الدخول مجدداً.', true);
           els.changePasswordForm.reset();
         } catch (err) {
           setAccountMessage(err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential' ? 'كلمة المرور الحالية غير صحيحة.' : 'تعذر تغيير كلمة المرور: ' + (err.message || err), 'err');
-        } finally { btn.disabled = false; btn.textContent = 'حفظ كلمة المرور الجديدة'; }
+        } finally { btn.disabled = false; btn.textContent = 'حفظ كلمة المرور وإخراج الجميع'; }
       });
 
       els.changeUsernameForm.addEventListener('submit', async (e) => {
@@ -1349,7 +1361,7 @@
       els.addBlankPrintRowBtn.addEventListener('click', () => { syncStudioCellsFromDom(); studioRows.push({ idx: String(studioRows.length + 1), eventType: 'رجالي', clientName: 'عميل جديد', clientPhone: '', hallName: '', groomName: '', brideName: '', weekday: '', gregorianDate: '', hijriDate: '', packageType: '', notes: '', bookingStatus: 'نشط', _bg: '' }); renderStudioTable(); });
 
       initHeaderAndHijri();
-      let unsubscribeBookings = null;
+
       function startRealtimeBookings() {
         if (unsubscribeBookings) unsubscribeBookings();
         unsubscribeBookings = window.fb.onSnapshot(window.fb.collection(window.fb.db, 'bookings'), snap => {
@@ -1362,6 +1374,22 @@
           });
           bookings = list; render();
         }, err => showToast('خطأ في المزامنة: ' + err.message, true));
+      }
+
+      function startSessionWatcher() {
+        if (unsubscribeSession) unsubscribeSession();
+        sessionLoginTime = Date.now();
+        unsubscribeSession = window.fb.onSnapshot(
+          window.fb.doc(window.fb.db, 'settings', 'session'),
+          snap => {
+            if (!snap.exists()) return;
+            const forceLogoutAt = Number(snap.data()?.forceLogoutAt || 0);
+            if (forceLogoutAt > sessionLoginTime) {
+              window.fb.signOut(window.fb.auth);
+              showToast('تم تغيير كلمة المرور، يرجى تسجيل الدخول مجدداً.', true);
+            }
+          }
+        );
       }
 
       async function loadSavedUsername(user) {
@@ -1390,9 +1418,12 @@
             els.capacityDot.style.background = currentUserRole === 'worker' ? 'var(--gold)' : 'var(--success)';
             await loadSavedUsername(user);
             startRealtimeBookings();
+            startSessionWatcher();
           } else {
             if (unsubscribeBookings) { unsubscribeBookings(); unsubscribeBookings = null; }
+            if (unsubscribeSession) { unsubscribeSession(); unsubscribeSession = null; }
             currentDisplayUsername = '';
+            closeAccountModal();
             fbAuthOverlay.classList.add('open'); els.capacityText.textContent = 'غير متصل'; els.capacityDot.style.background = 'var(--danger)';
             bookings = []; render();
           }
