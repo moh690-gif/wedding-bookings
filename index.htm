@@ -206,7 +206,7 @@
     .selection-info { font-size: 0.85rem; font-weight: 700; color: var(--gold-dark); }
     .selection-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .event-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .event-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
     .event-badge svg { width: 13px; height: 13px; flex-shrink: 0; }
     .event-men { background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%); color: #991B1B; border: 1px solid #EAB308; box-shadow: 0 1px 2px rgba(234, 179, 8, 0.25); }
     .event-women { background: var(--women-bg); color: var(--women-ink); border: 1px solid var(--women-border); }
@@ -603,7 +603,7 @@
         <div class="event-type-toggle">
           <div class="et-option"><input type="radio" name="eventType" id="etMen" value="رجالي" checked /><label for="etMen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" /></svg><span>رجالي</span></label></div>
           <div class="et-option"><input type="radio" name="eventType" id="etWomen" value="نسائي" /><label for="etWomen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3.5" /><path d="M9 11h6l3 7h-3v3h-6v-3H6l3-7z" /></svg><span>نسائي</span></label></div>
-          <div class="et-option"><input type="radio" name="eventType" id="etBaby" value="مواليد" /><label for="etBaby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8" /><circle cx="9.5" cy="10.5" r="0.8" fill="currentColor" /><circle cx="14.5" cy="10.5" r="0.8" fill="currentColor" /><path d="M9.5 14.5c.8 1 1.6 1.5 2.5 1.5s1.7-.5 2.5-1.5" /></svg><span>مواليد</span></label></div>
+          <div class="et-option"><input type="radio" name="eventType" id="etBaby" value="مواليد" /><label for="etBaby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><circle cx="9.2" cy="10.2" r="1" fill="currentColor" /><circle cx="14.8" cy="10.2" r="1" fill="currentColor" /><path d="M8.8 14.5c.9 1.3 2 2 3.2 2s2.3-.7 3.2-2" /></svg><span>مواليد</span></label></div>
           <div class="et-option"><input type="radio" name="eventType" id="etReplace" value="إحلال" /><label for="etReplace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg><span>إحلال</span></label></div>
           <div class="et-option"><input type="radio" name="eventType" id="etGrad" value="تخرج" /><label for="etGrad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></svg><span>حفل تخرج</span></label></div>
         </div>
@@ -624,8 +624,8 @@
         <div class="field">
           <label>جنس المولود <span class="req">*</span></label>
           <div class="baby-gender-toggle">
-            <div><input type="radio" name="babyGender" id="babyBoy" value="ذكر" checked /><label for="babyBoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5" /><path d="M19 5l-5.4 5.4M15 5h4v4" /></svg><span>ذكر</span></label></div>
-            <div><input type="radio" name="babyGender" id="babyGirl" value="أنثى" /><label for="babyGirl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5" /><path d="M12 14v7M9 18h6" /></svg><span>أنثى</span></label></div>
+            <div><input type="radio" name="babyGender" id="babyBoy" value="ذكر" checked /><label for="babyBoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="9.2" cy="10.2" r="1" fill="currentColor" /><circle cx="14.8" cy="10.2" r="1" fill="currentColor" /><path d="M8.8 14.5c.9 1.3 2 2 3.2 2s2.3-.7 3.2-2" /></svg><span>ذكر</span></label></div>
+            <div><input type="radio" name="babyGender" id="babyGirl" value="أنثى" /><label for="babyGirl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="9.2" cy="10.2" r="1" fill="currentColor" /><circle cx="14.8" cy="10.2" r="1" fill="currentColor" /><path d="M9.5 14.5h5" /></svg><span>أنثى</span></label></div>
           </div>
         </div>
         <div class="field"><label for="babyName">اسم المولود <span class="req">*</span></label><input type="text" class="soft-input" id="babyName" /></div>
@@ -822,8 +822,9 @@
       const ICON_EDIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>`;
       const ICON_TRASH = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6M14 11v6" /></svg>`;
       const ICON_MALE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4" /><path d="M5.5 21v-2a6.5 6.5 0 0 1 13 0v2" /></svg>`;
-      const ICON_FEMALE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3.5" /><path d="M9 11h6l3 7h-3v3h-6v-3H6l3-7z" /></svg>`;
-      const ICON_BABY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="9.5" cy="10.5" r="0.8" fill="currentColor" /><circle cx="14.5" cy="10.5" r="0.8" fill="currentColor" /><path d="M9.5 14.5c.8 1 1.6 1.5 2.5 1.5s1.7-.5 2.5-1.5" /></svg>`;
+      const ICON_FEMALE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3.5" /><path d="M9.5 11h5l2.2 6.5h-2.4l-.8 3h-3l-.8-3H7.3L9.5 11z" /></svg>`;
+      const ICON_BABY_BOY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="9.2" cy="10.2" r="0.9" fill="currentColor" /><circle cx="14.8" cy="10.2" r="0.9" fill="currentColor" /><path d="M8.8 14.5c.9 1.3 2 2 3.2 2s2.3-.7 3.2-2" /></svg>`;
+      const ICON_BABY_GIRL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="9.2" cy="10.2" r="0.9" fill="currentColor" /><circle cx="14.8" cy="10.2" r="0.9" fill="currentColor" /><path d="M9.5 14.8h5" /></svg>`;
       const ICON_REPLACE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M9.5 20v-6h5v6" /></svg>`;
       const ICON_GRAD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" /></svg>`;
 
@@ -1004,7 +1005,7 @@
         const t = normalizeEventType(b.eventType), label = escapeHtml(getEventTypeBadgeLabel(b)), evUi = getEventUi(t, b.babyGender);
         if (t === 'رجالي') return `<span class="event-badge event-men">${label} ${ICON_MALE}</span>`;
         if (t === 'نسائي') return `<span class="event-badge event-women">${label} ${ICON_FEMALE}</span>`;
-        if (t === 'مواليد') return `<span class="event-badge ${evUi.badgeCls}">${label} ${ICON_BABY}</span>`;
+        if (t === 'مواليد') return `<span class="event-badge ${evUi.badgeCls}">${label} ${b.babyGender === 'أنثى' ? ICON_BABY_GIRL : ICON_BABY_BOY}</span>`;
         if (t === 'إحلال') return `<span class="event-badge ${evUi.badgeCls}">${label} ${ICON_REPLACE}</span>`;
         return `<span class="event-badge ${evUi.badgeCls}">${label} ${ICON_GRAD}</span>`;
       }
