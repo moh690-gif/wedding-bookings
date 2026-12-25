@@ -90,10 +90,9 @@
 
     .sidebar {
       width: var(--sidebar-w);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: #FFFFFF;
       color: var(--ink);
-      padding: 20px 14px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -102,9 +101,34 @@
       right: 0;
       bottom: 0;
       z-index: 80;
-      border-left: 1px solid var(--gold-border);
-      box-shadow: -6px 0 24px rgba(30, 27, 24, 0.04);
+      border-left: 1.5px solid var(--gold-border);
+      box-shadow: -8px 0 26px rgba(30, 27, 24, 0.06);
+      transition: width var(--ease), transform var(--ease);
     }
+    body.sidebar-collapsed { --sidebar-w: 68px; }
+    body.sidebar-collapsed .sidebar { padding: 18px 10px; align-items: center; }
+    body.sidebar-collapsed .sidebar-brand-text { display: none; }
+    body.sidebar-collapsed .nav-btn { justify-content: center; padding: 11px; }
+    body.sidebar-collapsed .nav-btn span { display: none; }
+    body.sidebar-collapsed .sidebar-foot .btn-label { display: none; }
+    .sidebar-toggle-btn {
+      position: absolute;
+      top: 18px;
+      left: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold-border);
+      color: var(--espresso);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(30,27,24,0.1);
+      z-index: 85;
+      transition: transform var(--ease);
+    }
+    body.sidebar-collapsed .sidebar-toggle-btn svg { transform: rotate(180deg); }
 
     .sidebar-brand {
       padding: 6px 10px 14px;
@@ -303,10 +327,12 @@
       padding: 10px 6px; border-bottom: 1.5px solid var(--gold-border); border-left: 1px solid var(--line); white-space: nowrap;
     }
     .excel-table thead th:last-child { border-left: none; }
-    .excel-table tbody td { padding: 8px 6px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); vertical-align: middle; color: var(--ink); word-break: break-word; line-height: 1.35; }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .excel-table tbody td { padding: 9px 8px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); vertical-align: middle; color: var(--ink); white-space: nowrap; line-height: 1.35; }
     .excel-table tbody td:last-child { border-left: none; }
     .excel-table tbody td.nowrap-cell { white-space: nowrap; }
-    .excel-table tbody td.notes-cell { max-width: 130px; white-space: normal; font-size: 0.72rem; color: var(--ink-muted); }
+    .excel-table tbody td.notes-cell { min-width: 180px; max-width: 320px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.74rem; color: var(--ink-muted); }
+    .excel-table tbody td.notes-cell:hover { white-space: normal; overflow: visible; }
 
     .excel-table tbody tr.crowd-mild { background: var(--crowd-mild-bg) !important; }
     .excel-table tbody tr.crowd-mild td:first-child { box-shadow: inset -4px 0 0 #DF8A8A; }
@@ -325,7 +351,11 @@
     .status-postponed { background: #FEF4E2; color: #9B6418; border: 1px solid #EDD3A5; }
     .status-cancelled { background: #FBECEC; color: #A83232; border: 1px solid #F0C4C4; }
 
-    .status-select { appearance: none; -webkit-appearance: none; padding: 3px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; cursor: pointer; border: 1px solid transparent; text-align: center; max-width: 112px; }
+    .status-select { appearance: none; -webkit-appearance: none; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer; border: 1px solid rgba(28,25,23,0.12); text-align: center; min-width: 118px; white-space: nowrap; }
+    .status-select.status-upcoming { background: var(--success-bg); color: var(--success); border-color: rgba(29,110,85,0.25); }
+    .status-select.status-archived { background: #EDE8DE; color: #6E6254; border-color: #DCD3C4; }
+    .status-select.status-postponed { background: #FEF4E2; color: #9B6418; border-color: #EDD3A5; }
+    .status-select.status-cancelled { background: #FBECEC; color: #A83232; border-color: #F0C4C4; }
     .cell-actions { display: flex; align-items: center; gap: 4px; white-space: nowrap; justify-content: center; }
     .icon-btn { width: 27px; height: 27px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted); display: grid; place-items: center; cursor: pointer; transition: all var(--ease); }
     .icon-btn svg { width: 13px; height: 13px; }
@@ -559,9 +589,14 @@
       body:not(.printing-contract) .studio-toolbar,
       body:not(.printing-contract) .no-print,
       body:not(.printing-contract) #contractPrintArea { display: none !important; }
+      body:not(.printing-contract) .studio-modal { max-height: none !important; height: auto !important; overflow: visible !important; }
+      body:not(.printing-contract) .studio-canvas { overflow: visible !important; height: auto !important; padding: 0 !important; }
       body:not(.printing-contract) .studio-backdrop,
-      body:not(.printing-contract) .studio-backdrop.open { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
-      body:not(.printing-contract) .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; width: 100% !important; }
+      body:not(.printing-contract) .studio-backdrop.open { position: static !important; display: block !important; background: none !important; padding: 0 !important; overflow: visible !important; }
+      body:not(.printing-contract) .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; width: 100% !important; overflow: visible !important; }
+      body:not(.printing-contract) .print-table { table-layout: auto !important; width: 100% !important; }
+      body:not(.printing-contract) .print-table thead { display: table-header-group; }
+      body:not(.printing-contract) .print-table tr { break-inside: avoid; page-break-inside: avoid; }
 
       body.printing-contract { background: #FFFFFF !important; }
       body.printing-contract .app-layout,
@@ -690,7 +725,8 @@
       gap: 6px;
     }
 
-    /* Authentic Executive Arabic Contract Print Layout (A4 Portrait) */
+    /* Executive Color-Themed Contract Print Layout (A4 Portrait) */
+    .c-print-swatch.active { outline: 2px solid var(--gold); outline-offset: 1px; }
     @media print {
       body.printing-contract {
         background: #FFFFFF !important;
@@ -701,7 +737,7 @@
       }
       @page {
         size: A4 portrait;
-        margin: 12mm 13mm 14mm 13mm;
+        margin: 9mm 10mm 11mm 10mm;
       }
       body.printing-contract #contractPrintArea {
         display: block !important;
@@ -710,129 +746,134 @@
         color: #111111 !important;
         font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif !important;
         direction: rtl;
+        --cp-accent: #1E1B18;
+        --cp-soft: #F5F2EC;
+        --cp-border: #C8BFA8;
+        --cp-scale: 1.12;
       }
 
       .cp-sheet {
         width: 100%;
         background: #FFFFFF;
         color: #111111;
+        border: 2px solid var(--cp-accent);
+        padding: 14px 16px;
+        font-size: calc(10px * var(--cp-scale));
       }
 
-      /* Formal Letterhead */
+      /* Formal Letterhead with Accent Stripe */
       .cp-letterhead {
         display: flex;
         justify-content: space-between;
-        align-items: flex-end;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
-        border-bottom: 2px solid #1A1A1A;
-      }
-      .cp-lh-right {
-        text-align: right;
+        align-items: center;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        background: var(--cp-soft) !important;
+        border-right: 6px solid var(--cp-accent);
+        border-bottom: 2px solid var(--cp-accent);
       }
       .cp-lh-right h1 {
-        font-size: 19px;
+        font-size: calc(18px * var(--cp-scale));
         font-weight: 700;
-        color: #111111;
-        letter-spacing: -0.01em;
+        color: var(--cp-accent);
         margin: 0 0 2px 0;
         line-height: 1.25;
       }
       .cp-lh-right .cp-lh-desc {
-        font-size: 10px;
-        color: #555555;
-        font-weight: 500;
+        font-size: calc(9.5px * var(--cp-scale));
+        color: #333333;
+        font-weight: 600;
       }
       .cp-lh-left {
         text-align: left;
-        font-size: 9.8px;
-        color: #222222;
+        font-size: calc(9.2px * var(--cp-scale));
+        color: #111111;
         line-height: 1.65;
-      }
-      .cp-lh-left strong {
-        color: #000000;
-        font-weight: 700;
+        background: #FFFFFF;
+        border: 1px solid var(--cp-border);
+        padding: 5px 10px;
       }
 
-      /* Minimal Hairline Section Title */
+      /* Section Heading */
       .cp-sec-title {
-        font-size: 10.5px;
+        font-size: calc(10.2px * var(--cp-scale));
         font-weight: 700;
-        color: #111111;
-        padding-bottom: 4px;
-        margin: 12px 0 6px;
-        border-bottom: 1px solid #1A1A1A;
+        color: #FFFFFF !important;
+        background: var(--cp-accent) !important;
+        padding: 5px 10px;
+        margin: 11px 0 0;
         display: flex;
         justify-content: space-between;
-        align-items: baseline;
+        align-items: center;
       }
       .cp-sec-title .cp-sec-meta {
-        font-size: 9.5px;
+        font-size: calc(9px * var(--cp-scale));
         font-weight: 600;
-        color: #444444;
+        color: rgba(255,255,255,0.92);
       }
 
-      /* Crisp Data Table */
+      /* Data Table */
       .cp-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 10px;
+        font-size: calc(9.6px * var(--cp-scale));
         margin-bottom: 4px;
       }
       .cp-table th, .cp-table td {
-        border: 1px solid #333333;
-        padding: 5px 8px;
+        border: 1px solid var(--cp-border);
+        padding: 5.5px 8px;
         text-align: right;
         vertical-align: middle;
       }
       .cp-table th {
-        background: #F2F2F2 !important;
-        color: #111111 !important;
+        background: var(--cp-soft) !important;
+        color: var(--cp-accent) !important;
         font-weight: 700;
         width: 14%;
         white-space: nowrap;
       }
       .cp-table td {
         color: #111111;
-        font-weight: 500;
+        font-weight: 600;
       }
 
-      /* Financial Ledger Table (Classic Accounting Style) */
+      /* Financial Ledger */
       .cp-ledger {
         width: 100%;
         border-collapse: collapse;
-        font-size: 10px;
-        margin-top: 2px;
+        font-size: calc(9.6px * var(--cp-scale));
       }
       .cp-ledger th, .cp-ledger td {
-        border: 1px solid #333333;
-        padding: 6px 8px;
+        border: 1px solid var(--cp-border);
+        padding: 6px 7px;
         text-align: center;
       }
       .cp-ledger th {
-        background: #F2F2F2 !important;
-        color: #111111 !important;
+        background: var(--cp-soft) !important;
+        color: var(--cp-accent) !important;
         font-weight: 700;
-        font-size: 9.5px;
       }
       .cp-ledger td {
-        font-size: 11px;
+        font-size: calc(10.8px * var(--cp-scale));
         font-weight: 700;
         color: #111111;
       }
       .cp-ledger td.cp-net-cell {
-        background: #F8F8F8 !important;
+        background: var(--cp-soft) !important;
+        color: var(--cp-accent) !important;
       }
       .cp-ledger td.cp-rem-cell {
-        background: #F2F2F2 !important;
-        border-bottom: 2.5px double #111111;
+        background: #FDF1F1 !important;
+        color: #991B1B !important;
+        border-bottom: 3px double #991B1B;
       }
       .cp-pay-line {
-        font-size: 9.5px;
-        color: #333333;
-        margin-top: 5px;
-        padding: 4px 8px;
-        border-right: 2px solid #333333;
+        font-size: calc(9.2px * var(--cp-scale));
+        color: #222222;
+        font-weight: 600;
+        margin-top: 4px;
+        padding: 4px 10px;
+        border-right: 3px solid var(--cp-accent);
         background: #FAFAFA !important;
       }
 
@@ -840,107 +881,108 @@
       .cp-items {
         width: 100%;
         border-collapse: collapse;
-        font-size: 9.4px;
+        font-size: calc(9.2px * var(--cp-scale));
       }
       .cp-items thead th {
-        background: #1A1A1A !important;
+        background: #222222 !important;
         color: #FFFFFF !important;
         font-weight: 700;
         padding: 5px 6px;
-        border: 1px solid #1A1A1A;
+        border: 1px solid #222222;
         text-align: right;
       }
       .cp-items tbody td {
-        border: 1px solid #BFBFBF;
-        padding: 3.5px 6px;
+        border: 1px solid #C8C4BC;
+        padding: 4px 6px;
         color: #111111;
+        font-weight: 500;
         vertical-align: middle;
       }
       .cp-items tbody tr.cp-cat td {
-        background: #EBEBEB !important;
-        color: #111111 !important;
-        font-weight: 700;
-        font-size: 9.5px;
-        padding: 4px 8px;
-        border: 1px solid #999999;
-      }
-      .cp-items tbody tr.cp-alt td {
-        background: #F9F9F9 !important;
-      }
-      .cp-items tfoot td {
-        border: 1px solid #333333;
-        background: #F2F2F2 !important;
+        background: var(--cp-soft) !important;
+        color: var(--cp-accent) !important;
         font-weight: 700;
         padding: 4.5px 8px;
-        font-size: 9.6px;
+        border: 1px solid var(--cp-border);
+      }
+      .cp-items tbody tr.cp-alt td {
+        background: #FCFBF9 !important;
+      }
+      .cp-items tfoot td {
+        border: 1.5px solid var(--cp-accent);
+        background: var(--cp-soft) !important;
+        color: var(--cp-accent) !important;
+        font-weight: 700;
+        padding: 5.5px 8px;
       }
 
       /* Notes & Terms */
       .cp-notes-block {
-        margin-top: 10px;
-        font-size: 9.2px;
+        margin-top: 9px;
+        font-size: calc(9px * var(--cp-scale));
         line-height: 1.65;
-        color: #222222;
+        color: #1C1917;
         padding: 6px 10px;
-        border: 1px solid #CCCCCC;
-      }
-      .cp-notes-block strong {
-        color: #000000;
+        border: 1px solid var(--cp-border);
+        border-right: 3px solid var(--cp-accent);
+        background: #FFFFFF;
       }
 
-      /* Formal Signatures & Official Stamp Box */
+      /* Signatures & Stamp */
       .cp-signatures {
         display: flex;
         justify-content: space-between;
-        align-items: flex-start;
-        gap: 32px;
-        margin-top: 26px;
+        align-items: stretch;
+        gap: 18px;
+        margin-top: 18px;
         page-break-inside: avoid;
       }
       .cp-sig-col {
         flex: 1;
-        font-size: 10px;
+        border: 1px solid var(--cp-border);
+        padding: 8px 10px;
+        font-size: calc(9.5px * var(--cp-scale));
         color: #111111;
       }
       .cp-sig-col .cp-sig-title {
         font-weight: 700;
-        font-size: 10.5px;
-        margin-bottom: 18px;
+        color: var(--cp-accent);
+        margin-bottom: 10px;
         padding-bottom: 3px;
-        border-bottom: 1px solid #999999;
+        border-bottom: 1px solid var(--cp-border);
       }
       .cp-sig-col .cp-sig-line {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         display: flex;
         align-items: baseline;
         gap: 6px;
+        font-weight: 600;
       }
       .cp-sig-col .cp-dots {
         flex: 1;
-        border-bottom: 1px dotted #666666;
-        height: 12px;
+        border-bottom: 1px dotted #555555;
+        height: 11px;
       }
       .cp-stamp-box {
-        width: 96px;
-        height: 76px;
-        border: 1px dashed #888888;
+        width: 92px;
+        border: 1.5px dashed var(--cp-border);
         display: flex;
         align-items: center;
         justify-content: center;
         text-align: center;
-        font-size: 8.5px;
-        color: #777777;
-        margin-top: 8px;
+        font-size: 9px;
+        font-weight: 700;
+        color: #555555;
       }
 
       .cp-page-foot {
-        margin-top: 14px;
+        margin-top: 10px;
         padding-top: 5px;
-        border-top: 1px solid #CCCCCC;
+        border-top: 1px solid var(--cp-border);
         display: flex;
         justify-content: space-between;
         font-size: 8.5px;
-        color: #666666;
+        color: #555555;
       }
     }
 
@@ -976,9 +1018,14 @@
   <!-- Main App Layout with Light Ivory Sidebar -->
   <div class="app-layout">
     <aside class="sidebar" aria-label="القائمة الجانبية">
+      <button type="button" class="sidebar-toggle-btn" id="toggleSidebarBtn" title="طي / فتح القائمة الجانبية" aria-label="طي أو فتح القائمة الجانبية">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+      </button>
       <div class="sidebar-brand">
-        <div class="brand-kicker">إدارة المناسبات</div>
-        <h2>سجل الحجوزات</h2>
+        <div class="sidebar-brand-text">
+          <div class="brand-kicker">إدارة المناسبات</div>
+          <h2>سجل الحجوزات</h2>
+        </div>
       </div>
       <nav class="sidebar-nav">
         <button type="button" class="nav-btn active" id="navBookingsBtn" data-page="bookings">
@@ -1163,7 +1210,19 @@
             <div class="contract-editor-card">
               <div class="contract-editor-head">
                 <strong id="contractEditorTitle">عقد اتفاقية ضيافة جديد</strong>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <div style="display:inline-flex; align-items:center; gap:6px; background:#FFFFFF; border:1px solid var(--gold-border); border-radius:999px; padding:3px 10px; font-size:0.76rem;">
+                    <span style="color:var(--ink-muted); font-weight:700;">لون العقد:</span>
+                    <button type="button" class="c-print-swatch active" data-caccent="#1E1B18" title="فحمي رسمي" style="width:16px;height:16px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #1E1B18;background:#1E1B18;cursor:pointer;"></button>
+                    <button type="button" class="c-print-swatch" data-caccent="#8D6A2B" title="ذهبي ملكي" style="width:16px;height:16px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #8D6A2B;background:#8D6A2B;cursor:pointer;"></button>
+                    <button type="button" class="c-print-swatch" data-caccent="#1B365D" title="كحلي رسمي" style="width:16px;height:16px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #1B365D;background:#1B365D;cursor:pointer;"></button>
+                    <button type="button" class="c-print-swatch" data-caccent="#1F4E3D" title="زمردي داكن" style="width:16px;height:16px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #1F4E3D;background:#1F4E3D;cursor:pointer;"></button>
+                  </div>
+                  <select id="cPrintFontScale" class="soft-input" title="حجم خط الطباعة" style="width:auto; height:32px; padding:0 10px; font-size:0.76rem; background:#FFFFFF; border:1px solid var(--line-strong); border-radius:999px;">
+                    <option value="1">خط قياسي</option>
+                    <option value="1.12" selected>خط واضح (موصى به)</option>
+                    <option value="1.24">خط كبير جداً</option>
+                  </select>
                   <button type="button" class="btn btn-outline btn-sm" id="printContractBtn">طباعة A4</button>
                   <button type="button" class="btn btn-outline btn-sm admin-only" id="deleteContractBtn" style="color:var(--danger); display:none;">حذف العقد</button>
                   <button type="button" class="btn btn-gold btn-sm admin-only" id="saveContractBtn">حفظ العقد</button>
@@ -1577,7 +1636,7 @@
       let pendingDeleteId = null, nextBookingId = null, studioRows = [];
       let mostCrowdedDate = '', currentCrowdSig = '', dismissedCrowdSig = '', hijriInputMode = 'num';
       let currentUserRole = 'admin', currentAccountLabel = '';
-      let currentContractItems = [];
+      let currentContractItems = [], cPrintAccent = '#1E1B18', cPrintScale = '1.12';
       let unsubscribeBookings = null, unsubscribeContracts = null, unsubscribeSession = null, sessionLoginTime = Date.now();
 
       function randomHex(n = 4) {
@@ -1637,6 +1696,11 @@
         $('navContractsBtn').classList.toggle('active', isContracts);
         $('mobileAddBtn').style.display = isContracts ? 'none' : '';
       }
+      
+      if ($('toggleSidebarBtn')) $('toggleSidebarBtn').addEventListener('click', () => {
+        document.body.classList.toggle('sidebar-collapsed');
+      });
+
       $('navBookingsBtn').addEventListener('click', () => switchPage('bookings'));
       $('navContractsBtn').addEventListener('click', () => { switchPage('contracts'); populateBookingsDropdown(); });
 
@@ -2269,6 +2333,16 @@
       $('fillFromBookingSelect').addEventListener('change', e => { const b = bookings.find(x => x.id === e.target.value); if (b) fillContractFromBooking(b); e.target.value = ''; });
       $('contractsListBody').addEventListener('click', e => { const it = e.target.closest('[data-open-contract]'); if (!it) return; const c = contracts.find(x => x.id === it.dataset.openContract); if (c) loadContractIntoForm(c); });
       $('contractSearchInput').addEventListener('input', renderContractsList);
+      
+      document.querySelectorAll('.c-print-swatch').forEach(sw => sw.addEventListener('click', () => {
+        document.querySelectorAll('.c-print-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        cPrintAccent = sw.dataset.caccent || '#1E1B18';
+      }));
+      if ($('cPrintFontScale')) $('cPrintFontScale').addEventListener('change', e => {
+        cPrintScale = e.target.value || '1.12';
+      });
+
       $('printContractBtn').addEventListener('click', printCurrentContract);
 
       $('saveContractBtn').addEventListener('click', async () => {
@@ -2340,8 +2414,11 @@
         const cols = PRINT_COLUMNS.filter(c => c.visible);
         $('printTable').style.fontSize = $('printFontSize').value;
         $('sheetCountMeta').textContent = `إجمالي السجلات: ${studioRows.length}`;
-        $('printThead').innerHTML = `<tr>${cols.map(c => `<th style="width:${c.w};">${c.label}</th>`).join('')}</tr>`;
-        $('printTbody').innerHTML = studioRows.map(row => `<tr>${cols.map(c => `<td contenteditable="true">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}</tr>`).join('');
+        $('printThead').innerHTML = `<tr>${cols.map(c => `<th style="width:${c.w};">${c.label}</th>`).join('')}<th class="no-print" style="width:96px;text-align:center;">تلوين الصف</th></tr>`;
+        $('printTbody').innerHTML = studioRows.map((row, rIdx) => {
+          const bg = row._bg && row._bg !== '#FFFFFF' ? ` style="background:${row._bg};"` : '';
+          return `<tr${bg}>${cols.map(c => `<td contenteditable="true" data-key="${c.key}">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}<td class="no-print"><div class="row-paint-controls" data-row-idx="${rIdx}"><input type="color" value="${/^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF'}" data-paint-picker="${rIdx}" style="width:22px;height:18px;border:1px solid var(--line-strong);border-radius:4px;cursor:pointer;" /><button type="button" class="row-dot" data-paint="#E0F2FE" style="background:#E0F2FE;"></button><button type="button" class="row-dot" data-paint="#FCE7F3" style="background:#FCE7F3;"></button><button type="button" class="row-dot" data-paint="#FEF9C3" style="background:#FEF9C3;"></button><button type="button" class="row-clear-btn" data-paint="">✕</button></div></td></tr>`;
+        }).join('');
       }
       $('printAllBtn').addEventListener('click', () => openPrintStudio(getFilteredBookings()));
       $('printSelectedBtn').addEventListener('click', () => openPrintStudio(getFilteredBookings().filter(b => selectedIds.has(b.id))));
@@ -2416,4 +2493,4 @@
     })();
   </script>
 </body>
-</htm
+</html>
