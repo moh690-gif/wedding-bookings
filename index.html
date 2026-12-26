@@ -90,10 +90,9 @@
 
     .sidebar {
       width: var(--sidebar-w);
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
+      background: #FFFFFF;
       color: var(--ink);
-      padding: 20px 14px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -102,9 +101,33 @@
       right: 0;
       bottom: 0;
       z-index: 80;
-      border-left: 1px solid var(--gold-border);
-      box-shadow: -6px 0 24px rgba(30, 27, 24, 0.04);
+      border-left: 1.5px solid var(--gold-border);
+      box-shadow: -8px 0 26px rgba(30, 27, 24, 0.06);
+      transition: width var(--ease);
     }
+    body.sidebar-collapsed { --sidebar-w: 68px; }
+    body.sidebar-collapsed .sidebar { padding: 18px 10px; align-items: center; }
+    body.sidebar-collapsed .sidebar-brand-text,
+    body.sidebar-collapsed .nav-btn span,
+    body.sidebar-collapsed .sidebar-foot .btn-label { display: none; }
+    body.sidebar-collapsed .nav-btn { justify-content: center; padding: 11px; }
+    .sidebar-toggle-btn {
+      position: absolute;
+      top: 18px;
+      left: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--gold-border);
+      color: var(--espresso);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(30,27,24,0.12);
+      z-index: 85;
+    }
+    body.sidebar-collapsed .sidebar-toggle-btn svg { transform: rotate(180deg); }
 
     .sidebar-brand {
       padding: 6px 10px 14px;
@@ -303,10 +326,11 @@
       padding: 10px 6px; border-bottom: 1.5px solid var(--gold-border); border-left: 1px solid var(--line); white-space: nowrap;
     }
     .excel-table thead th:last-child { border-left: none; }
-    .excel-table tbody td { padding: 8px 6px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); vertical-align: middle; color: var(--ink); word-break: break-word; line-height: 1.35; }
+    .excel-table tbody td { padding: 9px 10px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); vertical-align: middle; color: var(--ink); white-space: nowrap; line-height: 1.35; }
     .excel-table tbody td:last-child { border-left: none; }
     .excel-table tbody td.nowrap-cell { white-space: nowrap; }
-    .excel-table tbody td.notes-cell { max-width: 130px; white-space: normal; font-size: 0.72rem; color: var(--ink-muted); }
+    .excel-table tbody td.notes-cell { min-width: 160px; max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.74rem; color: var(--ink-muted); }
+    .excel-table tbody td.notes-cell:hover { white-space: normal; overflow: visible; }
 
     .excel-table tbody tr.crowd-mild { background: var(--crowd-mild-bg) !important; }
     .excel-table tbody tr.crowd-mild td:first-child { box-shadow: inset -4px 0 0 #DF8A8A; }
@@ -481,7 +505,7 @@
     .sheet-meta-right { position: absolute; left: 0; bottom: 8px; font-size: 0.72rem; color: var(--ink-muted); }
     .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
     .print-table th { background: var(--sheet-accent); color: #FFFFFF; font-weight: 600; text-align: right; padding: 7px 5px; border: 1px solid rgba(0, 0, 0, 0.14); }
-    .print-table td { padding: 6px 5px; border: 1px solid #D5CFC5; color: #1C1917; word-break: break-word; }
+    .print-table td { padding: 6px 5px; border: 1px solid #D5CFC5; color: var(--sheet-text, #1C1917); word-break: break-word; }
     .print-table.striped tbody tr:nth-child(even):not(.row-tinted) { background: #FAF8F5; }
     .sheet-footer { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #D5CFC5; display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-muted); }
 
@@ -562,9 +586,64 @@
       body:not(.printing-contract) .studio-toolbar,
       body:not(.printing-contract) .no-print,
       body:not(.printing-contract) #contractPrintArea { display: none !important; }
+      html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
       body:not(.printing-contract) .studio-backdrop,
-      body:not(.printing-contract) .studio-backdrop.open { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
-      body:not(.printing-contract) .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; width: 100% !important; }
+      body:not(.printing-contract) .studio-backdrop.open {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: none !important;
+        backdrop-filter: none !important;
+        overflow: visible !important;
+      }
+      body:not(.printing-contract) .studio-modal {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: #FFFFFF !important;
+      }
+      body:not(.printing-contract) .studio-canvas {
+        position: static !important;
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+      body:not(.printing-contract) .print-sheet {
+        position: static !important;
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 4mm 6mm !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      body:not(.printing-contract) .print-table {
+        width: 100% !important;
+        table-layout: auto !important;
+        border-collapse: collapse !important;
+      }
+      body:not(.printing-contract) .print-table thead { display: table-header-group !important; }
+      body:not(.printing-contract) .print-table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+      body:not(.printing-contract) .print-table th,
+      body:not(.printing-contract) .print-table td,
+      body:not(.printing-contract) .print-table tr {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
 
       body.printing-contract { background: #FFFFFF !important; }
       body.printing-contract .app-layout,
@@ -617,9 +696,14 @@
   <!-- Main App Layout with Light Ivory Sidebar -->
   <div class="app-layout">
     <aside class="sidebar" aria-label="القائمة الجانبية">
+      <button type="button" class="sidebar-toggle-btn" id="toggleSidebarBtn" title="طي / فتح القائمة الجانبية">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+      </button>
       <div class="sidebar-brand">
-        <div class="brand-kicker">إدارة المناسبات</div>
-        <h2>سجل الحجوزات</h2>
+        <div class="sidebar-brand-text">
+          <div class="brand-kicker">إدارة المناسبات</div>
+          <h2>سجل الحجوزات</h2>
+        </div>
       </div>
       <nav class="sidebar-nav">
         <button type="button" class="nav-btn active" id="navBookingsBtn" data-page="bookings">
@@ -632,8 +716,8 @@
         </button>
       </nav>
       <div class="sidebar-foot">
-        <button type="button" class="btn btn-outline btn-sm" id="openAccountBtn">كلمة المرور</button>
-        <button type="button" class="btn btn-outline btn-sm" id="fbLogoutBtn" style="color:var(--danger); border-color:rgba(200,40,41,0.28);">خروج</button>
+        <button type="button" class="btn btn-outline btn-sm" id="openAccountBtn" title="كلمة المرور"><span class="btn-label">كلمة المرور</span></button>
+        <button type="button" class="btn btn-outline btn-sm" id="fbLogoutBtn" title="خروج" style="color:var(--danger); border-color:rgba(200,40,41,0.28);"><span class="btn-label">خروج</span></button>
       </div>
     </aside>
 
@@ -982,10 +1066,12 @@
           </div>
           <div class="studio-group">
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;"><input type="checkbox" id="stripedToggle" checked />تظليل متناوب</label>
+            <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;">لون الخط: <input type="color" id="printTextColor" value="#1C1917" style="width:26px;height:22px;border:1px solid var(--line-strong);border-radius:4px;cursor:pointer;" /></label>
             <select id="printFontSize" class="soft-input" style="width:auto; padding:5px 12px; font-size:0.78rem;">
-              <option value="9.5px">خط مضغوط</option>
-              <option value="11px" selected>خط متوازن</option>
-              <option value="12.5px">خط كبير</option>
+              <option value="10px">خط مضغوط (10px)</option>
+              <option value="11.5px" selected>خط متوازن (11.5px)</option>
+              <option value="13px">خط كبير (13px)</option>
+              <option value="14.5px">خط كبير جداً (14.5px)</option>
             </select>
           </div>
         </div>
@@ -1225,6 +1311,7 @@
         $('navContractsBtn').classList.toggle('active', isContracts);
         $('mobileAddBtn').style.display = isContracts ? 'none' : '';
       }
+      if ($('toggleSidebarBtn')) $('toggleSidebarBtn').addEventListener('click', () => document.body.classList.toggle('sidebar-collapsed'));
       $('navBookingsBtn').addEventListener('click', () => switchPage('bookings'));
       $('navContractsBtn').addEventListener('click', () => { switchPage('contracts'); populateBookingsDropdown(); });
 
@@ -1787,6 +1874,11 @@
       }));
       if ($('customAccentColor')) $('customAccentColor').addEventListener('input', e => {
         $('printSheet').style.setProperty('--sheet-accent', e.target.value);
+      });
+
+      
+      if ($('printTextColor')) $('printTextColor').addEventListener('input', e => {
+        $('printSheet').style.setProperty('--sheet-text', e.target.value);
       });
 
       $('doPrintBtn').addEventListener('click', () => {
