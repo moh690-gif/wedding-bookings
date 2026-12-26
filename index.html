@@ -748,6 +748,33 @@
         direction: rtl;
       }
 
+  
+/* إظهار الجدول كامل بدون سحب عند طي القائمة الجانبية */
+body.sidebar-collapsed .shell {
+  padding: 14px 12px 92px;
+}
+body.sidebar-collapsed .excel-table {
+  font-size: 0.70rem;
+}
+body.sidebar-collapsed .excel-table thead th,
+body.sidebar-collapsed .excel-table tbody td {
+  padding: 7px 4px;
+}
+body.sidebar-collapsed .excel-table tbody td.notes-cell {
+  min-width: 80px;
+  max-width: 115px;
+}
+body.sidebar-collapsed .status-select {
+  min-width: 0;
+  max-width: 96px;
+  padding: 3px 6px;
+  font-size: 0.68rem;
+}
+body.sidebar-collapsed .icon-btn {
+  width: 24px;
+  height: 24px;
+}
+
   </style>
 </head>
 <body>
@@ -2073,6 +2100,130 @@
           const iso = buildIsoFromGregParts('cGreg');
           if (iso) { $('cGregDate').value = iso; syncContractFromGregorian(iso); }
         }));
+      });
+
+
+      let crowdedFilterDate = '';
+
+      function updateCrowdWarnings() {
+        const active = bookings.filter(b => !isBookingArchived(b) && b.bookingStatus !== 'ملغي' && b.gregorianDate);
+        const byDate = new Map();
+        active.forEach(b => {
+          if (!byDate.has(b.gregorianDate)) byDate.set(b.gregorianDate, []);
+          byDate.get(b.gregorianDate).push(b);
+        });
+
+        const crowded = Array.from(byDate.entries())
+          .filter(([, arr]) => arr.length >= 2)
+          .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+
+        const banner = $('crowdBanner');
+        const textEl = $('crowdBannerText');
+        const filterBtn = $('filterCrowdedBtn');
+
+        // Clear old row crowd classes first
+        document.querySelectorAll('#tableBody tr').forEach(tr => tr.classList.remove('crowd-mild', 'crowd-high'));
+
+        if (!crowded.length) {
+          currentCrowdSig = '';
+          mostCrowdedDate = '';
+          if (banner) banner.classList.remove('visible', 'mild', 'high');
+          if (filterBtn) filterBtn.style.display = 'none';
+          return;
+        }
+
+        const levelMap = new Map();
+        crowded.forEach(([iso, arr]) => levelMap.set(iso, arr.length >= 3 ? 'high' : 'mild'));
+
+        // Apply row highlighting to matching rows in tableBody
+        const filtered = getFilteredBookings();
+        const trs = Array.from($('tableBody')?.querySelectorAll('tr') || []);
+        filtered.forEach((b, idx) => {
+          const lvl = levelMap.get(b.gregorianDate);
+          if (lvl && trs[idx]) trs[idx].classList.add(lvl === 'high' ? 'crowd-high' : 'crowd-mild');
+        });
+
+        const sig = crowded.map(([iso, arr]) => `${iso}:${arr.length}`).join('|');
+        currentCrowdSig = sig;
+        mostCrowdedDate = crowded[0][0];
+
+        if (!banner || !textEl) return;
+        if (dismissedCrowdSig === sig) {
+          banner.classList.remove('visible');
+          return;
+        }
+
+        const hasHigh = crowded.some(([, arr]) => arr.length >= 3);
+        banner.classList.remove('mild', 'high');
+        banner.classList.add('visible', hasHigh ? 'high' : 'mild');
+
+        const itemsHtml = crowded.slice(0, 5).map(([iso, arr]) => {
+          const h = formatHijriNumeric(toHijriParts(iso));
+          return `<span class="crowd-date-item">${escapeHtml(getWeekday(iso))} <span dir="ltr">${escapeHtml(iso)}</span> (${escapeHtml(h)}) — <strong>${arr.length} حجوزات</strong></span>`;
+        }).join('');
+
+        textEl.innerHTML = `${hasHigh ? 'تنبيه ازدحام شديد:' : 'تنبيه تداخل مواعيد:'} ${itemsHtml}`;
+        if (filterBtn) {
+          filterBtn.style.display = 'inline-flex';
+          filterBtn.textContent = crowdedFilterDate === mostCrowdedDate ? 'إظهار الكل' : `عرض اليوم المزدحم (${mostCrowdedDate})`;
+        }
+      }
+
+      const origRenderBookings = renderBookings;
+      renderBookings = function() {
+        origRenderBookings();
+        updateCrowdWarnings();
+      };
+
+      if ($('dismissCrowdBtn')) $('dismissCrowdBtn').addEventListener('click', () => {
+        dismissedCrowdSig = currentCrowdSig;
+        $('crowdBanner')?.classList.remove('visible');
+      });
+
+      if ($('filterCrowdedBtn')) $('filterCrowdedBtn').addEventListener('click', () => {
+        if (!mostCrowdedDate) return;
+        if (crowdedFilterDate === mostCrowdedDate) {
+          crowdedFilterDate = '';
+          $('searchInput').value = '';
+        } else {
+          crowdedFilterDate = mostCrowdedDate;
+          $('searchInput').value = mostCrowdedDate;
+        }
+        renderBookings();
+      });
+
+      if ($('selectAllCheck')) $('selectAllCheck').addEventListener('change', e => {
+        const list = getFilteredBookings();
+        if (e.target.checked) list.forEach(b => selectedIds.add(b.id));
+        else selectedIds.clear();
+        renderBookings();
+      });
+
+      if ($('clearSelectionBtn')) $('clearSelectionBtn').addEventListener('click', () => {
+        selectedIds.clear();
+        if ($('selectAllCheck')) $('selectAllCheck').checked = false;
+        renderBookings();
+      });
+
+      $('tableBody').addEventListener('change', async e => {
+        const sel = e.target.closest('[data-status-select]');
+        if (!sel || currentUserRole !== 'admin') return;
+        const id = sel.dataset.statusSelect;
+        const newStatus = sel.value;
+        const item = bookings.find(b => b.id === id);
+        if (!item || !ALLOWED_STATUSES.has(newStatus)) return;
+        const archived = newStatus !== 'نشط' || (item.gregorianDate && item.gregorianDate < getTodayIso());
+        try {
+          await window.fb.setDoc(window.fb.doc(window.fb.db, 'bookings', id), {
+            ...item,
+            bookingStatus: newStatus,
+            archived,
+            updatedAt: Date.now()
+          }, { merge: true });
+          showToast(`تم تحديث الحالة إلى: ${newStatus}`);
+        } catch (err) {
+          showToast('تعذر تحديث الحالة: ' + err.message, true);
+        }
       });
 
       initHeaderAndHijri();
