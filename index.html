@@ -694,6 +694,40 @@
       .print-table td, .print-table th { font-weight: var(--sheet-weight, 500) !important; }
       .print-table thead th { font-weight: 700 !important; }
 
+  
+/* ضبط أعمدة الطباعة ومنع انكسار الجوال والتواريخ */
+.print-table td[data-key="clientPhone"],
+.print-table td[data-key="gregorianDate"],
+.print-table td[data-key="hijriDate"],
+.print-table td[data-key="weekday"],
+.print-table td[data-key="bookingStatus"],
+.print-table td[data-key="packageType"],
+.print-table td[data-key="idx"] {
+  white-space: nowrap !important;
+}
+.print-table td[data-key="clientPhone"],
+.print-table td[data-key="gregorianDate"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: right !important;
+}
+.print-table td[data-key="hijriDate"] {
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: right !important;
+}
+@media print {
+  body:not(.printing-contract) .print-table {
+    table-layout: auto !important;
+    width: 100% !important;
+  }
+  body:not(.printing-contract) .print-table th,
+  body:not(.printing-contract) .print-table td {
+    padding: 5px 6px !important;
+    line-height: 1.35 !important;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -809,7 +843,7 @@
               <option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option>
               <option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option>
             </select>
-            <input type="text" inputmode="numeric" maxlength="4" class="month-year-input num-en-input" id="monthFilterYear" dir="ltr" placeholder="YYYY" />
+            <input type="text" inputmode="numeric" maxlength="4" class="month-year-input num-en-input" id="monthFilterYear" dir="ltr" placeholder="السنة" />
             <button type="button" class="btn btn-outline btn-sm" id="clearMonthBtn" style="display:none;">الكل</button>
             <div class="month-summary-badge" id="monthSummaryBadge">اختر شهراً أو ابحث مثل 12-2026</div>
           </div>
