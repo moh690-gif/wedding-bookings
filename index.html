@@ -677,6 +677,23 @@
         font-variant-numeric: tabular-nums lining-nums !important;
       }
 
+  
+      .en-date-wrap { position: relative; display: flex; align-items: center; }
+      .en-date-wrap .en-date-native {
+        position: relative; z-index: 2; opacity: 0; cursor: pointer; width: 100%; height: 42px;
+      }
+      .en-date-wrap .en-date-display {
+        position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 13px; background: var(--surface, #FFFFFF); border: 1.5px solid var(--line-strong, rgba(28,25,23,0.14));
+        border-radius: var(--r-md, 12px); font-size: 0.9rem; font-weight: 600; color: #7C4A21;
+        font-family: 'IBM Plex Sans Arabic', sans-serif !important; font-variant-numeric: tabular-nums lining-nums !important;
+        pointer-events: none; direction: ltr;
+      }
+      .en-date-wrap:focus-within .en-date-display { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(169,131,61,0.14); }
+      .num-en-input { font-family: 'IBM Plex Sans Arabic', sans-serif !important; font-variant-numeric: tabular-nums lining-nums !important; font-weight: 600; color: #7C4A21; }
+      .print-table td, .print-table th { font-weight: var(--sheet-weight, 500) !important; }
+      .print-table thead th { font-weight: 700 !important; }
+
   </style>
 </head>
 <body>
@@ -792,7 +809,7 @@
               <option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option>
               <option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option>
             </select>
-            <input type="number" class="month-year-input" id="monthFilterYear" lang="en" dir="ltr" min="2000" max="2100" placeholder="السنة" />
+            <input type="text" inputmode="numeric" maxlength="4" class="month-year-input num-en-input" id="monthFilterYear" dir="ltr" placeholder="YYYY" />
             <button type="button" class="btn btn-outline btn-sm" id="clearMonthBtn" style="display:none;">الكل</button>
             <div class="month-summary-badge" id="monthSummaryBadge">اختر شهراً أو ابحث مثل 12-2026</div>
           </div>
@@ -902,7 +919,10 @@
                 <div class="date-sync-bar">
                   <div class="field" style="margin:0;">
                     <label>التاريخ الميلادي</label>
-                    <input type="date" lang="en" dir="ltr" class="soft-input" id="cGregDate" />
+                    <div class="en-date-wrap">
+                      <input type="date" lang="en" dir="ltr" class="soft-input en-date-native" id="cGregDate" />
+                      <div class="en-date-display" id="cGregDateDisplay"><span>2026-12-26</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+                    </div>
                   </div>
                   <div class="field" style="margin:0;">
                     <label>اليوم</label>
@@ -912,9 +932,9 @@
                   <div class="field" style="margin:0;">
                     <label>التاريخ الهجري (مرتبط تلقائياً)</label>
                     <div style="display:grid; grid-template-columns:64px 1fr 82px; gap:6px;">
-                      <input type="number" class="soft-input" id="cHijriDay" lang="en" dir="ltr" min="1" max="30" placeholder="يوم" style="padding:9px 6px; text-align:center;" />
+                      <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="cHijriDay" dir="ltr" placeholder="DD" style="padding:9px 6px; text-align:center;" />
                       <select class="soft-input" id="cHijriMonth" lang="en" dir="ltr" style="padding:9px 6px;"></select>
-                      <input type="number" class="soft-input" id="cHijriYear" lang="en" dir="ltr" min="1357" max="1550" placeholder="سنة" style="padding:9px 6px; text-align:center;" />
+                      <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="cHijriYear" dir="ltr" placeholder="YYYY" style="padding:9px 6px; text-align:center;" />
                     </div>
                   </div>
                   <div class="field" style="margin:0;">
@@ -1016,7 +1036,10 @@
       </div>
       <div class="date-panel">
         <div class="date-top">
-          <div><label for="gregorianDate">التاريخ الميلادي <span class="req">*</span></label><input type="date" lang="en" dir="ltr" class="soft-input" id="gregorianDate" required /></div>
+          <div><label for="gregorianDate">التاريخ الميلادي <span class="req">*</span></label><div class="en-date-wrap">
+            <input type="date" lang="en" dir="ltr" class="soft-input en-date-native" id="gregorianDate" required />
+            <div class="en-date-display" id="gregDateDisplay"><span>2026-12-26</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+          </div></div>
           <div><label>اليوم</label><div class="day-pill" id="weekdayPill">—</div></div>
         </div>
         <div class="hijri-mode-toggle">
@@ -1024,9 +1047,9 @@
           <button type="button" class="hijri-mode-btn" id="hijriModeNameBtn">اسم الشهر</button>
         </div>
         <div class="hijri-row">
-          <input type="number" class="soft-input" id="hijriDay" lang="en" dir="ltr" min="1" max="30" placeholder="اليوم" />
+          <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="hijriDay" dir="ltr" placeholder="DD" />
           <select class="soft-input" id="hijriMonth" lang="en" dir="ltr"></select>
-          <input type="number" class="soft-input" id="hijriYear" lang="en" dir="ltr" min="1357" max="1550" placeholder="السنة" />
+          <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="hijriYear" dir="ltr" placeholder="YYYY" />
         </div>
         <div class="date-summary" id="dateSummary">—</div>
         <div class="date-error" id="dateError"></div>
@@ -1075,7 +1098,12 @@
           </div>
           <div class="studio-group">
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;"><input type="checkbox" id="stripedToggle" checked />تظليل متناوب</label>
-            <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;"><input type="checkbox" id="printBoldToggle" />خط عريض (Bold)</label>
+            <select id="printFontWeight" class="soft-input" title="سُمك الخط" style="width:auto; padding:5px 12px; font-size:0.78rem;">
+              <option value="400">سُمك الخط: عادي (400)</option>
+              <option value="500" selected>سُمك الخط: متوسط (500)</option>
+              <option value="600">سُمك الخط: شبه عريض (600)</option>
+              <option value="700">سُمك الخط: عريض (700)</option>
+            </select>
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;">لون الخط: <input type="color" id="printTextColor" value="#1C1917" style="width:26px;height:22px;border:1px solid var(--line-strong);border-radius:4px;cursor:pointer;" /></label>
             <select id="printFontSize" class="soft-input" style="width:auto; padding:5px 12px; font-size:0.78rem;">
               <option value="10px">خط مضغوط (10px)</option>
@@ -1922,6 +1950,28 @@
       });
       digitsObserver.observe(document.body, { subtree: true, childList: true, characterData: true });
       setInterval(() => normalizeDomDigits(document.body), 1200);
+
+
+      function syncDateOverlays() {
+        const g = $('gregorianDate')?.value || '';
+        if ($('gregDateDisplay') && g) $('gregDateDisplay').querySelector('span').textContent = toEnDigits(g);
+        const cg = $('cGregDate')?.value || '';
+        if ($('cGregDateDisplay') && cg) $('cGregDateDisplay').querySelector('span').textContent = toEnDigits(cg);
+      }
+      document.addEventListener('input', e => {
+        if (e.target.classList && e.target.classList.contains('num-en-input')) {
+          const clean = toEnDigits(e.target.value).replace(/[^0-9]/g, '');
+          if (e.target.value !== clean) e.target.value = clean;
+        }
+        if (e.target.id === 'gregorianDate' || e.target.id === 'cGregDate') syncDateOverlays();
+      });
+      document.addEventListener('change', e => {
+        if (e.target.id === 'gregorianDate' || e.target.id === 'cGregDate') syncDateOverlays();
+      });
+      if ($('printFontWeight')) $('printFontWeight').addEventListener('change', e => {
+        $('printSheet').style.setProperty('--sheet-weight', e.target.value);
+      });
+      setInterval(syncDateOverlays, 400);
 
       initHeaderAndHijri();
       resetContractForm();
