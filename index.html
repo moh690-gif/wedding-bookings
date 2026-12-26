@@ -728,6 +728,25 @@
   }
 }
 
+  
+      .greg-simple-row {
+        display: grid;
+        grid-template-columns: 68px 1fr 86px;
+        gap: 8px;
+      }
+      .greg-simple-row .soft-input {
+        background: #FFFFFF;
+        padding: 9px 8px;
+        text-align: center;
+        font-weight: 600;
+        color: #7C4A21;
+        font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+        font-variant-numeric: tabular-nums lining-nums !important;
+      }
+      .greg-simple-row select.soft-input {
+        text-align: right;
+      }
+
   </style>
 </head>
 <body>
@@ -953,9 +972,11 @@
                 <div class="date-sync-bar">
                   <div class="field" style="margin:0;">
                     <label>التاريخ الميلادي</label>
-                    <div class="en-date-wrap">
-                      <input type="date" lang="en" dir="ltr" class="soft-input en-date-native" id="cGregDate" />
-                      <div class="en-date-display" id="cGregDateDisplay"><span>2026-12-26</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+                    <input type="hidden" id="cGregDate" />
+                    <div class="greg-simple-row">
+                      <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="cGregDay" dir="ltr" placeholder="يوم" />
+                      <select class="soft-input" id="cGregMonth" lang="en" dir="ltr"></select>
+                      <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="cGregYear" dir="ltr" placeholder="سنة" />
                     </div>
                   </div>
                   <div class="field" style="margin:0;">
@@ -1070,10 +1091,15 @@
       </div>
       <div class="date-panel">
         <div class="date-top">
-          <div><label for="gregorianDate">التاريخ الميلادي <span class="req">*</span></label><div class="en-date-wrap">
-            <input type="date" lang="en" dir="ltr" class="soft-input en-date-native" id="gregorianDate" required />
-            <div class="en-date-display" id="gregDateDisplay"><span>2026-12-26</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-          </div></div>
+          <div>
+            <label>التاريخ الميلادي <span class="req">*</span></label>
+            <input type="hidden" id="gregorianDate" />
+            <div class="greg-simple-row">
+              <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="gregDay" dir="ltr" placeholder="يوم" />
+              <select class="soft-input" id="gregMonth" lang="en" dir="ltr"></select>
+              <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="gregYear" dir="ltr" placeholder="سنة" />
+            </div>
+          </div>
           <div><label>اليوم</label><div class="day-pill" id="weekdayPill">—</div></div>
         </div>
         <div class="hijri-mode-toggle">
@@ -1404,6 +1430,7 @@
       function syncFromGregorian(iso) {
         $('dateError').style.display = 'none';
         if (!parseIsoUtc(iso)) { $('weekdayPill').textContent = '—'; return; }
+        fillGregPartsFromIso('greg', iso);
         const h = toHijriParts(iso); $('weekdayPill').textContent = getWeekday(iso);
         if (h) { $('hijriDay').value = h.day; $('hijriMonth').value = h.month; $('hijriYear').value = h.year; $('dateSummary').textContent = `${getWeekday(iso)}، ${formatHijriByMode(h)} • ${iso} م`; }
       }
@@ -1411,7 +1438,7 @@
         const dRaw = Number($('hijriDay').value), mRaw = Number($('hijriMonth').value), yRaw = Number($('hijriYear').value);
         if (!clamp && (String($('hijriYear').value).length < 4 || !dRaw || !yRaw)) return;
         const iso = hijriToGregorian(yRaw, mRaw, dRaw);
-        $('gregorianDate').value = iso; $('weekdayPill').textContent = getWeekday(iso);
+        $('gregorianDate').value = iso; fillGregPartsFromIso('greg', iso); $('weekdayPill').textContent = getWeekday(iso);
         const h = toHijriParts(iso); if (h) $('dateSummary').textContent = `${getWeekday(iso)}، ${formatHijriByMode(h)} • ${iso} م`;
       }
       function normalizeEventType(v) { return ALLOWED_EVENT_TYPES.includes(v) ? v : 'رجالي'; }
@@ -1582,6 +1609,7 @@
       }
       function syncContractFromGregorian(iso) {
         if (!parseIsoUtc(iso)) { $('cWeekdayPill').textContent = '—'; $('cWeekday').value = ''; return; }
+        fillGregPartsFromIso('cGreg', iso);
         const wd = getWeekday(iso);
         $('cWeekdayPill').textContent = wd;
         $('cWeekday').value = wd;
@@ -2006,6 +2034,45 @@
         $('printSheet').style.setProperty('--sheet-weight', e.target.value);
       });
       setInterval(syncDateOverlays, 400);
+
+
+      const GREG_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      function populateGregMonthOptions() {
+        ['gregMonth', 'cGregMonth'].forEach(id => {
+          const el = $(id); if (!el || el.options.length) return;
+          GREG_MONTHS.forEach((m, i) => el.add(new Option(`${String(i + 1).padStart(2, '0')} - ${m}`, i + 1)));
+        });
+      }
+      function fillGregPartsFromIso(prefix, iso) {
+        if (!parseIsoUtc(iso)) return;
+        const [y, m, d] = iso.split('-');
+        if ($(prefix + 'Day')) $(prefix + 'Day').value = String(Number(d));
+        if ($(prefix + 'Month')) $(prefix + 'Month').value = String(Number(m));
+        if ($(prefix + 'Year')) $(prefix + 'Year').value = y;
+      }
+      function buildIsoFromGregParts(prefix) {
+        const y = toEnDigits($(prefix + 'Year')?.value || '').trim();
+        const m = Number(toEnDigits($(prefix + 'Month')?.value || '0'));
+        const d = Number(toEnDigits($(prefix + 'Day')?.value || '0'));
+        if (y.length !== 4 || !m || !d) return null;
+        const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        return parseIsoUtc(iso) ? iso : null;
+      }
+      populateGregMonthOptions();
+      ['gregDay', 'gregMonth', 'gregYear'].forEach(id => {
+        const el = $(id); if (!el) return;
+        ['change', 'input'].forEach(ev => el.addEventListener(ev, () => {
+          const iso = buildIsoFromGregParts('greg');
+          if (iso) { $('gregorianDate').value = iso; syncFromGregorian(iso); }
+        }));
+      });
+      ['cGregDay', 'cGregMonth', 'cGregYear'].forEach(id => {
+        const el = $(id); if (!el) return;
+        ['change', 'input'].forEach(ev => el.addEventListener(ev, () => {
+          const iso = buildIsoFromGregParts('cGreg');
+          if (iso) { $('cGregDate').value = iso; syncContractFromGregorian(iso); }
+        }));
+      });
 
       initHeaderAndHijri();
       resetContractForm();
