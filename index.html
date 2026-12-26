@@ -919,6 +919,111 @@ body.sidebar-collapsed .icon-btn {
       }
     }
 
+  
+    .mobile-menu-btn { display: none; }
+    .mobile-title-row { display: flex; align-items: center; gap: 10px; }
+    .mobile-nav-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 115;
+      background: rgba(24, 21, 18, 0.42); backdrop-filter: blur(4px);
+    }
+    .mobile-nav-backdrop.open { display: block; }
+
+    @media (max-width: 820px) {
+      .sidebar-toggle-btn { display: none !important; }
+      .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        left: auto !important;
+        width: 268px !important;
+        max-width: 82vw !important;
+        height: 100vh !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        padding: 20px 16px !important;
+        gap: 16px !important;
+        border-bottom: none !important;
+        border-left: 1.5px solid var(--gold-border) !important;
+        transform: translateX(105%) !important;
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+        z-index: 120 !important;
+        box-shadow: -12px 0 32px rgba(24, 21, 18, 0.16) !important;
+      }
+      body.mobile-drawer-open .sidebar {
+        transform: translateX(0) !important;
+      }
+      .sidebar-top-row {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .sidebar-brand .brand-kicker { display: block !important; }
+      .sidebar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+      #navContractsBtn { order: -1; }
+      .sidebar-foot {
+        margin-top: auto;
+        padding-top: 12px !important;
+        border-top: 1px solid var(--line) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
+      }
+      .sidebar-foot .btn { width: 100% !important; height: 38px !important; font-size: 0.82rem !important; }
+      .main-area { margin-right: 0 !important; width: 100% !important; }
+      .app-layout { flex-direction: column !important; }
+
+      .mobile-menu-btn {
+        display: grid; place-items: center;
+        width: 40px; height: 40px; border-radius: 12px;
+        border: 1px solid var(--gold-border); background: #FFFFFF;
+        color: var(--espresso); font-size: 1.15rem; cursor: pointer;
+        box-shadow: var(--shadow-sm); flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell { padding: 14px 14px 96px !important; }
+      .topbar { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; margin-bottom: 14px !important; padding-bottom: 0 !important; border-bottom: none !important; }
+      .brand-title .today-line { margin-right: 50px; font-size: 0.78rem; }
+      .topbar-controls { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; width: 100% !important; }
+      .search-pill, .search-pill:focus-within { grid-column: 1 / -1 !important; width: 100% !important; height: 44px !important; }
+      .topbar-controls .capacity-pill { height: 38px !important; justify-content: center; }
+      .topbar-controls #printAllBtn { height: 38px !important; width: 100%; }
+      .topbar-controls #fillFromBookingSelect { grid-column: 1 / -1 !important; width: 100% !important; min-width: 0 !important; }
+      .topbar-controls #newContractBtn { grid-column: 1 / -1 !important; width: 100% !important; }
+
+      .overview-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+      .metrics-strip { grid-template-columns: repeat(3, 1fr) !important; padding: 12px 8px !important; }
+      .metric-cell { border-left: 1px solid var(--line) !important; }
+      .metric-cell:last-child { border-left: none !important; }
+
+      .month-explorer { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
+      .month-select, .month-year-input { width: 100% !important; min-width: 0 !important; text-align: right !important; }
+      .month-summary-badge { width: 100% !important; }
+
+      .toolbar-row { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
+      #resultsMeta { text-align: center; font-size: 0.78rem; }
+
+      .m-card-head { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
+      .m-date-line { flex-direction: column !important; align-items: flex-start !important; gap: 2px !important; }
+      .m-card-foot { flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
+      .m-card-foot .cell-actions { justify-content: space-between !important; width: 100%; }
+      .m-card-foot .cell-actions .btn { flex: 1; }
+    }
+
   </style>
 </head>
 <body>
@@ -945,6 +1050,7 @@ body.sidebar-collapsed .icon-btn {
   </div>
 
   <!-- Main App Layout with Light Ivory Sidebar -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
   <div class="app-layout">
     <aside class="sidebar" aria-label="القائمة الجانبية">
       <button type="button" class="sidebar-toggle-btn" id="toggleSidebarBtn" title="طي / فتح القائمة الجانبية">
@@ -979,7 +1085,7 @@ body.sidebar-collapsed .icon-btn {
         <section class="page-section active" id="pageBookings">
           <header class="topbar">
             <div class="brand-title">
-              <h1>سجل حجوزات الأعراس</h1>
+              <div class="mobile-title-row"><button type="button" class="mobile-menu-btn" id="mobileDrawerOpenBtn" aria-label="فتح القائمة الجانبية">☰</button><h1>سجل حجوزات الأعراس</h1></div>
               <div class="today-line" id="todayLine">—</div>
             </div>
             <div class="topbar-controls">
@@ -1098,7 +1204,7 @@ body.sidebar-collapsed .icon-btn {
         <section class="page-section" id="pageContracts">
           <header class="topbar">
             <div class="brand-title">
-              <h1>عقود اتفاقية الضيافة</h1>
+              <div class="mobile-title-row"><button type="button" class="mobile-menu-btn" id="mobileDrawerOpenBtnContracts" aria-label="فتح القائمة الجانبية">☰</button><h1>عقود اتفاقية الضيافة</h1></div>
               <div class="today-line">إدارة العقود، الحساب المالي التلقائي، وطباعة نموذج A4 الرسمي</div>
             </div>
             <div class="topbar-controls">
@@ -2430,6 +2536,17 @@ body.sidebar-collapsed .icon-btn {
         updateCrowdWarnings();
         updateDailyReminder();
       };
+
+
+      function setMobileDrawer(open) {
+        document.body.classList.toggle('mobile-drawer-open', Boolean(open));
+        if ($('mobileNavBackdrop')) $('mobileNavBackdrop').classList.toggle('open', Boolean(open));
+      }
+      if ($('mobileDrawerOpenBtn')) $('mobileDrawerOpenBtn').addEventListener('click', () => setMobileDrawer(true));
+      if ($('mobileDrawerOpenBtnContracts')) $('mobileDrawerOpenBtnContracts').addEventListener('click', () => setMobileDrawer(true));
+      if ($('mobileNavBackdrop')) $('mobileNavBackdrop').addEventListener('click', () => setMobileDrawer(false));
+      $('navBookingsBtn').addEventListener('click', () => setMobileDrawer(false));
+      $('navContractsBtn').addEventListener('click', () => setMobileDrawer(false));
 
       initHeaderAndHijri();
       resetContractForm();
