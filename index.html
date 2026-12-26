@@ -803,6 +803,122 @@ body.sidebar-collapsed .icon-btn {
     }
     .daily-reminder-banner.visible { display: flex; }
 
+  
+    /* Native App-Like Mobile Polish (<= 820px) */
+    @media (max-width: 820px) {
+      .sidebar-toggle-btn { display: none !important; }
+      .sidebar {
+        position: sticky; top: 0; left: 0; right: 0; bottom: auto; width: 100%;
+        flex-direction: column; align-items: stretch; justify-content: flex-start;
+        padding: 10px 14px 12px; gap: 10px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(14px);
+        border-left: none; border-bottom: 1px solid var(--gold-border);
+        box-shadow: 0 6px 20px rgba(30, 27, 24, 0.06);
+      }
+      .sidebar-top-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      }
+      .sidebar-brand { padding: 0; border: none; }
+      .sidebar-brand .brand-kicker { display: none; }
+      .sidebar-brand h2 { font-size: 1.05rem; letter-spacing: -0.01em; }
+      .sidebar-foot {
+        flex-direction: row; border: none; padding: 0; gap: 6px; width: auto;
+      }
+      .sidebar-foot .btn { height: 30px; padding: 0 10px; font-size: 0.74rem; border-radius: 999px; }
+      .sidebar-nav {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%;
+        background: var(--field-bg); padding: 4px; border-radius: 14px; border: 1px solid var(--line);
+      }
+      #navContractsBtn { order: -1; }
+      .nav-btn {
+        justify-content: center; padding: 8px 10px; font-size: 0.82rem;
+        border-radius: 10px; border: none; box-shadow: none !important;
+      }
+      .nav-btn.active { background: #FFFFFF; color: var(--espresso); border: 1px solid var(--gold-border); }
+      .main-area { margin-right: 0; }
+      .app-layout { flex-direction: column; }
+    }
+
+    @media (max-width: 768px) {
+      .shell { padding: 12px 12px 96px; }
+      .topbar { gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+      .brand-title h1 { font-size: 1.28rem; }
+      .topbar-controls { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+      .search-pill, .search-pill:focus-within {
+        width: 100%; flex: 1 1 100%; height: 42px; border-radius: 14px;
+        border: 1px solid var(--line-strong);
+      }
+      .topbar-controls .capacity-pill { flex: 1 1 auto; justify-content: center; height: 36px; border-radius: 12px; }
+      .topbar-controls #printAllBtn { height: 36px; border-radius: 12px; padding: 0 14px; }
+      .btn-desktop-add { display: none; }
+
+      .overview-grid { gap: 10px; margin-bottom: 12px; }
+      .spotlight-card { padding: 15px 16px; border-radius: 18px; }
+      .spotlight-title { font-size: 1.08rem; }
+      .metrics-strip {
+        padding: 12px 10px; border-radius: 18px; gap: 0;
+        border: 1px solid var(--line-strong);
+      }
+      .metric-cell { padding: 2px 6px; text-align: center; }
+      .metric-label { font-size: 0.72rem; white-space: nowrap; }
+      .metric-num { font-size: 1.45rem; }
+      .metric-sub { font-size: 0.68rem; white-space: nowrap; }
+
+      .daily-reminder-banner,
+      .crowd-banner {
+        border-radius: 14px; padding: 9px 12px; gap: 8px; margin-bottom: 10px;
+      }
+      .crowd-banner-actions { width: 100%; justify-content: space-between; }
+
+      .month-explorer {
+        display: grid; grid-template-columns: auto 1fr 78px; gap: 8px;
+        padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line-strong);
+      }
+      .month-select { min-width: 0; width: 100%; border-radius: 10px; }
+      .month-year-input { width: 100%; border-radius: 10px; }
+      .month-summary-badge {
+        grid-column: 1 / -1; margin-right: 0; text-align: center; border-radius: 10px;
+      }
+
+      .toolbar-row { gap: 8px; margin-bottom: 10px; }
+      .filter-tabs {
+        flex-wrap: nowrap !important; overflow-x: auto; width: 100%;
+        padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .filter-tabs::-webkit-scrollbar { display: none; }
+
+      .table-scroll { display: none; }
+      .mobile-cards { display: grid; gap: 10px; padding: 0; background: transparent; }
+      .m-card {
+        border-radius: 16px; padding: 14px;
+        border: 1px solid var(--line-strong); border-bottom: 2.5px solid var(--gold-border);
+        box-shadow: 0 6px 18px rgba(30, 27, 24, 0.04);
+        transition: transform 140ms ease, box-shadow 140ms ease;
+      }
+      .m-card:active { transform: scale(0.985); }
+      .m-card-head { padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px solid var(--line); }
+      .m-date-strip { border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; margin-bottom: 9px; }
+      .m-card-foot { padding-top: 9px; margin-top: 0; border-top: 1px solid var(--line); }
+
+      .sheet-panel { background: transparent; border: none; box-shadow: none; }
+      .mobile-fab {
+        position: fixed; bottom: 14px; left: 12px; right: 12px; height: 52px;
+        padding: 5px 8px 5px 18px; border-radius: 18px;
+        border: 1px solid rgba(229, 214, 184, 0.45);
+        background: linear-gradient(135deg, #25211D 0%, #171412 100%);
+        color: #FFFDF8; box-shadow: 0 14px 32px rgba(23, 20, 18, 0.28);
+        display: flex; align-items: center; justify-content: space-between;
+        font-weight: 700; font-size: 0.9rem; cursor: pointer; z-index: 60;
+        transition: transform 150ms ease;
+      }
+      .mobile-fab:active { transform: scale(0.98); }
+      .mobile-fab .fab-dot {
+        width: 40px; height: 40px; border-radius: 13px;
+        background: var(--gold); color: #FFFFFF; display: grid; place-items: center; font-size: 1.2rem;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -834,10 +950,15 @@ body.sidebar-collapsed .icon-btn {
       <button type="button" class="sidebar-toggle-btn" id="toggleSidebarBtn" title="طي / فتح القائمة الجانبية">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
       </button>
-      <div class="sidebar-brand">
-        <div class="sidebar-brand-text">
-          <div class="brand-kicker">إدارة المناسبات</div>
-          <h2>سجل الحجوزات</h2>
+      <div class="sidebar-top-row">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-text">
+            <div class="brand-kicker">إدارة المناسبات</div>
+            <h2>سجل الحجوزات</h2>
+          </div>
+        <div class="sidebar-foot">
+          <button type="button" class="btn btn-outline btn-sm" id="openAccountBtn" title="كلمة المرور"><span class="btn-label">كلمة المرور</span></button>
+          <button type="button" class="btn btn-outline btn-sm" id="fbLogoutBtn" title="خروج" style="color:var(--danger); border-color:rgba(200,40,41,0.28);"><span class="btn-label">خروج</span></button>
         </div>
       </div>
       <nav class="sidebar-nav">
@@ -850,10 +971,6 @@ body.sidebar-collapsed .icon-btn {
           <span>العقود</span>
         </button>
       </nav>
-      <div class="sidebar-foot">
-        <button type="button" class="btn btn-outline btn-sm" id="openAccountBtn" title="كلمة المرور"><span class="btn-label">كلمة المرور</span></button>
-        <button type="button" class="btn btn-outline btn-sm" id="fbLogoutBtn" title="خروج" style="color:var(--danger); border-color:rgba(200,40,41,0.28);"><span class="btn-label">خروج</span></button>
-      </div>
     </aside>
 
     <div class="main-area">
