@@ -745,6 +745,7 @@
       }
       .greg-simple-row select.soft-input {
         text-align: right;
+        direction: rtl;
       }
 
   </style>
@@ -975,7 +976,7 @@
                     <input type="hidden" id="cGregDate" />
                     <div class="greg-simple-row">
                       <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="cGregDay" dir="ltr" placeholder="يوم" />
-                      <select class="soft-input" id="cGregMonth" lang="en" dir="ltr"></select>
+                      <select class="soft-input" id="cGregMonth" dir="rtl"></select>
                       <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="cGregYear" dir="ltr" placeholder="سنة" />
                     </div>
                   </div>
@@ -988,7 +989,7 @@
                     <label>التاريخ الهجري (مرتبط تلقائياً)</label>
                     <div style="display:grid; grid-template-columns:64px 1fr 82px; gap:6px;">
                       <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="cHijriDay" dir="ltr" placeholder="DD" style="padding:9px 6px; text-align:center;" />
-                      <select class="soft-input" id="cHijriMonth" lang="en" dir="ltr" style="padding:9px 6px;"></select>
+                      <select class="soft-input" id="cHijriMonth" dir="rtl" style="padding:9px 6px;"></select>
                       <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="cHijriYear" dir="ltr" placeholder="YYYY" style="padding:9px 6px; text-align:center;" />
                     </div>
                   </div>
@@ -1096,7 +1097,7 @@
             <input type="hidden" id="gregorianDate" />
             <div class="greg-simple-row">
               <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="gregDay" dir="ltr" placeholder="يوم" />
-              <select class="soft-input" id="gregMonth" lang="en" dir="ltr"></select>
+              <select class="soft-input" id="gregMonth" dir="rtl"></select>
               <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="gregYear" dir="ltr" placeholder="سنة" />
             </div>
           </div>
@@ -1108,7 +1109,7 @@
         </div>
         <div class="hijri-row">
           <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="hijriDay" dir="ltr" placeholder="DD" />
-          <select class="soft-input" id="hijriMonth" lang="en" dir="ltr"></select>
+          <select class="soft-input" id="hijriMonth" dir="rtl"></select>
           <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="hijriYear" dir="ltr" placeholder="YYYY" />
         </div>
         <div class="date-summary" id="dateSummary">—</div>
