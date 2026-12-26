@@ -256,7 +256,7 @@
     .crowd-banner-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .crowd-date-item { display: inline-flex; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.55); padding: 1px 8px; border-radius: 999px; white-space: nowrap; margin: 2px 3px; }
 
-    .hijri-val { direction: rtl; unicode-bidi: isolate; white-space: nowrap; display: inline-block; }
+    .hijri-val { direction: ltr; unicode-bidi: isolate; white-space: nowrap; display: inline-block; font-variant-numeric: tabular-nums lining-nums; }
 
     .month-explorer {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--surface);
@@ -552,7 +552,7 @@
     @page contractPage { size: A4 portrait; margin: 8mm; }
     @media print {
       body:not(.printing-contract) .sidebar,
-      body:not(.printing-contract) .shell,
+      body:not(.printing-contract) .app-layout, body:not(.printing-contract) .shell,
       body:not(.printing-contract) .mobile-fab,
       body:not(.printing-contract) .drawer-backdrop,
       body:not(.printing-contract) .drawer,
@@ -699,7 +699,7 @@
               <option value="07">7 - يوليو</option><option value="08">8 - أغسطس</option><option value="09">9 - سبتمبر</option>
               <option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option>
             </select>
-            <input type="number" class="month-year-input" id="monthFilterYear" min="2000" max="2100" placeholder="السنة" />
+            <input type="number" class="month-year-input" id="monthFilterYear" lang="en" dir="ltr" min="2000" max="2100" placeholder="السنة" />
             <button type="button" class="btn btn-outline btn-sm" id="clearMonthBtn" style="display:none;">الكل</button>
             <div class="month-summary-badge" id="monthSummaryBadge">اختر شهراً أو ابحث مثل 12-2026</div>
           </div>
@@ -809,7 +809,7 @@
                 <div class="date-sync-bar">
                   <div class="field" style="margin:0;">
                     <label>التاريخ الميلادي</label>
-                    <input type="date" class="soft-input" id="cGregDate" />
+                    <input type="date" lang="en" dir="ltr" class="soft-input" id="cGregDate" />
                   </div>
                   <div class="field" style="margin:0;">
                     <label>اليوم</label>
@@ -819,9 +819,9 @@
                   <div class="field" style="margin:0;">
                     <label>التاريخ الهجري (مرتبط تلقائياً)</label>
                     <div style="display:grid; grid-template-columns:64px 1fr 82px; gap:6px;">
-                      <input type="number" class="soft-input" id="cHijriDay" min="1" max="30" placeholder="يوم" style="padding:9px 6px; text-align:center;" />
-                      <select class="soft-input" id="cHijriMonth" style="padding:9px 6px;"></select>
-                      <input type="number" class="soft-input" id="cHijriYear" min="1357" max="1550" placeholder="سنة" style="padding:9px 6px; text-align:center;" />
+                      <input type="number" class="soft-input" id="cHijriDay" lang="en" dir="ltr" min="1" max="30" placeholder="يوم" style="padding:9px 6px; text-align:center;" />
+                      <select class="soft-input" id="cHijriMonth" lang="en" dir="ltr" style="padding:9px 6px;"></select>
+                      <input type="number" class="soft-input" id="cHijriYear" lang="en" dir="ltr" min="1357" max="1550" placeholder="سنة" style="padding:9px 6px; text-align:center;" />
                     </div>
                   </div>
                   <div class="field" style="margin:0;">
@@ -923,7 +923,7 @@
       </div>
       <div class="date-panel">
         <div class="date-top">
-          <div><label for="gregorianDate">التاريخ الميلادي <span class="req">*</span></label><input type="date" class="soft-input" id="gregorianDate" required /></div>
+          <div><label for="gregorianDate">التاريخ الميلادي <span class="req">*</span></label><input type="date" lang="en" dir="ltr" class="soft-input" id="gregorianDate" required /></div>
           <div><label>اليوم</label><div class="day-pill" id="weekdayPill">—</div></div>
         </div>
         <div class="hijri-mode-toggle">
@@ -931,9 +931,9 @@
           <button type="button" class="hijri-mode-btn" id="hijriModeNameBtn">اسم الشهر</button>
         </div>
         <div class="hijri-row">
-          <input type="number" class="soft-input" id="hijriDay" min="1" max="30" placeholder="اليوم" />
-          <select class="soft-input" id="hijriMonth"></select>
-          <input type="number" class="soft-input" id="hijriYear" min="1357" max="1550" placeholder="السنة" />
+          <input type="number" class="soft-input" id="hijriDay" lang="en" dir="ltr" min="1" max="30" placeholder="اليوم" />
+          <select class="soft-input" id="hijriMonth" lang="en" dir="ltr"></select>
+          <input type="number" class="soft-input" id="hijriYear" lang="en" dir="ltr" min="1357" max="1550" placeholder="السنة" />
         </div>
         <div class="date-summary" id="dateSummary">—</div>
         <div class="date-error" id="dateError"></div>
@@ -1756,11 +1756,39 @@
         const cols = PRINT_COLUMNS.filter(c => c.visible);
         $('printTable').style.fontSize = $('printFontSize').value;
         $('sheetCountMeta').textContent = `إجمالي السجلات: ${studioRows.length}`;
-        $('printThead').innerHTML = `<tr>${cols.map(c => `<th style="width:${c.w};">${c.label}</th>`).join('')}</tr>`;
-        $('printTbody').innerHTML = studioRows.map(row => `<tr>${cols.map(c => `<td contenteditable="true">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}</tr>`).join('');
+        $('printThead').innerHTML = `<tr>${cols.map(c => `<th style="width:${c.w};">${c.label}</th>`).join('')}<th class="no-print" style="width:96px;text-align:center;">تظليل</th></tr>`;
+        $('printTbody').innerHTML = studioRows.map((row, rIdx) => {
+          const bg = row._bg && row._bg !== '#FFFFFF' ? ` class="row-tinted" style="background:${row._bg};"` : '';
+          return `<tr${bg}>${cols.map(c => `<td contenteditable="true" data-key="${c.key}">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}<td class="no-print"><div class="row-paint-controls" data-row-idx="${rIdx}" style="display:flex;align-items:center;gap:4px;justify-content:center;"><input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${/^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF'}" style="width:22px;height:18px;border:1px solid #ccc;border-radius:4px;cursor:pointer;" /><button type="button" class="row-dot" data-paint="#E0F2FE" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#E0F2FE;cursor:pointer;"></button><button type="button" class="row-dot" data-paint="#FCE7F3" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#FCE7F3;cursor:pointer;"></button><button type="button" class="row-dot" data-paint="#FDECEC" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#FDECEC;cursor:pointer;"></button><button type="button" class="row-clear-btn" data-paint="" style="width:16px;height:16px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;">✕</button></div></td></tr>`;
+        }).join('');
       }
       $('printAllBtn').addEventListener('click', () => openPrintStudio(getFilteredBookings()));
       $('printSelectedBtn').addEventListener('click', () => openPrintStudio(getFilteredBookings().filter(b => selectedIds.has(b.id))));
+      
+      $('printTbody').addEventListener('click', e => {
+        const d = e.target.closest('[data-paint]'); if (!d) return;
+        const wrap = d.closest('[data-row-idx]'); if (!wrap) return;
+        const r = Number(wrap.dataset.rowIdx);
+        if (studioRows[r]) { studioRows[r]._bg = d.dataset.paint; renderStudioTable(); }
+      });
+      $('printTbody').addEventListener('input', e => {
+        const pk = e.target.closest('[data-paint-picker]'); if (!pk) return;
+        const r = Number(pk.dataset.paintPicker);
+        if (studioRows[r]) { studioRows[r]._bg = pk.value; const tr = pk.closest('tr'); if (tr) tr.style.background = pk.value; }
+      });
+
+      
+      document.querySelectorAll('.color-swatch').forEach(sw => sw.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+        sw.classList.add('active');
+        const c = sw.dataset.accent || '#8D6A2B';
+        $('printSheet').style.setProperty('--sheet-accent', c);
+        if ($('customAccentColor')) $('customAccentColor').value = c;
+      }));
+      if ($('customAccentColor')) $('customAccentColor').addEventListener('input', e => {
+        $('printSheet').style.setProperty('--sheet-accent', e.target.value);
+      });
+
       $('doPrintBtn').addEventListener('click', () => {
         if (typeof syncStudioDomToRows === 'function') syncStudioDomToRows();
         document.body.classList.remove('printing-contract');
