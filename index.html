@@ -48,12 +48,12 @@
       --grad-ink: #2C4A8A;
       --grad-border: #C7D4EE;
 
-      --crowd-mild-bg: #FDECEC;
-      --crowd-mild-border: #F2BABA;
-      --crowd-mild-ink: #A33636;
-      --crowd-high-bg: #F9CACA;
-      --crowd-high-border: #DC2626;
-      --crowd-high-ink: #8A1111;
+      --crowd-mild-bg: #FDF2F2;
+      --crowd-mild-border: #F3CACA;
+      --crowd-mild-ink: #9B2C2C;
+      --crowd-high-bg: #FADADA;
+      --crowd-high-border: #E07A7A;
+      --crowd-high-ink: #8A1F1F;
 
       --shadow-sm: 0 8px 24px rgba(30, 27, 24, 0.045);
       --shadow-lg: 0 22px 48px rgba(30, 27, 24, 0.14);
@@ -270,9 +270,10 @@
     .metric-sub { font-size: 0.74rem; color: var(--ink-subtle); margin-top: 2px; }
 
     .crowd-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 12px 16px; margin-bottom: 14px; border-radius: var(--r-lg); font-size: 0.84rem; font-weight: 600;
+      display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 7px 12px; margin-bottom: 10px; border-radius: 12px; font-size: 0.77rem; font-weight: 600;
     }
+    .crowd-banner .crowd-date-item { padding: 1px 6px; font-size: 0.74rem; margin: 1px 2px; }
     .crowd-banner.visible { display: flex; }
     .crowd-banner.mild { background: var(--crowd-mild-bg); border: 1px solid var(--crowd-mild-border); color: var(--crowd-mild-ink); }
     .crowd-banner.high { background: var(--crowd-high-bg); border: 1.5px solid var(--crowd-high-border); color: var(--crowd-high-ink); }
@@ -775,6 +776,33 @@ body.sidebar-collapsed .icon-btn {
   height: 24px;
 }
 
+  
+    @media (max-width: 768px) {
+      .sidebar-nav { flex-direction: column !important; align-items: stretch !important; width: 100%; gap: 4px; }
+      #navContractsBtn { order: -1; }
+      .sidebar { flex-wrap: wrap !important; }
+      .mobile-cards { gap: 10px; padding: 6px 0; }
+      .m-card {
+        border-radius: 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--line-strong);
+        border-bottom: 2px solid var(--gold-border);
+        box-shadow: none;
+      }
+      .m-card-head { padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+      .m-date-strip { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+      .m-card-foot { padding-top: 8px; margin-top: 0; border-top: 1px solid var(--line); }
+    }
+
+  
+    .daily-reminder-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 14px; margin-bottom: 10px; border-radius: 12px;
+      background: #FBF6EC; border: 1px solid #E5D6B8; color: #7C4A21;
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .daily-reminder-banner.visible { display: flex; }
+
   </style>
 </head>
 <body>
@@ -873,6 +901,10 @@ body.sidebar-collapsed .icon-btn {
             </div>
           </section>
 
+          <div class="daily-reminder-banner" id="dailyReminderBanner" role="status" style="display:none;">
+            <div id="dailyReminderText" style="flex:1;"></div>
+            <button type="button" class="close-circle" id="dismissDailyReminderBtn" style="width:28px;height:28px;background:rgba(255,255,255,0.9);">✕</button>
+          </div>
           <div class="crowd-banner" id="crowdBanner" role="alert">
             <div id="crowdBannerText" style="flex:1;"></div>
             <div class="crowd-banner-actions">
@@ -2114,14 +2146,13 @@ body.sidebar-collapsed .icon-btn {
         });
 
         const crowded = Array.from(byDate.entries())
-          .filter(([, arr]) => arr.length >= 2)
+          .filter(([, arr]) => arr.length >= 3)
           .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 
         const banner = $('crowdBanner');
         const textEl = $('crowdBannerText');
         const filterBtn = $('filterCrowdedBtn');
 
-        // Clear old row crowd classes first
         document.querySelectorAll('#tableBody tr').forEach(tr => tr.classList.remove('crowd-mild', 'crowd-high'));
 
         if (!crowded.length) {
@@ -2133,9 +2164,8 @@ body.sidebar-collapsed .icon-btn {
         }
 
         const levelMap = new Map();
-        crowded.forEach(([iso, arr]) => levelMap.set(iso, arr.length >= 3 ? 'high' : 'mild'));
+        crowded.forEach(([iso, arr]) => levelMap.set(iso, arr.length >= 5 ? 'high' : 'mild'));
 
-        // Apply row highlighting to matching rows in tableBody
         const filtered = getFilteredBookings();
         const trs = Array.from($('tableBody')?.querySelectorAll('tr') || []);
         filtered.forEach((b, idx) => {
@@ -2153,19 +2183,19 @@ body.sidebar-collapsed .icon-btn {
           return;
         }
 
-        const hasHigh = crowded.some(([, arr]) => arr.length >= 3);
+        const hasFivePlus = crowded.some(([, arr]) => arr.length >= 5);
         banner.classList.remove('mild', 'high');
-        banner.classList.add('visible', hasHigh ? 'high' : 'mild');
+        banner.classList.add('visible', hasFivePlus ? 'high' : 'mild');
 
-        const itemsHtml = crowded.slice(0, 5).map(([iso, arr]) => {
-          const h = formatHijriNumeric(toHijriParts(iso));
-          return `<span class="crowd-date-item">${escapeHtml(getWeekday(iso))} <span dir="ltr">${escapeHtml(iso)}</span> (${escapeHtml(h)}) — <strong>${arr.length} حجوزات</strong></span>`;
-        }).join('');
+        const summaryItems = crowded.slice(0, 3).map(([iso, arr]) =>
+          `<span class="crowd-date-item"><span dir="ltr">${escapeHtml(iso)}</span> (${arr.length})</span>`
+        ).join('');
+        const extra = crowded.length > 3 ? ` +${crowded.length - 3}` : '';
+        textEl.innerHTML = `تنبيه حجوزات في نفس اليوم: ${summaryItems}${extra}`;
 
-        textEl.innerHTML = `${hasHigh ? 'تنبيه ازدحام شديد:' : 'تنبيه تداخل مواعيد:'} ${itemsHtml}`;
         if (filterBtn) {
           filterBtn.style.display = 'inline-flex';
-          filterBtn.textContent = crowdedFilterDate === mostCrowdedDate ? 'إظهار الكل' : `عرض اليوم المزدحم (${mostCrowdedDate})`;
+          filterBtn.textContent = `عرض (${mostCrowdedDate})`;
         }
       }
 
@@ -2225,6 +2255,64 @@ body.sidebar-collapsed .icon-btn {
           showToast('تعذر تحديث الحالة: ' + err.message, true);
         }
       });
+
+
+      let dailyReminderDismissedThisSession = false;
+
+      function updateDailyReminder() {
+        const banner = $('dailyReminderBanner');
+        const textEl = $('dailyReminderText');
+        const crowdBanner = $('crowdBanner');
+        if (!banner || !textEl) return;
+
+        const today = getTodayIso();
+        const todayBookings = bookings.filter(b =>
+          !isBookingArchived(b) &&
+          b.bookingStatus !== 'ملغي' &&
+          b.gregorianDate === today
+        );
+
+        const hasCrowdPressure = Boolean(crowdBanner && crowdBanner.classList.contains('visible'));
+
+        if (!todayBookings.length || dailyReminderDismissedThisSession || hasCrowdPressure) {
+          banner.classList.remove('visible');
+          banner.style.display = 'none';
+          return;
+        }
+
+        const storageKey = `wb_daily_reminder_shown_${today}`;
+        const alreadyShownToday = localStorage.getItem(storageKey) === '1';
+
+        const names = todayBookings.slice(0, 3).map(b => escapeHtml(getEventTitleText(b))).join('، ');
+        const extra = todayBookings.length > 3 ? ` +${todayBookings.length - 3}` : '';
+        textEl.innerHTML = `تذكير اليوم (${escapeHtml(today)}): لديك ${todayBookings.length} حجز — ${names}${extra}`;
+
+        banner.classList.add('visible');
+        banner.style.display = 'flex';
+
+        if (!alreadyShownToday) {
+          localStorage.setItem(storageKey, '1');
+          showToast(`تذكير اليوم: يوجد ${todayBookings.length} حجز نشط.`);
+        }
+      }
+
+      if ($('dismissDailyReminderBtn')) {
+        $('dismissDailyReminderBtn').addEventListener('click', () => {
+          dailyReminderDismissedThisSession = true;
+          const banner = $('dailyReminderBanner');
+          if (banner) {
+            banner.classList.remove('visible');
+            banner.style.display = 'none';
+          }
+        });
+      }
+
+      const prevRenderWithCrowd = renderBookings;
+      renderBookings = function() {
+        prevRenderWithCrowd();
+        updateCrowdWarnings();
+        updateDailyReminder();
+      };
 
       initHeaderAndHijri();
       resetContractForm();
