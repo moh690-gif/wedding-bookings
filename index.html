@@ -1585,6 +1585,25 @@ body.sidebar-collapsed .icon-btn {
       .finance-grid label { white-space: normal; }
     }
 
+  
+    /* ============================================================
+       الملخص المالي — الصيغة النهائية: خمس خانات متساوية في صف واحد
+       ============================================================ */
+    .finance-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px; padding: 14px; align-items: start;
+    }
+    .finance-grid .field, .finance-grid .field:last-child { grid-column: auto; margin: 0; min-width: 0; }
+    .finance-grid .soft-input, .finance-result-box { height: 46px; min-height: 46px; max-height: 46px; }
+    @container (max-width: 760px) {
+      .finance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .finance-grid .field:last-child { grid-column: span 2; }
+    }
+    @container (max-width: 500px) {
+      .finance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .finance-grid .field:last-child { grid-column: span 2; }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
