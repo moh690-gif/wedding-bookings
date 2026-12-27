@@ -1539,6 +1539,52 @@ body.sidebar-collapsed .icon-btn {
       .pay-method-chips, .pay-quick { flex-wrap: wrap; }
     }
 
+  
+    /* ============================================================
+       ترتيب الملخص المالي: صف واحد متناسق
+       ============================================================ */
+    .finance-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px; padding: 14px; align-items: start;
+    }
+    .finance-grid .field { margin: 0; min-width: 0; }
+    .finance-grid label { text-align: center; font-size: 0.78rem; margin-bottom: 6px; white-space: nowrap; }
+    .finance-grid .soft-input {
+      height: 46px; text-align: center; font-size: 1rem; font-weight: 700;
+      color: var(--espresso); background: #FFFFFF; border: 1.5px solid var(--gold-border);
+      font-variant-numeric: tabular-nums lining-nums;
+      -moz-appearance: textfield; appearance: textfield;
+    }
+    .finance-grid .soft-input::-webkit-outer-spin-button,
+    .finance-grid .soft-input::-webkit-inner-spin-button,
+    .pay-amount-wrap .soft-input::-webkit-outer-spin-button,
+    .pay-amount-wrap .soft-input::-webkit-inner-spin-button {
+      -webkit-appearance: none; margin: 0;
+    }
+    .pay-amount-wrap .soft-input { -moz-appearance: textfield; appearance: textfield; }
+    .finance-grid #cPaid[readonly] { background: var(--field-bg) !important; color: var(--ink-muted); }
+    .finance-result-box {
+      height: 46px; padding: 0 8px; justify-content: center; align-items: center;
+      border: 1.5px solid var(--gold-border); border-radius: var(--r-md); background: #FFFFFF;
+    }
+    .finance-result-box .val { width: 100%; text-align: center; font-size: 1.12rem; line-height: 1; }
+    .finance-result-box.net { background: var(--espresso); border-color: var(--espresso); }
+    .finance-result-box.net .val { color: #FFFDF8; }
+    .finance-result-box.rem { background: var(--danger-bg); border-color: #F2BABA; }
+    .finance-result-box.rem .val { color: var(--danger); }
+    .finance-result-box.rem.done { background: var(--success-bg); border-color: rgba(29, 110, 85, 0.35); }
+    .finance-result-box.rem.done .val { color: var(--success); }
+
+    @container (max-width: 760px) {
+      .finance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .finance-grid .field:last-child { grid-column: span 2; }
+    }
+    @container (max-width: 500px) {
+      .finance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .finance-grid .field:last-child { grid-column: span 2; }
+      .finance-grid label { white-space: normal; }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -1841,9 +1887,9 @@ body.sidebar-collapsed .icon-btn {
                 <div class="finance-grid">
                   <div class="field" style="margin:0;"><label>المبلغ المتفق عليه</label><input type="number" min="0" step="any" class="soft-input" id="cAgreed" value="0" style="background:#fff;" /></div>
                   <div class="field" style="margin:0;"><label>خصم مباشر (ريال)</label><input type="number" min="0" step="any" class="soft-input" id="cDiscount" value="0" style="background:#fff;" /></div>
-                  <div class="field" style="margin:0;"><label>الإجمالي الصافي</label><div class="finance-result-box"><span class="val" id="cNetDisplay">0</span></div></div>
+                  <div class="field" style="margin:0;"><label>الإجمالي الصافي</label><div class="finance-result-box net"><span class="val" id="cNetDisplay">0</span></div></div>
                   <div class="field" style="margin:0;"><label>الواصل (المدفوع)</label><input type="number" min="0" step="any" class="soft-input" id="cPaid" value="0" style="background:#fff;" /></div>
-                  <div class="field" style="margin:0;"><label>المبلغ المتبقي</label><div class="finance-result-box rem"><span class="val" id="cRemainingDisplay">0</span></div></div>
+                  <div class="field" style="margin:0;"><label>المبلغ المتبقي</label><div class="finance-result-box rem" id="cRemainingBox"><span class="val" id="cRemainingDisplay">0</span></div></div>
                 </div>
                 <div class="finance-alert" id="cFinanceAlert"></div>
                 <div class="field">
@@ -2811,6 +2857,7 @@ body.sidebar-collapsed .icon-btn {
         }
 
         $('cNetDisplay').textContent = fmtMoney(net);
+        if ($('cRemainingBox')) $('cRemainingBox').classList.toggle('done', net > 0 && remaining <= 0);
         $('cRemainingDisplay').textContent = fmtMoney(remaining);
         updatePaymentsSummary({ net, paid, remaining });
         return { agreed, discount, paid, net, remaining };
