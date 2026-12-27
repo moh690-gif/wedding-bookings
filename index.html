@@ -520,33 +520,32 @@
 
     /* Date Sync Bar - Clean 2-Row Layout */
     .date-sync-bar {
-      display: grid !important;
-      grid-template-columns: 1fr 180px !important;
-      gap: 12px 14px !important;
-      align-items: end !important;
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 12px 14px;
+      align-items: end;
       background: var(--field-bg);
       border: 1px solid var(--line-strong);
       border-radius: var(--r-md);
-      padding: 12px 14px !important;
+      padding: 12px 14px;
       margin-bottom: 14px;
     }
-    .date-sync-bar > .field { min-width: 0 !important; margin: 0 !important; }
+    .date-sync-bar > .field { min-width: 0; margin: 0; }
     .greg-simple-row,
     .hijri-sync-row {
-      display: grid !important;
-      grid-template-columns: 64px 1fr 82px !important;
-      gap: 8px !important;
-      width: 100% !important;
+      display: grid;
+      grid-template-columns: 64px 1fr 82px;
+      gap: 8px;
+      width: 100%;
     }
     .greg-simple-row .soft-input,
     .hijri-sync-row .soft-input {
-      width: 100% !important; min-width: 0 !important;
-      padding: 9px 8px !important; font-size: 0.85rem !important; background: #FFFFFF !important;
+      width: 100%; min-width: 0;
+      padding: 9px 8px; font-size: 0.85rem; background: #FFFFFF;
     }
-    #cWeekdayPill, #cHijriDate { width: 100% !important; min-width: 0 !important; }
-    #cHijriDate { direction: ltr !important; text-align: center !important; font-size: 0.84rem !important; }
-
-    /* Finance Grid & Boxes */
+    #cWeekdayPill, #cHijriDate { width: 100%; min-width: 0; }
+    #cHijriDate { direction: ltr; text-align: center; font-size: 0.84rem; }
+/* Finance Grid & Boxes */
     .finance-grid {
       display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
       align-items: end; background: var(--field-bg); border: 1px solid var(--line);
@@ -725,10 +724,10 @@
         color: #fff; display: grid; place-items: center; font-size: 1.1rem; line-height: 1;
       }
       .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      .date-sync-bar { grid-template-columns: 1fr !important; }
+      .date-sync-bar { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .date-sync-bar { grid-template-columns: 1fr !important; }
+      .date-sync-bar { grid-template-columns: 1fr; }
       .metrics-strip { grid-template-columns: 1fr; }
       .metric-cell { border-left: none; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
       .metric-cell:last-child { border-bottom: none; padding-bottom: 0; }
@@ -753,49 +752,7 @@
       body.printing-contract .studio-backdrop { display: none !important; }
     }
 
-  
-/* إصلاح تداخل شريط التواريخ في صفحة العقود فقط */
-.date-sync-bar {
-  display: grid !important;
-  grid-template-columns: 1fr 180px !important;
-  gap: 12px 14px !important;
-  align-items: end !important;
-}
-.date-sync-bar > .field {
-  min-width: 0 !important;
-  margin: 0 !important;
-}
-.greg-simple-row,
-.hijri-sync-row {
-  display: grid !important;
-  grid-template-columns: 64px 1fr 82px !important;
-  gap: 8px !important;
-  width: 100% !important;
-}
-.greg-simple-row .soft-input,
-.hijri-sync-row .soft-input {
-  width: 100% !important;
-  min-width: 0 !important;
-  padding: 9px 8px !important;
-  font-size: 0.85rem !important;
-  background: #FFFFFF !important;
-}
-#cWeekdayPill,
-#cHijriDate {
-  width: 100% !important;
-  min-width: 0 !important;
-}
-#cHijriDate {
-  direction: ltr !important;
-  text-align: center !important;
-  font-size: 0.84rem !important;
-}
-@media (max-width: 640px) {
-  .date-sync-bar {
-    grid-template-columns: 1fr !important;
-  }
-}
-</style>
+  </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
