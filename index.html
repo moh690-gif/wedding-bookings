@@ -1065,6 +1065,7 @@ body.sidebar-collapsed .icon-btn {
       body.sidebar-collapsed .sidebar-logo-wrap img { max-height: 34px; }
 
   </style>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -1138,6 +1139,7 @@ body.sidebar-collapsed .icon-btn {
                 <span id="capacityText">متصل</span>
               </button>
               <button type="button" class="btn btn-outline" id="printAllBtn">تجهيز للطباعة</button>
+              <button type="button" class="btn btn-outline" id="exportExcelBtn">تصدير Excel</button>
               <button type="button" class="btn btn-espresso btn-desktop-add admin-only" id="openNewBtn">+ حجز جديد</button>
             </div>
           </header>
@@ -1216,6 +1218,7 @@ body.sidebar-collapsed .icon-btn {
             <div class="selection-info" id="selectionCountText">تم تحديد 0 حجز</div>
             <div class="selection-actions">
               <button type="button" class="btn btn-gold btn-sm" id="printSelectedBtn">طباعة المحدد</button>
+              <button type="button" class="btn btn-outline btn-sm" id="exportSelectedExcelBtn">تصدير المحدد Excel</button>
               <button type="button" class="btn btn-outline btn-sm" id="clearSelectionBtn">إلغاء التحديد</button>
             </div>
           </div>
@@ -2649,6 +2652,62 @@ body.sidebar-collapsed .icon-btn {
         });
         $('fbLogoutBtn').addEventListener('click', () => window.fb.signOut(window.fb.auth));
       }
+      
+      function exportBookingsToExcel(list, fileLabel = 'سجل_الحجوزات') {
+        if (!list || !list.length) {
+          showToast('لا توجد حجوزات لتصديرها.', true);
+          return;
+        }
+        if (typeof XLSX === 'undefined') {
+          showToast('تعذر تحميل مكتبة Excel، تأكد من اتصال الإنترنت.', true);
+          return;
+        }
+
+        const rows = list.map((b, i) => ({
+          '#': i + 1,
+          'النوع': getEventTypeBadgeLabel(b),
+          'اسم العميل': b.clientName || '',
+          'الجوال': b.clientPhone || '',
+          'الصالة / القاعة': b.hallName || '',
+          'العريس': b.groomName || '',
+          'العروس': b.brideName || '',
+          'اليوم': b.weekday || '',
+          'الميلادي': b.gregorianDate || '',
+          'الهجري': getNumericHijriForBooking(b),
+          'البكج': b.packageType || '',
+          'الملاحظات': b.notes || '',
+          'الحالة': b.bookingStatus || (isBookingArchived(b) ? 'منتهي' : 'نشط')
+        }));
+
+        const ws = XLSX.utils.json_to_sheet(rows);
+        ws['!views'] = [{ rightToLeft: true }];
+        ws['!cols'] = [
+          { wch: 5 },  { wch: 14 }, { wch: 24 }, { wch: 15 }, { wch: 20 },
+          { wch: 14 }, { wch: 14 }, { wch: 10 }, { wch: 13 }, { wch: 15 },
+          { wch: 12 }, { wch: 28 }, { wch: 14 }
+        ];
+
+        const wb = XLSX.utils.book_new();
+        wb.Workbook = { Views: [{ RTL: true }] };
+        XLSX.utils.book_append_sheet(wb, ws, 'الحجوزات');
+
+        const fileName = `${fileLabel}_${getTodayIso()}.xlsx`;
+        XLSX.writeFile(wb, fileName);
+        showToast(`تم تصدير ${list.length} حجز إلى ملف Excel.`);
+      }
+
+      if ($('exportExcelBtn')) {
+        $('exportExcelBtn').addEventListener('click', () => {
+          exportBookingsToExcel(getFilteredBookings(), 'سجل_الحجوزات');
+        });
+      }
+      if ($('exportSelectedExcelBtn')) {
+        $('exportSelectedExcelBtn').addEventListener('click', () => {
+          const selected = getFilteredBookings().filter(b => selectedIds.has(b.id));
+          exportBookingsToExcel(selected, 'الحجوزات_المحددة');
+        });
+      }
+
       if (window.fb) attachFirebaseAuth(); else window.addEventListener('fb-ready', attachFirebaseAuth, { once: true });
     })();
   </script>
