@@ -1490,6 +1490,55 @@ body.sidebar-collapsed .icon-btn {
       .summary-stat .val { font-size: 1.2rem; }
     }
 
+  
+    /* ============================================================
+       محاذاة الملخص المالي + تصغير نموذج الدفعة
+       ============================================================ */
+    .finance-grid { align-items: start; gap: 12px; padding: 16px; }
+    .finance-grid .field { margin: 0; min-width: 0; }
+    .finance-grid .soft-input { height: 44px; background: #FFFFFF; border: 1.5px solid var(--gold-border); }
+    .finance-result-box {
+      height: 44px; padding: 0 13px; flex-direction: row; align-items: center;
+      border: 1.5px solid var(--gold-border); border-radius: var(--r-md);
+    }
+    .finance-result-box .val { font-size: 1.18rem; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+    @container (max-width: 900px) {
+      .finance-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .finance-grid .field:last-child { grid-column: span 2; }
+    }
+    @container (max-width: 540px) {
+      .finance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .finance-grid .field:last-child { grid-column: span 2; }
+    }
+
+    /* موعد السداد وحده بعد حذف الضريبة: صف مدمج */
+    .pay-extra-grid { grid-template-columns: minmax(0, 1fr); margin: 12px 0 0; }
+    .pay-extra-grid .field { margin: 0; }
+    .pay-extra-grid .pay-date-row { max-width: 440px; }
+    .pay-extra-grid .pay-date-row .soft-input { height: 40px; }
+
+    /* نموذج إضافة الدفعة أصغر وأرتب */
+    .pay-form { margin-top: 12px; padding: 14px 16px; border-radius: var(--r-lg); }
+    .pay-form-head { padding-bottom: 8px; margin-bottom: 12px; }
+    .pay-form-title { font-size: 0.95rem; }
+    .pay-form-grid2 { gap: 12px 14px; }
+    .pay-form-grid2 label { font-size: 0.78rem; margin-bottom: 5px; }
+    .pay-form-grid2 .soft-input, .pay-date-row .soft-input { height: 40px; font-size: 0.88rem; }
+    .pay-amount-wrap .soft-input { font-size: 1rem; }
+    .pay-method-chips { min-height: 40px; flex-wrap: nowrap; }
+    .pay-method-chips .pay-chip-btn { padding: 8px 14px; font-size: 0.8rem; white-space: nowrap; }
+    .pay-quick { flex-wrap: nowrap; gap: 5px; }
+    .pay-quick .pay-chip-btn { padding: 4px 11px; font-size: 0.72rem; white-space: nowrap; }
+    .pay-date-tools { margin-top: 6px; }
+    .pay-mini-btn { padding: 3px 11px; font-size: 0.72rem; }
+    .pay-preview { margin-top: 12px; padding: 8px 12px; font-size: 0.8rem; }
+    .pay-opening-note { margin-top: 12px; padding: 8px 12px; }
+    .pay-form-actions { margin-top: 12px; }
+    .pay-form-actions .btn { height: 38px; padding: 0 22px; font-size: 0.84rem; }
+    @container (max-width: 700px) {
+      .pay-method-chips, .pay-quick { flex-wrap: wrap; }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -1792,9 +1841,9 @@ body.sidebar-collapsed .icon-btn {
                 <div class="finance-grid">
                   <div class="field" style="margin:0;"><label>المبلغ المتفق عليه</label><input type="number" min="0" step="any" class="soft-input" id="cAgreed" value="0" style="background:#fff;" /></div>
                   <div class="field" style="margin:0;"><label>خصم مباشر (ريال)</label><input type="number" min="0" step="any" class="soft-input" id="cDiscount" value="0" style="background:#fff;" /></div>
-                  <div class="finance-result-box"><span class="lbl">الإجمالي الصافي</span><span class="val" id="cNetDisplay">0</span></div>
+                  <div class="field" style="margin:0;"><label>الإجمالي الصافي</label><div class="finance-result-box"><span class="val" id="cNetDisplay">0</span></div></div>
                   <div class="field" style="margin:0;"><label>الواصل (المدفوع)</label><input type="number" min="0" step="any" class="soft-input" id="cPaid" value="0" style="background:#fff;" /></div>
-                  <div class="finance-result-box rem"><span class="lbl">المبلغ المتبقي</span><span class="val" id="cRemainingDisplay">0</span></div>
+                  <div class="field" style="margin:0;"><label>المبلغ المتبقي</label><div class="finance-result-box rem"><span class="val" id="cRemainingDisplay">0</span></div></div>
                 </div>
                 <div class="finance-alert" id="cFinanceAlert"></div>
                 <div class="field">
@@ -1842,11 +1891,6 @@ body.sidebar-collapsed .icon-btn {
                         <span class="pay-field-hint" id="cDueStatus" style="margin:0;">حدّد موعداً لمتابعة تأخر سداد الباقي.</span>
                       </div>
                     </div>
-                    <div class="field">
-                      <label>ضريبة القيمة المضافة</label>
-                      <label class="vat-check"><input type="checkbox" id="cVatIncluded" /> المبلغ الصافي شامل الضريبة 15%</label>
-                      <div class="pay-field-hint" id="cVatBreakdown">فعّلها لإظهار تفصيل الضريبة في العقد وكشف الحساب.</div>
-                    </div>
                   </div>
 
                   <div class="pay-form" id="cPaymentsQuickForm">
@@ -1861,7 +1905,7 @@ body.sidebar-collapsed .icon-btn {
                           <input type="number" min="0" step="any" inputmode="decimal" class="soft-input num-en-input" id="pAmount" placeholder="0" />
                           <span class="unit">ريال</span>
                         </div>
-                        <div class="pay-quick" style="margin-top:8px;">
+                        <div class="pay-quick" style="margin-top:6px;">
                           <span class="pay-quick-lbl">سريع:</span>
                           <button type="button" class="pay-chip-btn" data-pay-quick="deposit30">عربون 30%</button>
                           <button type="button" class="pay-chip-btn" data-pay-quick="half">نصف المتبقي</button>
@@ -1877,7 +1921,6 @@ body.sidebar-collapsed .icon-btn {
                           <button type="button" class="pay-chip-btn" data-p-method="شبكة / مدى">شبكة / مدى</button>
                           <button type="button" class="pay-chip-btn" data-p-method="أخرى">أخرى</button>
                         </div>
-                        <div class="pay-field-hint">اختر الطريقة بضغطة واحدة.</div>
                       </div>
                       <div class="field">
                         <label>تاريخ الدفعة</label>
@@ -1889,13 +1932,11 @@ body.sidebar-collapsed .icon-btn {
                         <div class="pay-date-tools">
                           <button type="button" class="pay-mini-btn" id="pTodayBtn">اليوم</button>
                           <button type="button" class="pay-mini-btn" id="pYesterdayBtn">أمس</button>
-                          <span class="pay-field-hint" style="margin:0;">نفس خانات التاريخ الميلادي بالأعلى.</span>
                         </div>
                       </div>
                       <div class="field">
                         <label for="pTime">وقت الدفعة (اختياري)</label>
                         <input type="time" class="soft-input num-en-input pay-time-input" id="pTime" dir="ltr" />
-                        <div class="pay-field-hint">يُعبّأ بالوقت الحالي، وتقدر تعدّله أو تمسحه.</div>
                       </div>
                       <div class="field full">
                         <label for="pNote">مرجع / ملاحظة</label>
@@ -2814,16 +2855,6 @@ body.sidebar-collapsed .icon-btn {
           const no = $('cContractNo')?.value.trim();
           noDisplay.textContent = no ? `رقم العقد: ${no}` : 'رقم العقد يُنشأ تلقائياً عند أول حفظ.';
         }
-        const vatBox = $('cVatBreakdown');
-        if (vatBox) {
-          if ($('cVatIncluded')?.checked && net > 0) {
-            const before = net / 1.15, vat = net - before;
-            const f2 = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            vatBox.textContent = `قبل الضريبة ${f2(before)} ريال • الضريبة 15% = ${f2(vat)} ريال • الشامل ${fmtMoney(net)} ريال.`;
-          } else {
-            vatBox.textContent = 'فعّلها لإظهار تفصيل الضريبة في العقد وكشف الحساب.';
-          }
-        }
         const dueBox = $('cDueStatus');
         if (dueBox) {
           const due = $('cDueDate')?.value || '';
@@ -2962,7 +2993,6 @@ body.sidebar-collapsed .icon-btn {
         if ($('cPaymentsQuickForm')) $('cPaymentsQuickForm').classList.remove('open');
         if ($('cContractNo')) $('cContractNo').value = '';
         setDateFields('cDue', ''); if ($('cDueDate')) $('cDueDate').value = '';
-        if ($('cVatIncluded')) $('cVatIncluded').checked = false;
         renderContractItems();
         renderPaymentsTable();
         calcContractFinance();
@@ -2992,7 +3022,6 @@ body.sidebar-collapsed .icon-btn {
         if ($('cContractNo')) $('cContractNo').value = c.contractNo || '';
         if ($('cDueDate')) $('cDueDate').value = c.dueDate || '';
         setDateFields('cDue', c.dueDate || '');
-        if ($('cVatIncluded')) $('cVatIncluded').checked = Boolean(c.vatIncluded);
         $('cNotes').value = c.notes || '';
         if (c.gregorianDate) {
           $('cGregDate').value = c.gregorianDate;
@@ -3124,7 +3153,7 @@ body.sidebar-collapsed .icon-btn {
             <tr><th>اسم العميل</th><td>${escapeHtml($('cClientName').value)}</td><th>القبيلة</th><td>${escapeHtml($('cTribe').value || '—')}</td><th>أسماء العرسان</th><td>${escapeHtml($('cCoupleNames').value || '—')}</td></tr>
             <tr><th>الجوال 1</th><td dir="ltr">${escapeHtml($('cPhone1').value || '—')}</td><th>الجوال 2</th><td dir="ltr">${escapeHtml($('cPhone2').value || '—')}</td><th>اليوم</th><td>${escapeHtml($('cWeekday').value || '—')}</td></tr>
             <tr><th>الصالة</th><td>${escapeHtml($('cHallName').value)}</td><th>البكج</th><td>${escapeHtml($('cPackageName').value)}</td><th>تفاصيل الدفع</th><td>${escapeHtml($('cPaymentNote').value || '—')}</td></tr>
-            <tr><th>رقم العقد</th><td>${escapeHtml($('cContractNo').value || 'يُنشأ عند الحفظ')}</td><th>موعد سداد المتبقي</th><td>${escapeHtml($('cDueDate').value || '—')}</td><th>الضريبة</th><td>${$('cVatIncluded')?.checked ? 'الصافي شامل ضريبة القيمة المضافة 15%' : '—'}</td></tr>
+            <tr><th>رقم العقد</th><td>${escapeHtml($('cContractNo').value || 'يُنشأ عند الحفظ')}</td><th>موعد سداد المتبقي</th><td colspan="3">${escapeHtml($('cDueDate').value || '—')}</td></tr>
           </table>
           <table class="cp-grid">
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
@@ -3153,7 +3182,6 @@ body.sidebar-collapsed .icon-btn {
             coupleNames: cObj.coupleNames || '', phone1: cObj.phone1 || '', hallName: cObj.hallName || '',
             packageName: cObj.packageName || '', gregDate: cObj.gregorianDate || '', hijriDate: cObj.hijriDate || '',
             weekday: cObj.weekday || '', paymentNote: cObj.paymentNote || '', dueDate: cObj.dueDate || '',
-            vatIncluded: Boolean(cObj.vatIncluded),
             payments: Array.isArray(cObj.payments) ? cObj.payments : [],
             ...getContractNetAndRem(cObj)
           };
@@ -3165,15 +3193,8 @@ body.sidebar-collapsed .icon-btn {
           packageName: $('cPackageName').value.trim(), gregDate: $('cGregDate').value,
           hijriDate: $('cHijriDate').value.trim(), weekday: $('cWeekday').value.trim(),
           paymentNote: $('cPaymentNote').value.trim(), dueDate: $('cDueDate').value || '',
-          vatIncluded: Boolean($('cVatIncluded')?.checked),
           payments: currentContractPayments, ...calcContractFinance()
         };
-      }
-      function vatLinesHtml(data) {
-        if (!data.vatIncluded || data.net <= 0) return '';
-        const before = data.net / 1.15, vat = data.net - before;
-        const f2 = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        return `<tr><th>قبل الضريبة</th><td style="text-align:center;">${f2(before)} ريال</td><th>ضريبة القيمة المضافة 15%</th><td style="text-align:center;">${f2(vat)} ريال</td><th>الشامل للضريبة</th><td style="text-align:center;font-weight:700;">${fmtMoney(data.net)} ريال</td></tr>`;
       }
       function buildStatementBodyHtml(data) {
         let cumulative = 0;
@@ -3203,7 +3224,6 @@ body.sidebar-collapsed .icon-btn {
           <table class="cp-grid">
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
             <tr><td style="text-align:center;font-weight:700;">${fmtMoney(data.agreed)} ريال</td><td style="text-align:center;font-weight:700;">${fmtMoney(data.discount)} ريال</td><td style="text-align:center;font-weight:700;">${fmtMoney(data.net)} ريال</td><td style="text-align:center;font-weight:700;color:#1D6E55;">${fmtMoney(data.paid)} ريال</td><td style="text-align:center;font-weight:700;color:#B91C1C;">${fmtMoney(data.remaining)} ريال</td></tr>
-            ${vatLinesHtml(data)}
           </table>
           <table class="cp-grid">
             <thead><tr><th style="width:40px;text-align:center;">#</th><th>المبلغ</th><th>طريقة الدفع</th><th>التاريخ والوقت</th><th>ملاحظات / مرجع</th><th>المتبقي بعدها</th></tr></thead>
@@ -3290,11 +3310,6 @@ body.sidebar-collapsed .icon-btn {
           ['المبلغ المتفق عليه', data.agreed], ['خصم مباشر', data.discount],
           ['الإجمالي الصافي', data.net], ['الواصل', data.paid], ['المبلغ المتبقي', data.remaining],
         ];
-        if (data.vatIncluded && data.net > 0) {
-          const before = data.net / 1.15;
-          rows.push(['قبل الضريبة', Math.round(before * 100) / 100],
-                    ['ضريبة القيمة المضافة 15%', Math.round((data.net - before) * 100) / 100]);
-        }
         rows.push([], ['#', 'المبلغ', 'طريقة الدفع', 'التاريخ والوقت', 'ملاحظات / مرجع', 'المتبقي بعدها']);
         data.payments.forEach((pay, i) => {
           cumulative += Number(pay.amount || 0);
@@ -3499,7 +3514,6 @@ body.sidebar-collapsed .icon-btn {
       if ($('cDueClearBtn')) $('cDueClearBtn').addEventListener('click', () => {
         setDateFields('cDue', ''); $('cDueDate').value = ''; calcContractFinance();
       });
-      if ($('cVatIncluded')) $('cVatIncluded').addEventListener('change', calcContractFinance);
       if ($('openAddPaymentBtn')) $('openAddPaymentBtn').addEventListener('click', () => openPaymentForm(-1));
       if ($('cancelAddPaymentBtn')) $('cancelAddPaymentBtn').addEventListener('click', closePaymentForm);
       if ($('confirmAddPaymentBtn')) $('confirmAddPaymentBtn').addEventListener('click', confirmPayment);
@@ -3607,7 +3621,7 @@ body.sidebar-collapsed .icon-btn {
             hallName, packageName, weekday: $('cWeekday').value.trim(),
             gregorianDate: $('cGregDate').value, hijriDate: $('cHijriDate').value.trim(),
             agreedAmount, discountAmount, paidAmount, payments: currentContractPayments,
-            contractNo, dueDate: dueDate || '', vatIncluded: Boolean($('cVatIncluded')?.checked),
+            contractNo, dueDate: dueDate || '',
             archived: autoArchive,
             paymentNote: $('cPaymentNote').value.trim(), notes: $('cNotes').value.trim(),
             items: currentContractItems, updatedAt: Date.now()
