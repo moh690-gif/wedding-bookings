@@ -1188,6 +1188,16 @@ body.sidebar-collapsed .icon-btn {
               <option value="10">10 - أكتوبر</option><option value="11">11 - نوفمبر</option><option value="12">12 - ديسمبر</option>
             </select>
             <input type="text" inputmode="numeric" maxlength="4" class="month-year-input num-en-input" id="monthFilterYear" dir="ltr" placeholder="السنة" />
+            <span style="width:1px; height:22px; background:var(--line-strong); margin:0 2px;" aria-hidden="true"></span>
+            <span class="month-explorer-label">هجري:</span>
+            <select class="month-select" id="hijriFilterMonth">
+              <option value="">كل الشهور الهجرية</option>
+              <option value="01">1 - محرم</option><option value="02">2 - صفر</option><option value="03">3 - ربيع الأول</option>
+              <option value="04">4 - ربيع الآخر</option><option value="05">5 - جمادى الأولى</option><option value="06">6 - جمادى الآخرة</option>
+              <option value="07">7 - رجب</option><option value="08">8 - شعبان</option><option value="09">9 - رمضان</option>
+              <option value="10">10 - شوال</option><option value="11">11 - ذو القعدة</option><option value="12">12 - ذو الحجة</option>
+            </select>
+            <input type="text" inputmode="numeric" maxlength="4" class="month-year-input num-en-input" id="hijriFilterYear" dir="ltr" placeholder="السنة" />
             <button type="button" class="btn btn-outline btn-sm" id="clearMonthBtn" style="display:none;">الكل</button>
             <div class="month-summary-badge" id="monthSummaryBadge">اختر شهراً أو ابحث مثل 12-2026</div>
           </div>
@@ -1808,12 +1818,18 @@ body.sidebar-collapsed .icon-btn {
       function getNumericHijriForBooking(b) { const p = toHijriParts(b.gregorianDate); return p ? formatHijriNumeric(p) : (b.hijriDate || '—'); }
 
       function getFilteredBookings() {
-        const today = getTodayIso(), mp = today.slice(0, 7), q = $('searchInput').value.trim().toLowerCase(), fm = $('monthFilterMonth').value, fy = $('monthFilterYear').value.trim();
-        const searching = Boolean(q || fm || fy);
+        const today = getTodayIso(), mp = today.slice(0, 7), q = $('searchInput').value.trim().toLowerCase(), fm = $('monthFilterMonth').value, fy = $('monthFilterYear').value.trim(), hfm = $('hijriFilterMonth')?.value || '', hfy = ($('hijriFilterYear')?.value || '').trim();
+        const searching = Boolean(q || fm || fy || hfm || hfy);
         return bookings.filter(b => {
           const ev = b.eventType || 'رجالي', arch = isBookingArchived(b), st = b.bookingStatus || (arch ? 'منتهي' : 'نشط');
           const [by, bm] = (b.gregorianDate || '').split('-');
           if (fm && bm !== fm) return false; if (fy && by !== fy) return false;
+          if (hfm || hfy) {
+            const hp = toHijriParts(b.gregorianDate);
+            if (!hp) return false;
+            if (hfm && String(hp.month).padStart(2, '0') !== hfm) return false;
+            if (hfy && String(hp.year) !== hfy) return false;
+          }
           if (activeFilter === 'postponed') return st === 'تأجل';
           if (activeFilter === 'cancelled') return st === 'ملغي';
           if (activeFilter === 'archive') return arch && st !== 'تأجل' && st !== 'ملغي';
@@ -1852,6 +1868,15 @@ body.sidebar-collapsed .icon-btn {
 
         const list = getFilteredBookings();
         $('resultsMeta').textContent = `عرض ${list.length} من ${bookings.length} حجز`;
+        const _hasMonthFilter = Boolean($('monthFilterMonth').value || $('monthFilterYear').value.trim() || ($('hijriFilterMonth')?.value || '') || ($('hijriFilterYear')?.value || '').trim());
+        if ($('clearMonthBtn')) $('clearMonthBtn').style.display = _hasMonthFilter ? 'inline-flex' : 'none';
+        if ($('monthSummaryBadge')) {
+          if (_hasMonthFilter) {
+            $('monthSummaryBadge').textContent = `عدد الحجوزات في الفلتر: ${list.length}`;
+          } else {
+            $('monthSummaryBadge').textContent = 'اختر شهراً أو ابحث مثل 12-2026';
+          }
+        }
         $('selectionBar').classList.toggle('visible', selectedIds.size > 0);
         $('selectionCountText').textContent = `تم تحديد ${selectedIds.size} حجز`;
         const isAdmin = currentUserRole === 'admin';
@@ -2131,7 +2156,14 @@ body.sidebar-collapsed .icon-btn {
       $('searchInput').addEventListener('input', renderBookings);
       $('monthFilterMonth').addEventListener('change', renderBookings);
       $('monthFilterYear').addEventListener('input', renderBookings);
-      $('clearMonthBtn').addEventListener('click', () => { $('monthFilterMonth').value = ''; $('monthFilterYear').value = ''; renderBookings(); });
+      if ($('hijriFilterMonth')) $('hijriFilterMonth').addEventListener('change', renderBookings);
+      if ($('hijriFilterYear')) $('hijriFilterYear').addEventListener('input', renderBookings);
+      $('clearMonthBtn').addEventListener('click', () => {
+        $('monthFilterMonth').value = ''; $('monthFilterYear').value = '';
+        if ($('hijriFilterMonth')) $('hijriFilterMonth').value = '';
+        if ($('hijriFilterYear')) $('hijriFilterYear').value = '';
+        renderBookings();
+      });
       $('jumpArchiveCell').addEventListener('click', () => { activeFilter = 'archive'; renderBookings(); });
 
       $('bookingForm').addEventListener('submit', async e => {
