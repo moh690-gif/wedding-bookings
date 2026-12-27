@@ -1433,6 +1433,63 @@ body.sidebar-collapsed .icon-btn {
       .contract-editor-body .grid-3, .contract-editor-body .grid-4 { grid-template-columns: minmax(0, 1fr); }
     }
 
+  
+    /* ============================================================
+       إصلاح وضوح خانات نموذج الدفعة + شريط ملخص العقود
+       ============================================================ */
+    /* كل خانات محرر العقد مثل الخانات اللي فوق: خلفية عاجية وحد ذهبي واضح */
+    .contract-editor-body .soft-input {
+      background: var(--field-bg);
+      border: 1.5px solid var(--gold-border);
+    }
+    .contract-editor-body .soft-input:focus {
+      background: #FFFFFF; border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(169, 131, 61, 0.16);
+    }
+    .contract-editor-body .date-sync-bar .soft-input { background: #FFFFFF; }
+    .contract-editor-body .date-sync-bar .soft-input:focus { background: #FFFFFF; }
+    .pay-date-row .soft-input, .pay-form-grid2 .soft-input, .pay-form-grid .soft-input {
+      background: var(--field-bg); border: 1.5px solid var(--gold-border);
+    }
+    .pay-amount-wrap .soft-input { border: 1.5px solid var(--gold); background: #FFFDF8; }
+    .vat-check { background: var(--field-bg); border: 1.5px solid var(--gold-border); }
+    .vat-check:hover { border-color: var(--gold); }
+    .pay-quick-row { gap: 6px; }
+    .pay-quick-row .pay-quick-btn { padding: 5px 12px; font-size: 0.74rem; }
+
+    /* شريط ملخص العقود: لوحة واحدة غامقة بالذهبي بدل البطاقات البيضاء */
+    .contracts-summary-band {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px; margin-bottom: 16px; padding: 18px 20px;
+      border-radius: var(--r-xl); color: #FFFDF8;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(196, 158, 86, 0.30) 0%, transparent 46%),
+        linear-gradient(135deg, #2A2520 0%, #1B1815 100%);
+      border: 1px solid rgba(212, 185, 134, 0.28);
+      box-shadow: 0 16px 34px rgba(30, 27, 24, 0.16);
+    }
+    .summary-stat { min-width: 0; padding: 2px 14px; border-inline-start: 1px solid rgba(212, 185, 134, 0.22); }
+    .summary-stat:first-child { border-inline-start: none; padding-inline-start: 0; }
+    .summary-stat .lbl { display: block; font-size: 0.74rem; font-weight: 700; color: #D8BC7E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .summary-stat .val { display: block; font-size: 1.42rem; font-weight: 700; line-height: 1.4; color: #FFFDF8; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+    .summary-stat .val .unit { font-size: 0.72rem; font-weight: 600; color: rgba(255, 253, 248, 0.55); }
+    .summary-stat .sub { display: block; font-size: 0.72rem; font-weight: 600; color: rgba(255, 253, 248, 0.58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .summary-stat.paid .val { color: #8FD8BE; }
+    .summary-stat.remaining .val { color: #F2A49B; }
+    .summary-stat.overdue.has-overdue { background: rgba(185, 28, 28, 0.20); border-radius: 12px; }
+    .summary-stat.overdue.has-overdue .val { color: #FFB4A8; }
+    .summary-stat.overdue.has-overdue .lbl { color: #FFC9C0; }
+
+    @media (max-width: 1250px) {
+      .contracts-summary-band { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+      .summary-stat { border-inline-start: none; padding: 2px 6px; }
+      .summary-stat:first-child { padding-inline-start: 6px; }
+    }
+    @media (max-width: 640px) {
+      .contracts-summary-band { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }
+      .summary-stat .val { font-size: 1.2rem; }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -1637,12 +1694,12 @@ body.sidebar-collapsed .icon-btn {
             </div>
           </header>
 
-          <div class="contracts-kpis">
-            <div class="contracts-kpi"><span class="lbl">العقود النشطة</span><span class="val" id="kpiActiveCount">0</span><span class="sub">عقد قيد المتابعة</span></div>
-            <div class="contracts-kpi"><span class="lbl">قيمة العقود النشطة (الصافي)</span><span class="val"><span id="kpiNet">0</span> <span class="unit">ريال</span></span><span class="sub">بعد الخصومات</span></div>
-            <div class="contracts-kpi paid"><span class="lbl">إجمالي الواصل</span><span class="val"><span id="kpiPaid">0</span> <span class="unit">ريال</span></span><span class="sub" id="kpiPaidPct">نسبة التحصيل 0%</span></div>
-            <div class="contracts-kpi remaining"><span class="lbl">إجمالي المتبقي</span><span class="val"><span id="kpiRemaining">0</span> <span class="unit">ريال</span></span><span class="sub">مبالغ لم تُحصّل بعد</span></div>
-            <div class="contracts-kpi overdue" id="kpiOverdueBox"><span class="lbl">متأخرة عن موعد السداد</span><span class="val" id="kpiOverdue">0</span><span class="sub">عقد تجاوز موعد سداد باقيه</span></div>
+          <div class="contracts-summary-band">
+            <div class="summary-stat"><span class="lbl">العقود النشطة</span><span class="val" id="kpiActiveCount">0</span><span class="sub">عقد قيد المتابعة</span></div>
+            <div class="summary-stat"><span class="lbl">قيمة العقود (الصافي)</span><span class="val"><span id="kpiNet">0</span> <span class="unit">ريال</span></span><span class="sub">بعد الخصومات</span></div>
+            <div class="summary-stat paid"><span class="lbl">إجمالي الواصل</span><span class="val"><span id="kpiPaid">0</span> <span class="unit">ريال</span></span><span class="sub" id="kpiPaidPct">نسبة التحصيل 0%</span></div>
+            <div class="summary-stat remaining"><span class="lbl">إجمالي المتبقي</span><span class="val"><span id="kpiRemaining">0</span> <span class="unit">ريال</span></span><span class="sub">مبالغ لم تُحصّل بعد</span></div>
+            <div class="summary-stat overdue" id="kpiOverdueBox"><span class="lbl">متأخرة عن موعد السداد</span><span class="val" id="kpiOverdue">0</span><span class="sub">عقد تجاوز موعد سداد باقيه</span></div>
           </div>
 
           <div class="contract-layout">
