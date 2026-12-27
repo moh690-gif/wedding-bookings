@@ -1133,6 +1133,80 @@ body.sidebar-collapsed .icon-btn {
       .cp-stamp-box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; }
       .cp-stamp-img { width: 124px; height: 124px; object-fit: contain; opacity: 0.92; margin-bottom: 4px; pointer-events: none; }
 
+  
+    /* ============================================================
+       إصلاح تداخل حقول التواريخ في نموذج العقد
+       السبب: كانت أعمدة شريط التواريخ وحقول الشهر لها حدود دنيا
+       ثابتة (min-width) أكبر من عرض بطاقة المحرر، فتفيض الحقول
+       فوق الحقول المجاورة لها (اليوم فوق سنة 2026، وسنة الهجري
+       فوق صيغة الطباعة). الحل: أعمدة قابلة للانكماش minmax(0, …)
+       + تحويل الشريط إلى عمودين ثم عمود واحد حسب عرض البطاقة نفسها
+       (Container Query) وليس عرض الشاشة، لأن القائمة الجانبية وقائمة
+       العقود تستهلكان جزءاً كبيراً من العرض.
+       ============================================================ */
+    .contract-editor-card { container-type: inline-size; }
+
+    .date-sync-bar {
+      grid-template-columns: minmax(0, 1.35fr) 86px minmax(0, 1.35fr) minmax(0, 0.85fr) !important;
+    }
+    .date-sync-bar > .field { min-width: 0; }
+    .date-sync-bar label { white-space: normal; }
+    .date-sync-bar .soft-input { min-width: 0; width: 100%; }
+    .date-sync-bar .day-pill {
+      width: 100%; min-width: 0; padding: 0 8px; white-space: nowrap;
+    }
+    #cHijriDate { text-align: center; }
+
+    /* صف اليوم / الشهر / السنة (ميلادي وهجري): الشهر وحده يتمدد وينكمش */
+    .greg-simple-row,
+    .hijri-simple-row {
+      display: grid !important;
+      grid-template-columns: 54px minmax(0, 1fr) 70px !important;
+      gap: 6px !important;
+    }
+    .greg-simple-row .soft-input,
+    .hijri-simple-row .soft-input {
+      min-width: 0;
+      padding: 9px 6px !important;
+      text-align: center;
+    }
+    .greg-simple-row select.soft-input,
+    .hijri-simple-row select.soft-input {
+      min-width: 0 !important;
+      text-align: right;
+      font-size: 0.82rem !important;
+    }
+
+    /* نفس الإصلاح لصف الهجري في نافذة الحجز */
+    .hijri-row { grid-template-columns: 64px minmax(0, 1fr) 82px; }
+    .hijri-row .soft-input { min-width: 0; }
+
+    /* بطاقة محرر ضيقة: صفّان بدل أربعة أعمدة مضغوطة
+       (الميلادي + اليوم) ثم (الهجري + صيغة الطباعة) */
+    @container (max-width: 850px) {
+      .date-sync-bar {
+        grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr) !important;
+      }
+    }
+
+    /* بطاقة ضيقة جداً / جوال: عمود واحد */
+    @container (max-width: 500px) {
+      .date-sync-bar { grid-template-columns: minmax(0, 1fr) !important; }
+      .date-sync-bar .day-pill { width: fit-content; min-width: 96px; }
+    }
+
+    /* متصفحات قديمة لا تدعم Container Queries */
+    @supports not (container-type: inline-size) {
+      @media (max-width: 1400px) {
+        .date-sync-bar {
+          grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.85fr) !important;
+        }
+      }
+      @media (max-width: 640px) {
+        .date-sync-bar { grid-template-columns: minmax(0, 1fr) !important; }
+      }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -1397,10 +1471,10 @@ body.sidebar-collapsed .icon-btn {
                   </div>
                   <div class="field" style="margin:0;">
                     <label>التاريخ الهجري (مرتبط تلقائياً)</label>
-                    <div style="display:grid; grid-template-columns:64px 1fr 82px; gap:6px;">
-                      <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="cHijriDay" dir="ltr" placeholder="DD" style="padding:9px 6px; text-align:center;" />
-                      <select class="soft-input" id="cHijriMonth" dir="rtl" style="padding:9px 6px;"></select>
-                      <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="cHijriYear" dir="ltr" placeholder="YYYY" style="padding:9px 6px; text-align:center;" />
+                    <div class="hijri-simple-row">
+                      <input type="text" inputmode="numeric" maxlength="2" class="soft-input num-en-input" id="cHijriDay" dir="ltr" placeholder="DD" />
+                      <select class="soft-input" id="cHijriMonth" dir="rtl"></select>
+                      <input type="text" inputmode="numeric" maxlength="4" class="soft-input num-en-input" id="cHijriYear" dir="ltr" placeholder="YYYY" />
                     </div>
                   </div>
                   <div class="field" style="margin:0;">
