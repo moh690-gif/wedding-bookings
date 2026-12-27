@@ -1604,8 +1604,53 @@ body.sidebar-collapsed .icon-btn {
       .finance-grid .field:last-child { grid-column: span 2; }
     }
 
+  
+    /* ============================================================
+       قوائم الطباعة والتصدير + الشعار والختم في آخر الطباعة
+       ============================================================ */
+    .menu-wrap { position: relative; }
+    .menu-btn .menu-caret { font-size: 0.7rem; color: var(--gold-dark); }
+    .menu-dropdown {
+      display: none; position: absolute; top: calc(100% + 7px); inset-inline-end: 0; z-index: 60;
+      min-width: 248px; padding: 6px; background: #FFFFFF;
+      border: 1px solid var(--gold-border); border-radius: 14px;
+      box-shadow: 0 20px 44px rgba(30, 27, 24, 0.18);
+    }
+    .menu-dropdown.open { display: block; animation: menuIn 0.14s ease; }
+    @keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .menu-item {
+      display: block; width: 100%; text-align: right; border: none; background: transparent;
+      font-family: inherit; font-size: 0.86rem; font-weight: 700; color: var(--espresso);
+      padding: 9px 12px; border-radius: 9px; cursor: pointer; line-height: 1.45;
+    }
+    .menu-item span { display: block; font-size: 0.72rem; font-weight: 600; color: var(--ink-muted); }
+    .menu-item:hover:not(:disabled) { background: var(--gold-soft); }
+    .menu-item:disabled { opacity: 0.6; cursor: wait; }
+
+    /* آخر العقد وكشف الحساب: توقيع العميل + الشعار + الختم */
+    .cp-end {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 18px;
+      margin-top: 26px; padding-top: 14px; border-top: 2px solid #A9833D;
+      font-size: 12px; font-weight: 700; color: #111;
+    }
+    .cp-end-sign { width: 30%; text-align: center; }
+    .cp-sign-line { border-top: 1px dashed #444; margin-top: 46px; }
+    .cp-end-brand { width: 34%; text-align: center; }
+    .cp-end-logo { max-width: 100%; max-height: 72px; width: auto; object-fit: contain; }
+    .cp-end-stamp { width: 30%; text-align: center; }
+    .cp-end-stamp .cp-stamp-img { width: 118px; height: 118px; object-fit: contain; opacity: 0.94; }
+
+    /* منطقة رسم كشف الحساب لتوليد PDF (خارج الشاشة) */
+    .pdf-render-area {
+      position: fixed; top: 0; left: -10000px; width: 794px;
+      background: #FFFFFF; color: #111; padding: 30px 34px;
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -1841,10 +1886,21 @@ body.sidebar-collapsed .icon-btn {
                   <div class="contract-editor-sub">املأ الأقسام الثلاثة بالترتيب، ثم احفظ — الدفعات والبنود تُحفظ مع العقد.</div>
                 </div>
                 <div class="editor-actions">
-                  <button type="button" class="btn btn-outline btn-sm" id="printContractBtn">طباعة العقد A4</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="printStatementBtn">طباعة كشف الحساب</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="downloadStatementBtn">تنزيل كشف الحساب</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="exportStatementExcelBtn">كشف حساب Excel</button>
+                  <div class="menu-wrap">
+                    <button type="button" class="btn btn-outline btn-sm menu-btn" id="printMenuBtn" aria-haspopup="true" aria-expanded="false">طباعة <span class="menu-caret">▾</span></button>
+                    <div class="menu-dropdown" id="printMenu" role="menu">
+                      <button type="button" class="menu-item" id="menuPrintContract">طباعة العقد A4<span>العقد كاملاً مع الشعار والختم في الأخير</span></button>
+                      <button type="button" class="menu-item" id="menuPrintStatement">طباعة كشف الحساب<span>الدفعات والواصل والمتبقي</span></button>
+                    </div>
+                  </div>
+                  <div class="menu-wrap">
+                    <button type="button" class="btn btn-outline btn-sm menu-btn" id="exportMenuBtn" aria-haspopup="true" aria-expanded="false">تصدير <span class="menu-caret">▾</span></button>
+                    <div class="menu-dropdown" id="exportMenu" role="menu">
+                      <button type="button" class="menu-item" id="menuDownloadPdf">تنزيل كشف حساب PDF<span>ملف صغير الحجم جاهز للإرسال للعميل</span></button>
+                      <button type="button" class="menu-item" id="menuExportExcel">كشف حساب Excel<span>جدول قابل للتعديل</span></button>
+                      <button type="button" class="menu-item" id="menuDownloadHtml">تنزيل كشف حساب للطباعة<span>ملف يفتح بالمتصفح وفيه زر طباعة</span></button>
+                    </div>
+                  </div>
                   <span class="editor-actions-sep" aria-hidden="true"></span>
                   <button type="button" class="btn btn-outline btn-sm admin-only" id="restoreContractBtn" style="display:none;">استرجاع للنشطة</button>
                   <button type="button" class="btn btn-outline btn-sm admin-only" id="deleteContractBtn" style="color:var(--danger); display:none;">حذف العقد</button>
@@ -3186,7 +3242,7 @@ body.sidebar-collapsed .icon-btn {
               ${paysHtml}
               <div style="display:flex; gap:6px; margin-top:8px;">
                 <button type="button" class="btn btn-outline btn-sm" style="flex:1; height:30px; font-size:0.74rem;" data-stmt-pdf="${escapeHtml(c.id)}">طباعة</button>
-                <button type="button" class="btn btn-outline btn-sm" style="flex:1; height:30px; font-size:0.74rem;" data-stmt-download="${escapeHtml(c.id)}">تنزيل</button>
+                <button type="button" class="btn btn-outline btn-sm" style="flex:1; height:30px; font-size:0.74rem;" data-stmt-download="${escapeHtml(c.id)}">PDF</button>
                 <button type="button" class="btn btn-outline btn-sm" style="flex:1; height:30px; font-size:0.74rem;" data-stmt-excel="${escapeHtml(c.id)}">Excel</button>
                 ${activeContractTab === 'archive' ? `<button type="button" class="btn btn-gold btn-sm" style="flex:1; height:30px; font-size:0.74rem;" data-restore-id="${escapeHtml(c.id)}">استرجاع</button>` : ''}
               </div>
@@ -3230,9 +3286,10 @@ body.sidebar-collapsed .icon-btn {
             <tbody>${rowsHtml || '<tr><td colspan="4" style="text-align:center;">لا توجد بنود إضافية</td></tr>'}</tbody>
           </table>
           ${$('cNotes').value ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>ملاحظات:</strong> ${escapeHtml($('cNotes').value)}</div>` : ''}
-          <div class="cp-sign">
-            <div>توقيع العميل</div>
-            <div class="cp-stamp-box"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" />توقيع الإدارة والختم</div>
+          <div class="cp-end">
+            <div class="cp-end-sign">توقيع العميل<div class="cp-sign-line"></div></div>
+            <div class="cp-end-brand"><img class="cp-end-logo" src="${WAKER_BANNER_URI}" alt="شعار ضيافة وكر الصقر" /></div>
+            <div class="cp-end-stamp"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /><div>توقيع الإدارة والختم</div></div>
           </div>
         `;
         document.body.classList.add('printing-contract');
@@ -3297,9 +3354,10 @@ body.sidebar-collapsed .icon-btn {
             ${data.payments.length ? `<tfoot><tr><td colspan="5" style="text-align:left;font-weight:700;">مجموع الدفعات (${data.payments.length})</td><td style="font-weight:700;">${fmtMoney(cumulative)} ريال</td></tr></tfoot>` : ''}
           </table>
           ${data.paymentNote ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>تفاصيل الدفع:</strong> ${escapeHtml(data.paymentNote)}</div>` : ''}
-          <div class="cp-sign">
-            <div>توقيع العميل</div>
-            <div class="cp-stamp-box"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" />توقيع الإدارة والختم</div>
+          <div class="cp-end">
+            <div class="cp-end-sign">توقيع العميل<div class="cp-sign-line"></div></div>
+            <div class="cp-end-brand"><img class="cp-end-logo" src="${WAKER_BANNER_URI}" alt="شعار ضيافة وكر الصقر" /></div>
+            <div class="cp-end-stamp"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /><div>توقيع الإدارة والختم</div></div>
           </div>`;
       }
       function printStatementPdfForContract(cObj = null) {
@@ -3359,6 +3417,58 @@ body.sidebar-collapsed .icon-btn {
 </html>`;
         downloadTextFile(statementFileBase(data) + '.html', standalone);
         showToast('تم تنزيل كشف الحساب — افتح الملف في أي وقت للعرض أو الطباعة.');
+      }
+      async function downloadStatementPdfForContract(cObj = null) {
+        const data = getStatementData(cObj);
+        if (!data.clientName) { showToast('أدخل اسم العميل أولاً لإصدار كشف الحساب.', true); return; }
+        if (typeof html2canvas === 'undefined' || !window.jspdf) {
+          showToast('تعذر تحميل مكتبة PDF، تأكد من اتصال الإنترنت — أو استخدم الطباعة واحفظها PDF.', true);
+          return;
+        }
+        const btn = $('menuDownloadPdf');
+        const oldText = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = 'جارٍ تجهيز ملف PDF...'; }
+        const holder = document.createElement('div');
+        holder.className = 'pdf-render-area';
+        holder.innerHTML = buildStatementBodyHtml(data);
+        document.body.appendChild(holder);
+        try {
+          const canvas = await html2canvas(holder, { scale: 1.6, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
+          const imgData = canvas.toDataURL('image/jpeg', 0.72);
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
+          const pageW = 210, pageH = 297, margin = 8;
+          const imgW = pageW - margin * 2;
+          const imgH = (canvas.height * imgW) / canvas.width;
+          const usableH = pageH - margin * 2;
+          if (imgH <= usableH) {
+            pdf.addImage(imgData, 'JPEG', margin, margin, imgW, imgH, undefined, 'FAST');
+          } else {
+            let heightLeft = imgH, y = margin;
+            pdf.addImage(imgData, 'JPEG', margin, y, imgW, imgH, undefined, 'FAST');
+            heightLeft -= usableH;
+            while (heightLeft > 0) {
+              y -= usableH;
+              pdf.addPage();
+              pdf.addImage(imgData, 'JPEG', margin, y, imgW, imgH, undefined, 'FAST');
+              heightLeft -= usableH;
+            }
+          }
+          const blob = pdf.output('blob');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = statementFileBase(data) + '.pdf';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          const sizeKb = Math.max(1, Math.round(blob.size / 1024));
+          showToast(`تم تنزيل كشف الحساب PDF (الحجم ${sizeKb} KB) — جاهز للإرسال للعميل.`);
+        } catch (err) {
+          console.error(err);
+          showToast('تعذر إنشاء ملف PDF، جرّب الطباعة ثم احفظها PDF.', true);
+        } finally {
+          holder.remove();
+          if (btn) { btn.disabled = false; btn.innerHTML = oldText; }
+        }
       }
       function exportStatementExcelForContract(cObj = null) {
         const data = getStatementData(cObj);
@@ -3651,7 +3761,7 @@ body.sidebar-collapsed .icon-btn {
         const pdfBtn = e.target.closest('[data-stmt-pdf]');
         if (pdfBtn) { e.stopPropagation(); const c = contracts.find(x => x.id === pdfBtn.dataset.stmtPdf); if (c) printStatementPdfForContract(c); return; }
         const dlBtn = e.target.closest('[data-stmt-download]');
-        if (dlBtn) { e.stopPropagation(); const c = contracts.find(x => x.id === dlBtn.dataset.stmtDownload); if (c) downloadStatementForContract(c); return; }
+        if (dlBtn) { e.stopPropagation(); const c = contracts.find(x => x.id === dlBtn.dataset.stmtDownload); if (c) downloadStatementPdfForContract(c); return; }
         const xlBtn = e.target.closest('[data-stmt-excel]');
         if (xlBtn) { e.stopPropagation(); const c = contracts.find(x => x.id === xlBtn.dataset.stmtExcel); if (c) exportStatementExcelForContract(c); return; }
         const resBtn = e.target.closest('[data-restore-id]');
@@ -3664,10 +3774,29 @@ body.sidebar-collapsed .icon-btn {
         const c = contracts.find(x => x.id === it.dataset.openContract); if (c) loadContractIntoForm(c);
       });
       $('contractSearchInput').addEventListener('input', renderContractsList);
-      $('printContractBtn').addEventListener('click', printCurrentContract);
-      if ($('printStatementBtn')) $('printStatementBtn').addEventListener('click', () => printStatementPdfForContract(null));
-      if ($('downloadStatementBtn')) $('downloadStatementBtn').addEventListener('click', () => downloadStatementForContract(null));
-      if ($('exportStatementExcelBtn')) $('exportStatementExcelBtn').addEventListener('click', () => exportStatementExcelForContract(null));
+      /* قوائم الطباعة والتصدير المنسدلة */
+      function closeEditorMenus() {
+        document.querySelectorAll('.menu-dropdown.open').forEach(m => m.classList.remove('open'));
+        document.querySelectorAll('.menu-btn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      }
+      [['printMenuBtn', 'printMenu'], ['exportMenuBtn', 'exportMenu']].forEach(([btnId, menuId]) => {
+        const btn = $(btnId), menu = $(menuId);
+        if (!btn || !menu) return;
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const wasOpen = menu.classList.contains('open');
+          closeEditorMenus();
+          if (!wasOpen) { menu.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+        });
+        menu.addEventListener('click', () => closeEditorMenus());
+      });
+      document.addEventListener('click', e => { if (!e.target.closest('.menu-wrap')) closeEditorMenus(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEditorMenus(); });
+      if ($('menuPrintContract')) $('menuPrintContract').addEventListener('click', printCurrentContract);
+      if ($('menuPrintStatement')) $('menuPrintStatement').addEventListener('click', () => printStatementPdfForContract(null));
+      if ($('menuDownloadPdf')) $('menuDownloadPdf').addEventListener('click', () => downloadStatementPdfForContract(null));
+      if ($('menuExportExcel')) $('menuExportExcel').addEventListener('click', () => exportStatementExcelForContract(null));
+      if ($('menuDownloadHtml')) $('menuDownloadHtml').addEventListener('click', () => downloadStatementForContract(null));
       if ($('saveContractBtnBottom')) $('saveContractBtnBottom').addEventListener('click', () => $('saveContractBtn').click());
 
       $('saveContractBtn').addEventListener('click', async () => {
