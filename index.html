@@ -2846,7 +2846,6 @@ body.sidebar-collapsed .icon-btn {
 
       function getFilteredBookings() {
         const today = getTodayIso(), mp = today.slice(0, 7), q = $('searchInput').value.trim().toLowerCase(), fm = $('monthFilterMonth').value, fy = $('monthFilterYear').value.trim(), hfm = $('hijriFilterMonth')?.value || '', hfy = ($('hijriFilterYear')?.value || '').trim();
-        const searching = Boolean(q || fm || fy || hfm || hfy);
         return bookings.filter(b => {
           const ev = b.eventType || 'رجالي', arch = isBookingArchived(b), st = b.bookingStatus || (arch ? 'منتهي' : 'نشط');
           const [by, bm] = (b.gregorianDate || '').split('-');
@@ -2860,7 +2859,7 @@ body.sidebar-collapsed .icon-btn {
           if (activeFilter === 'postponed') return st === 'تأجل';
           if (activeFilter === 'cancelled') return st === 'ملغي';
           if (activeFilter === 'archive') return arch && st !== 'تأجل' && st !== 'ملغي';
-          if (!searching && arch) return false;
+          if (arch) return false; // الملغي والمؤجل والمنتهي المؤرشف في تبويباتهم فقط
           if (ALLOWED_EVENT_TYPES.includes(activeFilter) && ev !== activeFilter) return false;
           if (activeFilter === 'upcoming' && (arch || b.gregorianDate < today)) return false;
           if (activeFilter === 'thisMonth' && (arch || !(b.gregorianDate.startsWith(mp) && b.gregorianDate >= today))) return false;
@@ -4399,7 +4398,7 @@ function exportStatementExcelForContract(cObj = null) {
       let crowdedFilterDate = '';
 
       function updateCrowdWarnings() {
-        const active = bookings.filter(b => !isBookingArchived(b) && b.bookingStatus !== 'ملغي' && b.gregorianDate);
+        const active = bookings.filter(b => (b.bookingStatus || 'نشط') === 'نشط' && !b.archived && b.gregorianDate && b.gregorianDate >= getTodayIso());
         const byDate = new Map();
         active.forEach(b => {
           if (!byDate.has(b.gregorianDate)) byDate.set(b.gregorianDate, []);
@@ -4528,9 +4527,7 @@ function exportStatementExcelForContract(cObj = null) {
 
         const today = getTodayIso();
         const todayBookings = bookings.filter(b =>
-          !isBookingArchived(b) &&
-          b.bookingStatus !== 'ملغي' &&
-          b.gregorianDate === today
+          (b.bookingStatus || 'نشط') === 'نشط' && !b.archived && b.gregorianDate === today
         );
 
         const hasCrowdPressure = Boolean(crowdBanner && crowdBanner.classList.contains('visible'));
