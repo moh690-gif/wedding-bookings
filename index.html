@@ -2069,6 +2069,7 @@ body.sidebar-collapsed .icon-btn {
                   </div>
                   <span class="editor-actions-sep" aria-hidden="true"></span>
                   <button type="button" class="btn btn-outline btn-sm admin-only" id="restoreContractBtn" style="display:none;">استرجاع للنشطة</button>
+                  <button type="button" class="btn btn-outline btn-sm admin-only" id="archiveContractBtn" style="display:none;">أرشفة العقد</button>
                   <button type="button" class="btn btn-outline btn-sm admin-only" id="deleteContractBtn" style="color:var(--danger); display:none;">حذف العقد</button>
                   <button type="button" class="btn btn-gold btn-sm admin-only" id="saveContractBtn">حفظ العقد</button>
                   <button type="button" class="close-contract-btn" id="closeContractBtn" title="إغلاق العقد والبدء بعقد جديد" aria-label="إغلاق العقد والبدء بعقد جديد">✕</button>
@@ -3281,6 +3282,7 @@ body.sidebar-collapsed .icon-btn {
         $('contractEditorTitle').textContent = 'عقد اتفاقية ضيافة جديد';
         $('deleteContractBtn').style.display = 'none';
         $('restoreContractBtn').style.display = 'none';
+        if ($('archiveContractBtn')) $('archiveContractBtn').style.display = 'none';
         $('cAgreed').value = 0; $('cDiscount').value = 0; $('cPaid').value = 0;
         $('cGregDate').value = getTodayIso();
         syncContractFromGregorian($('cGregDate').value);
@@ -3302,6 +3304,7 @@ body.sidebar-collapsed .icon-btn {
         $('contractEditorTitle').innerHTML = `تعديل عقد: ${escapeHtml(c.clientName)} ${archived ? '<span class="archive-badge">مؤرشف</span>' : ''}`;
         $('deleteContractBtn').style.display = currentUserRole === 'admin' ? 'inline-flex' : 'none';
         $('restoreContractBtn').style.display = (currentUserRole === 'admin' && archived) ? 'inline-flex' : 'none';
+        if ($('archiveContractBtn')) $('archiveContractBtn').style.display = (currentUserRole === 'admin' && !archived) ? 'inline-flex' : 'none';
         $('cClientName').value = c.clientName || '';
         $('cTribe').value = c.tribe || '';
         $('cCoupleNames').value = c.coupleNames || '';
@@ -4053,6 +4056,7 @@ function exportStatementExcelForContract(cObj = null) {
           $('deleteContractBtn').style.display = 'inline-flex';
           calcContractFinance();
           $('restoreContractBtn').style.display = autoArchive ? 'inline-flex' : 'none';
+          if ($('archiveContractBtn')) $('archiveContractBtn').style.display = autoArchive ? 'none' : 'inline-flex';
           showToast(successMessage
             ? successMessage + (autoArchive ? ' واكتمل السداد ونُقل العقد للأرشيف.' : '')
             : (autoArchive ? 'اكتمل السداد وتم نقل العقد للأرشيف تلقائياً.' : 'تم حفظ العقد بنجاح.'));
@@ -4080,10 +4084,24 @@ function exportStatementExcelForContract(cObj = null) {
           await window.fb.setDoc(window.fb.doc(window.fb.db, 'contracts', id), { archived: false, updatedAt: Date.now() }, { merge: true });
           currentContractRestored = true;
           $('restoreContractBtn').style.display = 'none';
+          if ($('archiveContractBtn')) $('archiveContractBtn').style.display = 'inline-flex';
           $('contractEditorTitle').innerHTML = `تعديل عقد: ${escapeHtml($('cClientName').value)}`;
           if ($('cTabActive')) $('cTabActive').click();
           showToast('تم استرجاع العقد إلى القائمة النشطة ✓');
         } catch (err) { showToast('تعذر استرجاع العقد: ' + err.message, true); }
+      });
+
+      if ($('archiveContractBtn')) $('archiveContractBtn').addEventListener('click', async () => {
+        const id = $('cId').value; if (!id || currentUserRole !== 'admin') return;
+        try {
+          await window.fb.setDoc(window.fb.doc(window.fb.db, 'contracts', id), { archived: true, updatedAt: Date.now() }, { merge: true });
+          currentContractRestored = false;
+          $('archiveContractBtn').style.display = 'none';
+          $('restoreContractBtn').style.display = 'inline-flex';
+          $('contractEditorTitle').innerHTML = `تعديل عقد: ${escapeHtml($('cClientName').value)} <span class="archive-badge">مؤرشف</span>`;
+          const archiveTab = $('cTabArchive'); if (archiveTab) archiveTab.click();
+          showToast('تمت أرشفة العقد ✓');
+        } catch (err) { showToast('تعذرت أرشفة العقد: ' + err.message, true); }
       });
 
       $('deleteContractBtn').addEventListener('click', async () => {
