@@ -1647,6 +1647,58 @@ body.sidebar-collapsed .icon-btn {
       font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
     }
 
+  
+    /* ============================================================
+       مستندات العقد وكشف الحساب وسند القبض — طباعة وPDF
+       ============================================================ */
+    #contractPrintArea, .pdf-render-area { color: #1E1B18; }
+    #contractPrintArea .cp-banner-wrap, .pdf-render-area .cp-banner-wrap {
+      text-align: center; margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 3px solid #A9833D;
+    }
+    #contractPrintArea .cp-banner-wrap img, .pdf-render-area .cp-banner-wrap img {
+      max-height: 84px; width: auto; max-width: 100%; object-fit: contain; display: inline-block;
+    }
+    #contractPrintArea .cp-grid, .pdf-render-area .cp-grid {
+      width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12.5px;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    #contractPrintArea .cp-grid th, #contractPrintArea .cp-grid td,
+    .pdf-render-area .cp-grid th, .pdf-render-area .cp-grid td {
+      border: 1px solid #C9B48A; padding: 8px 10px; text-align: right; vertical-align: middle;
+    }
+    #contractPrintArea .cp-grid th, .pdf-render-area .cp-grid th {
+      background: #F5EFE3; font-weight: 700; color: #1E1B18; white-space: nowrap;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    #contractPrintArea .cp-meta td, .pdf-render-area .cp-meta td { font-weight: 700; text-align: center; }
+    #contractPrintArea .cp-finance th, .pdf-render-area .cp-finance th {
+      background: #1E1B18 !important; color: #FFFDF8 !important; text-align: center; font-size: 12px;
+      border-color: #1E1B18; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    #contractPrintArea .cp-finance td, .pdf-render-area .cp-finance td {
+      text-align: center; font-weight: 700; font-size: 14px; padding: 10px 8px; background: #FFFFFF;
+    }
+    #contractPrintArea .cp-finance td.cp-net, .pdf-render-area .cp-finance td.cp-net {
+      background: #F5EFE3; color: #8D6A2B; font-size: 15px;
+    }
+    #contractPrintArea .cp-payments th, .pdf-render-area .cp-payments th { text-align: center; }
+    #contractPrintArea .cp-payments td, .pdf-render-area .cp-payments td { background: #FFFFFF; }
+    #contractPrintArea .cp-payments tbody tr:nth-child(even) td,
+    .pdf-render-area .cp-payments tbody tr:nth-child(even) td { background: #FCFAF6; }
+    #contractPrintArea .cp-payments tfoot td, .pdf-render-area .cp-payments tfoot td {
+      background: #F5EFE3; font-weight: 700; border-top: 2px solid #A9833D;
+    }
+    #contractPrintArea .cp-cat td, .pdf-render-area .cp-cat td {
+      background: #EEE7D9; font-weight: 700; color: #6E521D;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    /* الأخير: توقيع العميل + الختم فقط (الشعار في الأعلى) */
+    .cp-end { justify-content: space-between; }
+    .cp-end-sign { width: 38%; }
+    .cp-end-stamp { width: 38%; }
+    .pdf-render-area { padding: 34px 38px; }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -3288,7 +3340,6 @@ body.sidebar-collapsed .icon-btn {
           ${$('cNotes').value ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>ملاحظات:</strong> ${escapeHtml($('cNotes').value)}</div>` : ''}
           <div class="cp-end">
             <div class="cp-end-sign">توقيع العميل<div class="cp-sign-line"></div></div>
-            <div class="cp-end-brand"><img class="cp-end-logo" src="${WAKER_BANNER_URI}" alt="شعار ضيافة وكر الصقر" /></div>
             <div class="cp-end-stamp"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /><div>توقيع الإدارة والختم</div></div>
           </div>
         `;
@@ -3334,21 +3385,19 @@ body.sidebar-collapsed .icon-btn {
           : data.paid > 0 ? 'مسدد جزئياً' : 'لم يُسدد بعد';
         return `
           ${buildPrintBannerHtml('كشف حساب ومستند دفعات للعميل')}
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:#57524C; margin-bottom:8px;">
-            <span>رقم العقد: <strong>${escapeHtml(data.contractNo || '—')}</strong></span>
-            <span>حالة السداد: <strong>${escapeHtml(statusText)}</strong></span>
-            <span>تاريخ إصدار الكشف: ${getTodayIso()}</span>
-          </div>
+          <table class="cp-grid cp-meta">
+            <tr><th>رقم العقد</th><td>${escapeHtml(data.contractNo || '—')}</td><th>حالة السداد</th><td>${escapeHtml(statusText)}</td><th>تاريخ إصدار الكشف</th><td>${getTodayIso()}</td></tr>
+          </table>
           <table class="cp-grid">
             <tr><th>اسم العميل</th><td>${escapeHtml(data.clientName || '—')}</td><th>القبيلة</th><td>${escapeHtml(data.tribe || '—')}</td><th>أسماء العرسان</th><td>${escapeHtml(data.coupleNames || '—')}</td></tr>
             <tr><th>الجوال</th><td dir="ltr">${escapeHtml(data.phone1 || '—')}</td><th>الصالة</th><td>${escapeHtml(data.hallName || '—')}</td><th>البكج</th><td>${escapeHtml(data.packageName || '—')}</td></tr>
             <tr><th>تاريخ المناسبة</th><td>${escapeHtml(data.weekday || '')} ${escapeHtml(data.gregDate || '—')} م</td><th>الهجري</th><td>${escapeHtml(data.hijriDate || '—')}</td><th>موعد سداد المتبقي</th><td>${escapeHtml(data.dueDate || '—')}</td></tr>
           </table>
-          <table class="cp-grid">
+          <table class="cp-grid cp-finance">
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
-            <tr><td style="text-align:center;font-weight:700;">${fmtMoney(data.agreed)} ريال</td><td style="text-align:center;font-weight:700;">${fmtMoney(data.discount)} ريال</td><td style="text-align:center;font-weight:700;">${fmtMoney(data.net)} ريال</td><td style="text-align:center;font-weight:700;color:#1D6E55;">${fmtMoney(data.paid)} ريال</td><td style="text-align:center;font-weight:700;color:#B91C1C;">${fmtMoney(data.remaining)} ريال</td></tr>
+            <tr><td>${fmtMoney(data.agreed)} ريال</td><td>${fmtMoney(data.discount)} ريال</td><td class="cp-net">${fmtMoney(data.net)} ريال</td><td style="color:#1D6E55;">${fmtMoney(data.paid)} ريال</td><td style="color:${data.remaining > 0 ? '#B91C1C' : '#1D6E55'};">${fmtMoney(data.remaining)} ريال</td></tr>
           </table>
-          <table class="cp-grid">
+          <table class="cp-grid cp-payments">
             <thead><tr><th style="width:40px;text-align:center;">#</th><th>المبلغ</th><th>طريقة الدفع</th><th>التاريخ والوقت</th><th>ملاحظات / مرجع</th><th>المتبقي بعدها</th></tr></thead>
             <tbody>${payRows}</tbody>
             ${data.payments.length ? `<tfoot><tr><td colspan="5" style="text-align:left;font-weight:700;">مجموع الدفعات (${data.payments.length})</td><td style="font-weight:700;">${fmtMoney(cumulative)} ريال</td></tr></tfoot>` : ''}
@@ -3356,13 +3405,17 @@ body.sidebar-collapsed .icon-btn {
           ${data.paymentNote ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>تفاصيل الدفع:</strong> ${escapeHtml(data.paymentNote)}</div>` : ''}
           <div class="cp-end">
             <div class="cp-end-sign">توقيع العميل<div class="cp-sign-line"></div></div>
-            <div class="cp-end-brand"><img class="cp-end-logo" src="${WAKER_BANNER_URI}" alt="شعار ضيافة وكر الصقر" /></div>
             <div class="cp-end-stamp"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /><div>توقيع الإدارة والختم</div></div>
           </div>`;
       }
+      function statementReady(data) {
+        if (!data.clientName) { showToast('أدخل اسم العميل أولاً لإصدار كشف الحساب.', true); return false; }
+        if (data.net <= 0) { showToast('المبلغ المتفق عليه صفر — أدخل مبلغ العقد أولاً حتى لا يصدر كشف حساب فارغ.', true); return false; }
+        return true;
+      }
       function printStatementPdfForContract(cObj = null) {
         const data = getStatementData(cObj);
-        if (!data.clientName) { showToast('أدخل اسم العميل أولاً لإصدار كشف الحساب.', true); return; }
+        if (!statementReady(data)) return;
         $('contractPrintArea').innerHTML = buildStatementBodyHtml(data);
         document.body.classList.add('printing-contract');
         window.print();
@@ -3382,7 +3435,7 @@ body.sidebar-collapsed .icon-btn {
       }
       function downloadStatementForContract(cObj = null) {
         const data = getStatementData(cObj);
-        if (!data.clientName) { showToast('أدخل اسم العميل أولاً لإصدار كشف الحساب.', true); return; }
+        if (!statementReady(data)) return;
         const standalone = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -3403,6 +3456,11 @@ body.sidebar-collapsed .icon-btn {
   .cp-grid th, .cp-grid td { border: 1px solid #888; padding: 6px 8px; text-align: right; }
   .cp-grid th { background: #F5EFE3; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cp-sign { display: flex; justify-content: space-between; margin-top: 30px; font-size: 12px; font-weight: 700; }
+  .cp-end { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-top: 26px; padding-top: 14px; border-top: 2px solid #A9833D; font-size: 12px; font-weight: 700; }
+  .cp-end-sign { width: 38%; text-align: center; } .cp-sign-line { border-top: 1px dashed #444; margin-top: 46px; }
+  .cp-end-stamp { width: 38%; text-align: center; } .cp-end-stamp .cp-stamp-img { width: 118px; height: 118px; object-fit: contain; }
+  .cp-finance th { background: #1E1B18 !important; color: #FFFDF8; text-align: center; }
+  .cp-finance td { text-align: center; font-weight: 700; font-size: 14px; }
   .cp-sign div { width: 42%; border-top: 1px dashed #444; padding-top: 8px; text-align: center; }
   .cp-stamp-box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; }
   .cp-stamp-img { width: 124px; height: 124px; object-fit: contain; opacity: 0.92; margin-bottom: 4px; }
@@ -3420,7 +3478,7 @@ body.sidebar-collapsed .icon-btn {
       }
       async function downloadStatementPdfForContract(cObj = null) {
         const data = getStatementData(cObj);
-        if (!data.clientName) { showToast('أدخل اسم العميل أولاً لإصدار كشف الحساب.', true); return; }
+        if (!statementReady(data)) return;
         if (typeof html2canvas === 'undefined' || !window.jspdf) {
           showToast('تعذر تحميل مكتبة PDF، تأكد من اتصال الإنترنت — أو استخدم الطباعة واحفظها PDF.', true);
           return;
@@ -3472,7 +3530,7 @@ body.sidebar-collapsed .icon-btn {
       }
       function exportStatementExcelForContract(cObj = null) {
         const data = getStatementData(cObj);
-        if (!data.clientName) { showToast('أدخل اسم العميل أولاً لإصدار كشف الحساب.', true); return; }
+        if (!statementReady(data)) return;
         if (typeof XLSX === 'undefined') { showToast('تعذر تحميل مكتبة Excel، تأكد من اتصال الإنترنت.', true); return; }
         let cumulative = 0;
         const rows = [
