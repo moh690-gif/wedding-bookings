@@ -4727,7 +4727,7 @@ function exportStatementExcelForContract(cObj = null) {
         });
 
         const crowded = Array.from(byDate.entries())
-          .filter(([, arr]) => arr.length >= 3)
+          .filter(([, arr]) => arr.length >= 2)
           .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 
         const banner = $('crowdBanner');
@@ -4745,7 +4745,7 @@ function exportStatementExcelForContract(cObj = null) {
         }
 
         const levelMap = new Map();
-        crowded.forEach(([iso, arr]) => levelMap.set(iso, arr.length >= 5 ? 'high' : 'mild'));
+        crowded.forEach(([iso, arr]) => levelMap.set(iso, arr.length >= 4 ? 'high' : 'mild'));
 
         const filtered = getFilteredBookings();
         const trs = Array.from($('tableBody')?.querySelectorAll('tr') || []);
@@ -4764,7 +4764,7 @@ function exportStatementExcelForContract(cObj = null) {
           return;
         }
 
-        const hasFivePlus = crowded.some(([, arr]) => arr.length >= 5);
+        const hasFivePlus = crowded.some(([, arr]) => arr.length >= 4);
         banner.classList.remove('mild', 'high');
         banner.classList.add('visible', hasFivePlus ? 'high' : 'mild');
 
