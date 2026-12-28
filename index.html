@@ -1888,6 +1888,27 @@ body.sidebar-collapsed .icon-btn {
       #pageContracts .contract-save-bar .btn-gold { height: 50px; padding: 0 26px; border-radius: 14px; flex-shrink: 0; }
     }
 
+  
+    /* ============================================================
+       إصلاح جوال: القائمة الجانبية وشريط الحفظ فوق/تحت بترتيب صحيح
+       ============================================================ */
+    @media (max-width: 768px) {
+      html, body { overflow-x: hidden; }
+      .main-area { width: 100% !important; min-width: 0; margin-right: 0 !important; }
+      .shell { max-width: 100%; }
+      /* أزرار المحرر لا تطفو فوق القائمة الجانبية */
+      #pageContracts .menu-wrap { z-index: auto; }
+      #pageContracts .menu-dropdown { z-index: 90; }
+      #pageContracts .contract-editor-head { position: relative; z-index: 1; }
+      /* شريط الحفظ داخل البطاقة بعرضها الكامل، لا مقصوص ولا مزاح */
+      #pageContracts .contract-save-bar {
+        position: sticky; inset-inline: auto; bottom: 10px;
+        width: 100%; max-width: 100%; flex-wrap: wrap; z-index: 40;
+      }
+      #pageContracts .contract-save-bar .save-summary { flex: 1 1 55%; min-width: 0; }
+      #pageContracts { padding-bottom: 24px; }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
