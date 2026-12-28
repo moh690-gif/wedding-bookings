@@ -370,6 +370,8 @@
     .m-card.row-grad { border-right: 4px solid #5273B8; }
     .m-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .m-couple { font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .m-client-name { font-size: 1.08rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
+    .m-couple-names { font-size: 0.86rem; font-weight: 600; color: var(--gold-dark); margin-top: 2px; line-height: 1.4; }
     .m-date-strip { background: var(--field-bg); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 3px; }
     .m-date-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--ink); flex-wrap: wrap; }
     .m-hijri-line { font-size: 0.79rem; color: var(--ink-muted); text-align: right; }
@@ -3078,7 +3080,7 @@ body.sidebar-collapsed .icon-btn {
         $('mobileCards').innerHTML = list.map(b => {
           const stUi = getStatusUi(b), evUi = getEventUi(b.eventType, b.babyGender);
           return `<article class="m-card ${evUi.rowTone}">
-            <div class="m-card-head"><div><div class="m-couple">${escapeHtml(getEventTitleText(b))}</div><div style="margin-top:4px;">${getEventTypeBadgeHtml(b)} <span class="pkg-badge">${escapeHtml(b.packageType)}</span></div></div><span class="status-tag ${stUi.cls}">${escapeHtml(stUi.label)}</span></div>
+            <div class="m-card-head"><div><div class="m-client-name">${escapeHtml(b.clientName || getEventTitleText(b))}</div>${(b.clientName && getEventTitleText(b) && getEventTitleText(b) !== b.clientName) ? `<div class="m-couple-names">${escapeHtml(getEventTitleText(b))}</div>` : ''}<div style="margin-top:5px;">${getEventTypeBadgeHtml(b)} <span class="pkg-badge">${escapeHtml(b.packageType)}</span></div></div><span class="status-tag ${stUi.cls}">${escapeHtml(stUi.label)}</span></div>
             <div class="m-date-strip"><div class="m-date-line"><span>${escapeHtml(b.weekday)} • ${escapeHtml(b.gregorianDate)}</span></div><div class="m-hijri-line">${escapeHtml(getNumericHijriForBooking(b))}</div><div class="m-hall-line">${escapeHtml(b.hallName)}</div></div>
             <div class="m-card-foot"><button type="button" class="btn btn-outline btn-sm admin-only" data-make-contract="${escapeHtml(b.id)}">عقد</button><div class="cell-actions admin-only"><button type="button" class="btn btn-outline btn-sm" data-edit="${escapeHtml(b.id)}">تعديل</button><button type="button" class="btn btn-outline btn-sm" style="color:var(--danger);" data-del="${escapeHtml(b.id)}">حذف</button></div></div>
           </article>`;
