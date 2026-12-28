@@ -2062,6 +2062,7 @@ body.sidebar-collapsed .icon-btn {
                   <div class="menu-wrap">
                     <button type="button" class="btn btn-outline btn-sm menu-btn" id="exportMenuBtn" aria-haspopup="true" aria-expanded="false">تصدير <span class="menu-caret">▾</span></button>
                     <div class="menu-dropdown" id="exportMenu" role="menu">
+                      <button type="button" class="menu-item" id="menuDownloadContractPdf">تنزيل العقد PDF<span>العقد كاملاً بالشعار والتوقيع والختم — جاهز للإرسال للعميل</span></button>
                       <button type="button" class="menu-item" id="menuDownloadPdf">تنزيل كشف حساب PDF<span>ملف صغير الحجم جاهز للإرسال للعميل</span></button>
                       <button type="button" class="menu-item" id="menuExportExcel">كشف حساب Excel<span>جدول قابل للتعديل</span></button>
                     </div>
@@ -3181,9 +3182,12 @@ body.sidebar-collapsed .icon-btn {
         return { agreed, discount, net, paid, remaining: net - paid };
       }
       function isContractArchived(c) {
+        if (c.archived === true) return true;
+        if (c.archived === false) return false; // استرجاع يدوي يُحترم حتى لو اكتمل السداد
         const { net, remaining } = getContractNetAndRem(c);
-        return Boolean(c.archived) || (net > 0 && remaining <= 0);
+        return net > 0 && remaining <= 0;
       }
+      let currentContractRestored = false;
 
       function calcTraysTotal() {
         let sum = 0, inTrays = true;
@@ -3271,6 +3275,7 @@ body.sidebar-collapsed .icon-btn {
       }
 
       function resetContractForm() {
+        currentContractRestored = false;
         $('contractForm').reset();
         $('cId').value = '';
         $('contractEditorTitle').textContent = 'عقد اتفاقية ضيافة جديد';
@@ -3291,6 +3296,7 @@ body.sidebar-collapsed .icon-btn {
       }
 
       function loadContractIntoForm(c) {
+        currentContractRestored = c.archived === false;
         $('cId').value = c.id;
         const archived = isContractArchived(c);
         $('contractEditorTitle').innerHTML = `تعديل عقد: ${escapeHtml(c.clientName)} ${archived ? '<span class="archive-badge">مؤرشف</span>' : ''}`;
@@ -3430,7 +3436,7 @@ body.sidebar-collapsed .icon-btn {
         </div>`;
       }
 
-      function printCurrentContract() {
+      function buildContractBodyHtml() {
         const { agreed, discount, paid, net, remaining } = calcContractFinance();
         let idx = 0;
         const rowsHtml = currentContractItems.map(it => {
@@ -3438,7 +3444,7 @@ body.sidebar-collapsed .icon-btn {
           idx++;
           return `<tr><td style="text-align:center;width:36px;">${idx}</td><td>${escapeHtml(it.name)}</td><td style="text-align:center;width:70px;">${escapeHtml(toEnDigits(it.qty))}</td><td>${escapeHtml(it.note || '')}</td></tr>`;
         }).join('');
-        $('contractPrintArea').innerHTML = `
+        return `
           ${buildPrintBannerHtml('عقد اتفاقية ضيافة')}
           <table class="cp-grid cp-info">
             <tr><th>اسم العميل</th><td>${escapeHtml($('cClientName').value)}</td><th>القبيلة</th><td>${escapeHtml($('cTribe').value || '—')}</td><th>أسماء العرسان</th><td>${escapeHtml($('cCoupleNames').value || '—')}</td></tr>
@@ -3460,6 +3466,9 @@ body.sidebar-collapsed .icon-btn {
             <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><img class="cp-signature" src="${WAKER_SIGNATURE_URI}" alt="توقيع الإدارة" /><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div>
           </div>
         `;
+      }
+      function printCurrentContract() {
+        $('contractPrintArea').innerHTML = buildContractBodyHtml();
         document.body.classList.add('printing-contract');
         window.print();
         setTimeout(() => document.body.classList.remove('printing-contract'), 500);
@@ -3610,19 +3619,16 @@ body.sidebar-collapsed .icon-btn {
         downloadTextFile(statementFileBase(data) + '.html', standalone);
         showToast('تم تنزيل كشف الحساب — افتح الملف في أي وقت للعرض أو الطباعة.');
       }
-      async function downloadStatementPdfForContract(cObj = null) {
-        const data = getStatementData(cObj);
-        if (!statementReady(data)) return;
+      async function renderPdfDownload(bodyHtml, fileName, btn, label) {
         if (typeof html2canvas === 'undefined' || !window.jspdf) {
           showToast('تعذر تحميل مكتبة PDF، تأكد من اتصال الإنترنت — أو استخدم الطباعة واحفظها PDF.', true);
           return;
         }
-        const btn = $('menuDownloadPdf');
         const oldText = btn ? btn.innerHTML : '';
         if (btn) { btn.disabled = true; btn.innerHTML = 'جارٍ تجهيز ملف PDF...'; }
         const holder = document.createElement('div');
         holder.className = 'pdf-render-area';
-        holder.innerHTML = buildStatementBodyHtml(data);
+        holder.innerHTML = bodyHtml;
         document.body.appendChild(holder);
         try {
           if (document.fonts && document.fonts.ready) await document.fonts.ready;
@@ -3655,11 +3661,11 @@ body.sidebar-collapsed .icon-btn {
           const blob = pdf.output('blob');
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = url; a.download = statementFileBase(data) + '.pdf';
+          a.href = url; a.download = fileName;
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1500);
           const sizeKb = Math.max(1, Math.round(blob.size / 1024));
-          showToast(`تم تنزيل كشف الحساب PDF (الحجم ${sizeKb} KB) — جاهز للإرسال للعميل.`);
+          showToast(`تم تنزيل ${label} PDF (الحجم ${sizeKb} KB) — جاهز للإرسال للعميل.`);
         } catch (err) {
           console.error(err);
           showToast('تعذر إنشاء ملف PDF، جرّب الطباعة ثم احفظها PDF.', true);
@@ -3668,7 +3674,23 @@ body.sidebar-collapsed .icon-btn {
           if (btn) { btn.disabled = false; btn.innerHTML = oldText; }
         }
       }
-      function exportStatementExcelForContract(cObj = null) {
+      async function downloadStatementPdfForContract(cObj = null) {
+        const data = getStatementData(cObj);
+        if (!statementReady(data)) return;
+        await renderPdfDownload(buildStatementBodyHtml(data), statementFileBase(data) + '.pdf', $('menuDownloadPdf'), 'كشف الحساب');
+      }
+      async function downloadContractPdf() {
+        const clientName = $('cClientName').value.trim();
+        if (!clientName || !$('cHallName').value.trim() || !$('cPackageName').value.trim()) {
+          showToast('أكمل اسم العميل والصالة والبكج أولاً قبل تصدير العقد.', true);
+          return;
+        }
+        const { net } = calcContractFinance();
+        if (net <= 0) { showToast('المبلغ المتفق عليه صفر — أدخل مبلغ العقد أولاً حتى لا يصدر عقد فارغ.', true); return; }
+        const safeName = clientName.replace(/[\\/:*?"<>|]/g, '').trim() || 'عميل';
+        await renderPdfDownload(buildContractBodyHtml(), `عقد-${safeName}-${getTodayIso()}.pdf`, $('menuDownloadContractPdf'), 'العقد');
+      }
+function exportStatementExcelForContract(cObj = null) {
         const data = getStatementData(cObj);
         if (!statementReady(data)) return;
         if (typeof XLSX === 'undefined') { showToast('تعذر تحميل مكتبة Excel، تأكد من اتصال الإنترنت.', true); return; }
@@ -4001,6 +4023,7 @@ body.sidebar-collapsed .icon-btn {
       if ($('menuPrintContract')) $('menuPrintContract').addEventListener('click', printCurrentContract);
       if ($('menuPrintStatement')) $('menuPrintStatement').addEventListener('click', () => printStatementPdfForContract(null));
       if ($('menuDownloadPdf')) $('menuDownloadPdf').addEventListener('click', () => downloadStatementPdfForContract(null));
+      if ($('menuDownloadContractPdf')) $('menuDownloadContractPdf').addEventListener('click', downloadContractPdf);
       if ($('menuExportExcel')) $('menuExportExcel').addEventListener('click', () => exportStatementExcelForContract(null));
       if ($('saveContractBtnBottom')) $('saveContractBtnBottom').addEventListener('click', () => $('saveContractBtn').click());
 
@@ -4009,7 +4032,7 @@ body.sidebar-collapsed .icon-btn {
         const clientName = $('cClientName').value.trim(), hallName = $('cHallName').value.trim(), packageName = $('cPackageName').value.trim();
         if (!clientName || !hallName || !packageName) { showToast('يرجى إدخال اسم العميل والصالة والبكج.', true); return false; }
         const { agreed: agreedAmount, discount: discountAmount, paid: paidAmount, net, remaining } = calcContractFinance();
-        const autoArchive = net > 0 && remaining <= 0;
+        const autoArchive = net > 0 && remaining <= 0 && !currentContractRestored;
         const dueDate = readDateFields('cDue');
         if (dueDate === null) { showToast('موعد سداد المتبقي غير مكتمل أو غير صحيح — أكمل اليوم والشهر والسنة أو امسحه.', true); return false; }
         const contractNo = $('cContractNo').value.trim() || ('C-' + new Date().getFullYear() + '-' + randomHex(2).toUpperCase());
@@ -4053,9 +4076,14 @@ body.sidebar-collapsed .icon-btn {
 
       if ($('restoreContractBtn')) $('restoreContractBtn').addEventListener('click', async () => {
         const id = $('cId').value; if (!id || currentUserRole !== 'admin') return;
-        await window.fb.setDoc(window.fb.doc(window.fb.db, 'contracts', id), { archived: false, updatedAt: Date.now() }, { merge: true });
-        $('restoreContractBtn').style.display = 'none';
-        showToast('تم استرجاع العقد إلى القائمة النشطة.');
+        try {
+          await window.fb.setDoc(window.fb.doc(window.fb.db, 'contracts', id), { archived: false, updatedAt: Date.now() }, { merge: true });
+          currentContractRestored = true;
+          $('restoreContractBtn').style.display = 'none';
+          $('contractEditorTitle').innerHTML = `تعديل عقد: ${escapeHtml($('cClientName').value)}`;
+          if ($('cTabActive')) $('cTabActive').click();
+          showToast('تم استرجاع العقد إلى القائمة النشطة ✓');
+        } catch (err) { showToast('تعذر استرجاع العقد: ' + err.message, true); }
       });
 
       $('deleteContractBtn').addEventListener('click', async () => {
