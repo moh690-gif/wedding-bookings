@@ -2025,7 +2025,12 @@ body.sidebar-collapsed .icon-btn {
     .cp-image-fig { margin: 0; border: 1px solid #E5D6B8; border-radius: 10px; padding: 8px; background: #FFFFFF; page-break-inside: avoid; }
     .cp-image-fig img { width: 100%; max-height: 330px; object-fit: contain; display: block; }
     .cp-image-fig figcaption { text-align: center; font-size: 11px; color: #6B5D4F; margin-top: 6px; font-weight: 600; }
-    @media print { .cp-images-page { page-break-before: always; } }
+    .cp-images-sign { margin-top: 22px; display: flex; justify-content: flex-end; }
+    .cp-images-sign .cp-sign-stamp-wrap { width: 260px; }
+    @media print {
+      .cp-images-page { break-before: page !important; page-break-before: always !important; display: block !important; clear: both !important; }
+      .cp-image-fig { break-inside: avoid !important; page-break-inside: avoid !important; }
+    }
 
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -3670,7 +3675,7 @@ body.sidebar-collapsed .icon-btn {
         </div>`;
       }
 
-      function buildContractBodyHtml() {
+      function buildContractBodyHtml(includeImages = true) {
         const { agreed, discount, paid, net, remaining } = calcContractFinance();
         let idx = 0;
         const rowsHtml = currentContractItems.map(it => {
@@ -3699,14 +3704,25 @@ body.sidebar-collapsed .icon-btn {
             <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
             <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><img class="cp-signature" src="${WAKER_SIGNATURE_URI}" alt="توقيع الإدارة" /><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div>
           </div>
-          ${currentContractImages.length ? `
+          ${(includeImages && currentContractImages.length) ? `
           <div class="cp-images-page">
             <div class="cp-images-title">مرفقات العقد — صور إضافية</div>
             <div class="cp-images-sub">${escapeHtml($('cClientName').value)}${$('cContractNo').value ? ' • رقم العقد ' + escapeHtml($('cContractNo').value) : ''}</div>
             <div class="cp-images-grid">
               ${currentContractImages.map((img, i) => `<figure class="cp-image-fig"><img src="${img.dataUrl}" alt="صورة إضافية ${i + 1}" /><figcaption>صورة ${i + 1}</figcaption></figure>`).join('')}
             </div>
+            <div class="cp-images-sign"><div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><img class="cp-signature" src="${WAKER_SIGNATURE_URI}" alt="توقيع الإدارة" /><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div></div>
           </div>` : ''}
+        `;
+      }
+      function buildContractImagesPageHtml() {
+        return `
+          ${buildPrintBannerHtml('مرفقات العقد — صور إضافية')}
+          <div class="cp-images-sub">${escapeHtml($('cClientName').value)}${$('cContractNo').value ? ' • رقم العقد ' + escapeHtml($('cContractNo').value) : ''}</div>
+          <div class="cp-images-grid">
+            ${currentContractImages.map((img, i) => `<figure class="cp-image-fig"><img src="${img.dataUrl}" alt="صورة إضافية ${i + 1}" /><figcaption>صورة ${i + 1}</figcaption></figure>`).join('')}
+          </div>
+          <div class="cp-images-sign"><div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><img class="cp-signature" src="${WAKER_SIGNATURE_URI}" alt="توقيع الإدارة" /><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div></div>
         `;
       }
       function printCurrentContract() {
@@ -3868,36 +3884,42 @@ body.sidebar-collapsed .icon-btn {
         }
         const oldText = btn ? btn.innerHTML : '';
         if (btn) { btn.disabled = true; btn.innerHTML = 'جارٍ تجهيز ملف PDF...'; }
+        const bodies = Array.isArray(bodyHtml) ? bodyHtml : [bodyHtml];
         const holder = document.createElement('div');
         holder.className = 'pdf-render-area';
-        holder.innerHTML = bodyHtml;
         document.body.appendChild(holder);
         try {
-          if (document.fonts && document.fonts.ready) await document.fonts.ready;
-          await Promise.race([
-            Promise.all([...holder.querySelectorAll('img')].map(img =>
-              img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; }))),
-            new Promise(res => setTimeout(res, 900))
-          ]);
-          const canvas = await html2canvas(holder, { scale: 2.8, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
-          const imgData = canvas.toDataURL('image/jpeg', 0.9);
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
           const pageW = 210, pageH = 297, margin = 8;
           const imgW = pageW - margin * 2;
-          const imgH = (canvas.height * imgW) / canvas.width;
           const usableH = pageH - margin * 2;
-          if (imgH <= usableH) {
-            pdf.addImage(imgData, 'JPEG', margin, margin, imgW, imgH, undefined, 'FAST');
-          } else {
-            let heightLeft = imgH, y = margin;
-            pdf.addImage(imgData, 'JPEG', margin, y, imgW, imgH, undefined, 'FAST');
-            heightLeft -= usableH;
-            while (heightLeft > 0) {
-              y -= usableH;
-              pdf.addPage();
+          let firstPage = true;
+          for (const body of bodies) {
+            holder.innerHTML = body;
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+            await Promise.race([
+              Promise.all([...holder.querySelectorAll('img')].map(img =>
+                img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; }))),
+              new Promise(res => setTimeout(res, 900))
+            ]);
+            const canvas = await html2canvas(holder, { scale: 2.8, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
+            const imgData = canvas.toDataURL('image/jpeg', 0.9);
+            const imgH = (canvas.height * imgW) / canvas.width;
+            if (!firstPage) pdf.addPage();
+            firstPage = false;
+            if (imgH <= usableH) {
+              pdf.addImage(imgData, 'JPEG', margin, margin, imgW, imgH, undefined, 'FAST');
+            } else {
+              let heightLeft = imgH, y = margin;
               pdf.addImage(imgData, 'JPEG', margin, y, imgW, imgH, undefined, 'FAST');
               heightLeft -= usableH;
+              while (heightLeft > 0) {
+                y -= usableH;
+                pdf.addPage();
+                pdf.addImage(imgData, 'JPEG', margin, y, imgW, imgH, undefined, 'FAST');
+                heightLeft -= usableH;
+              }
             }
           }
           const blob = pdf.output('blob');
@@ -3930,7 +3952,10 @@ body.sidebar-collapsed .icon-btn {
         const { net } = calcContractFinance();
         if (net <= 0) { showToast('المبلغ المتفق عليه صفر — أدخل مبلغ العقد أولاً حتى لا يصدر عقد فارغ.', true); return; }
         const safeName = clientName.replace(/[\\/:*?"<>|]/g, '').trim() || 'عميل';
-        await renderPdfDownload(buildContractBodyHtml(), `عقد-${safeName}-${getTodayIso()}.pdf`, $('menuDownloadContractPdf'), 'العقد');
+        const bodies = currentContractImages.length
+          ? [buildContractBodyHtml(false), buildContractImagesPageHtml()]
+          : [buildContractBodyHtml(false)];
+        await renderPdfDownload(bodies, `عقد-${safeName}-${getTodayIso()}.pdf`, $('menuDownloadContractPdf'), 'العقد');
       }
 function exportStatementExcelForContract(cObj = null) {
         const data = getStatementData(cObj);
