@@ -1759,6 +1759,24 @@ body.sidebar-collapsed .icon-btn {
     .menu-wrap { z-index: 200; }
     .menu-dropdown { inset-inline-end: auto; inset-inline-start: 0; z-index: 300; }
 
+  
+    /* ============================================================
+       التوقيع والختم بحجم واقعي متناسق في كل المستندات
+       ============================================================ */
+    .cp-sign-space { min-height: 40px; }
+    .cp-sign-stamp-wrap {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 98px; width: 100%; max-width: 100%;
+    }
+    .cp-signature {
+      width: 150px; max-width: 62%; height: auto; max-height: 84px;
+      object-fit: contain; margin-bottom: 0; position: relative; z-index: 2;
+    }
+    .cp-end-stamp .cp-stamp-img {
+      width: 96px; height: 96px; max-width: 42%; object-fit: contain;
+      margin-inline-start: -26px; position: relative; z-index: 1; opacity: 0.95;
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -3524,7 +3542,11 @@ body.sidebar-collapsed .icon-btn {
   .cp-end-sign, .cp-end-stamp { width: 38%; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .cp-end-label { margin-bottom: 6px; } .cp-sign-space { flex: 1; min-height: 84px; width: 100%; }
   .cp-sign-line { width: 100%; border-top: 1px dashed #444; }
-  .cp-end-stamp { width: 38%; text-align: center; } .cp-end-stamp .cp-stamp-img { width: 118px; height: 118px; object-fit: contain; }
+  .cp-end-stamp { width: 38%; text-align: center; }
+  .cp-sign-stamp-wrap { position: relative; display: flex; align-items: center; justify-content: center; min-height: 98px; width: 100%; max-width: 100%; }
+  .cp-signature { width: 150px; max-width: 62%; height: auto; max-height: 84px; object-fit: contain; position: relative; z-index: 2; }
+  .cp-end-stamp .cp-stamp-img { width: 96px; height: 96px; max-width: 42%; object-fit: contain; margin-inline-start: -26px; position: relative; z-index: 1; }
+  .cp-sign-space { min-height: 40px; }
   .cp-finance th { background: #1E1B18 !important; color: #FFFDF8; text-align: center; }
   .cp-finance td { text-align: center; font-weight: 700; font-size: 14px; }
   .cp-sign div { width: 42%; border-top: 1px dashed #444; padding-top: 8px; text-align: center; }
