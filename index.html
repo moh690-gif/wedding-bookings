@@ -1699,6 +1699,20 @@ body.sidebar-collapsed .icon-btn {
     .cp-end-stamp { width: 38%; }
     .pdf-render-area { padding: 34px 38px; }
 
+  
+    /* ============================================================
+       محاذاة التوقيع والختم + شعار جدول الحجوزات
+       ============================================================ */
+    .cp-end { align-items: stretch; }
+    .cp-end-sign, .cp-end-stamp {
+      width: 38%; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .cp-end-label { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .cp-sign-space { flex: 1; min-height: 84px; width: 100%; }
+    .cp-sign-line { width: 100%; border-top: 1px dashed #444; margin-top: 0; }
+    .cp-end-stamp .cp-stamp-img { width: 108px; height: 108px; object-fit: contain; opacity: 0.94; }
+    .sheet-logo { max-height: 72px; width: auto; max-width: 280px; object-fit: contain; }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -2312,6 +2326,7 @@ body.sidebar-collapsed .icon-btn {
       <div class="studio-canvas">
         <div class="print-sheet" id="printSheet">
           <div class="sheet-header">
+            <img id="printSheetLogo" class="sheet-logo" alt="شعار ضيافة وكر الصقر" />
             <div class="sheet-title-edit" contenteditable="true">جدول حجوزات الأعراس والمناسبات</div>
             <div class="sheet-sub-edit" contenteditable="true">كشف تفصيلي ببيانات العملاء والمواعيد والخدمات</div>
             <div class="sheet-meta-right" id="sheetDateMeta"></div>
@@ -2557,6 +2572,7 @@ body.sidebar-collapsed .icon-btn {
         if (cCur) $('cHijriMonth').value = cCur;
       }
       function initHeaderAndHijri() {
+        if ($('printSheetLogo')) $('printSheetLogo').src = WAKER_BANNER_URI;
         const iso = getTodayIso();
         $('todayLine').innerHTML = `${getWeekday(iso)} • <span dir="ltr">${iso}</span> م • <span class="hijri-val">${formatHijriNumeric(toHijriParts(iso))}</span>`;
         populateHijriMonthOptions();
@@ -3339,8 +3355,8 @@ body.sidebar-collapsed .icon-btn {
           </table>
           ${$('cNotes').value ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>ملاحظات:</strong> ${escapeHtml($('cNotes').value)}</div>` : ''}
           <div class="cp-end">
-            <div class="cp-end-sign">توقيع العميل<div class="cp-sign-line"></div></div>
-            <div class="cp-end-stamp"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /><div>توقيع الإدارة والختم</div></div>
+            <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
+            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div>
           </div>
         `;
         document.body.classList.add('printing-contract');
@@ -3404,8 +3420,8 @@ body.sidebar-collapsed .icon-btn {
           </table>
           ${data.paymentNote ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>تفاصيل الدفع:</strong> ${escapeHtml(data.paymentNote)}</div>` : ''}
           <div class="cp-end">
-            <div class="cp-end-sign">توقيع العميل<div class="cp-sign-line"></div></div>
-            <div class="cp-end-stamp"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /><div>توقيع الإدارة والختم</div></div>
+            <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
+            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div>
           </div>`;
       }
       function statementReady(data) {
@@ -3457,7 +3473,10 @@ body.sidebar-collapsed .icon-btn {
   .cp-grid th { background: #F5EFE3; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .cp-sign { display: flex; justify-content: space-between; margin-top: 30px; font-size: 12px; font-weight: 700; }
   .cp-end { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-top: 26px; padding-top: 14px; border-top: 2px solid #A9833D; font-size: 12px; font-weight: 700; }
-  .cp-end-sign { width: 38%; text-align: center; } .cp-sign-line { border-top: 1px dashed #444; margin-top: 46px; }
+  .cp-end { align-items: stretch; }
+  .cp-end-sign, .cp-end-stamp { width: 38%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .cp-end-label { margin-bottom: 6px; } .cp-sign-space { flex: 1; min-height: 84px; width: 100%; }
+  .cp-sign-line { width: 100%; border-top: 1px dashed #444; }
   .cp-end-stamp { width: 38%; text-align: center; } .cp-end-stamp .cp-stamp-img { width: 118px; height: 118px; object-fit: contain; }
   .cp-finance th { background: #1E1B18 !important; color: #FFFDF8; text-align: center; }
   .cp-finance td { text-align: center; font-weight: 700; font-size: 14px; }
@@ -3491,8 +3510,14 @@ body.sidebar-collapsed .icon-btn {
         holder.innerHTML = buildStatementBodyHtml(data);
         document.body.appendChild(holder);
         try {
-          const canvas = await html2canvas(holder, { scale: 1.6, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
-          const imgData = canvas.toDataURL('image/jpeg', 0.72);
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          await Promise.race([
+            Promise.all([...holder.querySelectorAll('img')].map(img =>
+              img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; }))),
+            new Promise(res => setTimeout(res, 900))
+          ]);
+          const canvas = await html2canvas(holder, { scale: 2.4, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
+          const imgData = canvas.toDataURL('image/jpeg', 0.88);
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
           const pageW = 210, pageH = 297, margin = 8;
@@ -3534,6 +3559,8 @@ body.sidebar-collapsed .icon-btn {
         if (typeof XLSX === 'undefined') { showToast('تعذر تحميل مكتبة Excel، تأكد من اتصال الإنترنت.', true); return; }
         let cumulative = 0;
         const rows = [
+          ['ضيافة وكر الصقر'],
+          ['0501696023 - 0503239555'],
           ['كشف حساب ومستند دفعات للعميل'],
           ['رقم العقد', data.contractNo || '—'],
           ['اسم العميل', data.clientName], ['القبيلة', data.tribe || '—'], ['أسماء العرسان', data.coupleNames || '—'],
@@ -3576,9 +3603,9 @@ body.sidebar-collapsed .icon-btn {
             <tr><th>تاريخ الدفعة</th><td dir="ltr" style="text-align:right;">${escapeHtml(String(pay.date || '').replace('T', ' '))}</td><th>مرجع / ملاحظة</th><td>${escapeHtml(pay.note || '—')}</td><th>المتبقي بعد الدفعة</th><td style="font-weight:700;color:${remainingAfter > 0 ? '#B91C1C' : '#1D6E55'};">${fmtMoney(remainingAfter)} ريال</td></tr>
             <tr><th>الصالة</th><td>${escapeHtml(data.hallName || '—')}</td><th>البكج</th><td>${escapeHtml(data.packageName || '—')}</td><th>الإجمالي الصافي للعقد</th><td>${fmtMoney(data.net)} ريال</td></tr>
           </table>
-          <div class="cp-sign">
-            <div>توقيع العميل</div>
-            <div class="cp-stamp-box"><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" />توقيع الإدارة والختم</div>
+          <div class="cp-end">
+            <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
+            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div>
           </div>`;
         document.body.classList.add('printing-contract');
         window.print();
