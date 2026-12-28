@@ -2002,6 +2002,31 @@ body.sidebar-collapsed .icon-btn {
       #pageContracts .contract-save-bar { border-radius: 18px; padding: 14px 16px; }
     }
 
+  
+    /* صور العقد الإضافية */
+    .contract-images-box { border: 1.5px dashed var(--gold-border); border-radius: 14px; padding: 12px; background: #FFFDF8; }
+    .contract-images-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .contract-images-hint { font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; }
+    .contract-images-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 12px; }
+    .contract-images-grid:empty { margin-top: 0; }
+    .contract-image-thumb { position: relative; margin: 0; border: 1px solid var(--gold-border); border-radius: 12px; overflow: hidden; background: #FFFFFF; }
+    .contract-image-thumb img { width: 100%; height: 96px; object-fit: cover; display: block; }
+    .contract-image-thumb figcaption { font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); padding: 6px 8px; text-align: center; }
+    .contract-image-del {
+      position: absolute; top: 6px; inset-inline-end: 6px; width: 26px; height: 26px;
+      border-radius: 50%; border: none; background: rgba(30,27,24,0.82); color: #FFFDF8;
+      font-size: 13px; font-weight: 800; cursor: pointer; line-height: 1;
+    }
+    /* ورقة الصور في الطباعة وPDF */
+    .cp-images-page { margin-top: 26px; }
+    .cp-images-title { font-size: 17px; font-weight: 700; color: #1E1B18; text-align: center; }
+    .cp-images-sub { font-size: 12px; color: #6B5D4F; text-align: center; margin: 4px 0 16px; }
+    .cp-images-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cp-image-fig { margin: 0; border: 1px solid #E5D6B8; border-radius: 10px; padding: 8px; background: #FFFFFF; page-break-inside: avoid; }
+    .cp-image-fig img { width: 100%; max-height: 330px; object-fit: contain; display: block; }
+    .cp-image-fig figcaption { text-align: center; font-size: 11px; color: #6B5D4F; margin-top: 6px; font-weight: 600; }
+    @media print { .cp-images-page { page-break-before: always; } }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -2466,6 +2491,18 @@ body.sidebar-collapsed .icon-btn {
                 </div>
 
                 <div class="field" style="margin-top:16px;">
+                  <label>صور إضافية للعقد</label>
+                  <div class="contract-images-box">
+                    <div class="contract-images-head">
+                      <button type="button" class="btn btn-outline btn-sm admin-only" id="addContractImagesBtn">+ إضافة صور</button>
+                      <span class="contract-images-hint" id="cImagesHint">حتى 6 صور، تُضغط تلقائياً قبل الحفظ وتنطبع في ورقة ثانية مع العقد.</span>
+                    </div>
+                    <input type="file" id="cImagesInput" accept="image/*" multiple hidden />
+                    <div class="contract-images-grid" id="cImagesGrid"></div>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:16px;">
                   <label>ملاحظات عامة على العقد</label>
                   <textarea class="soft-input" id="cNotes" placeholder="أي شروط أو ملاحظات إضافية..."></textarea>
                 </div>
@@ -2781,6 +2818,7 @@ body.sidebar-collapsed .icon-btn {
       let mostCrowdedDate = '', currentCrowdSig = '', dismissedCrowdSig = '', hijriInputMode = 'num';
       let currentUserRole = 'admin', currentAccountLabel = '';
       let currentContractItems = [];
+      let currentContractImages = [];
       let unsubscribeBookings = null, unsubscribeContracts = null, unsubscribeSession = null, sessionLoginTime = Date.now();
 
       function randomHex(n = 4) {
@@ -3476,6 +3514,8 @@ body.sidebar-collapsed .icon-btn {
         $('cGregDate').value = getTodayIso();
         syncContractFromGregorian($('cGregDate').value);
         currentContractItems = [];
+        currentContractImages = [];
+        renderContractImages();
         currentContractPayments = [];
         if ($('cPaymentsQuickForm')) $('cPaymentsQuickForm').classList.remove('open');
         if ($('cContractNo')) $('cContractNo').value = '';
@@ -3522,6 +3562,8 @@ body.sidebar-collapsed .icon-btn {
         }
         if ($('cPaymentsQuickForm')) $('cPaymentsQuickForm').classList.remove('open');
         currentContractItems = Array.isArray(c.items) ? c.items.map(x => ({ ...x })) : [];
+        currentContractImages = Array.isArray(c.images) ? c.images.filter(x => x && x.dataUrl) : [];
+        renderContractImages();
         renderContractItems();
         renderPaymentsTable();
         calcContractFinance();
@@ -3657,6 +3699,14 @@ body.sidebar-collapsed .icon-btn {
             <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
             <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><img class="cp-signature" src="${WAKER_SIGNATURE_URI}" alt="توقيع الإدارة" /><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div>
           </div>
+          ${currentContractImages.length ? `
+          <div class="cp-images-page">
+            <div class="cp-images-title">مرفقات العقد — صور إضافية</div>
+            <div class="cp-images-sub">${escapeHtml($('cClientName').value)}${$('cContractNo').value ? ' • رقم العقد ' + escapeHtml($('cContractNo').value) : ''}</div>
+            <div class="cp-images-grid">
+              ${currentContractImages.map((img, i) => `<figure class="cp-image-fig"><img src="${img.dataUrl}" alt="صورة إضافية ${i + 1}" /><figcaption>صورة ${i + 1}</figcaption></figure>`).join('')}
+            </div>
+          </div>` : ''}
         `;
       }
       function printCurrentContract() {
@@ -4169,6 +4219,78 @@ function exportStatementExcelForContract(cObj = null) {
       if ($('addContractCatBtn')) $('addContractCatBtn').addEventListener('click', () => {
         currentContractItems.push({ type: 'cat', name: 'عنوان قسم جديد' }); renderContractItems();
       });
+      /* ===== صور العقد الإضافية: ضغط قبل الحفظ حمايةً لحصة Firebase المجانية ===== */
+      const MAX_CONTRACT_IMAGES = 6;
+      const MAX_IMAGES_TOTAL_CHARS = 650000; // حد أمان داخل مستند Firestore (1 ميجا)
+      function contractImagesTotalChars() {
+        return currentContractImages.reduce((s, x) => s + String(x.dataUrl || '').length, 0);
+      }
+      function renderContractImages() {
+        const grid = $('cImagesGrid'); if (!grid) return;
+        grid.innerHTML = currentContractImages.map((img, i) => `
+          <figure class="contract-image-thumb">
+            <img src="${img.dataUrl}" alt="صورة إضافية ${i + 1}" />
+            <button type="button" class="contract-image-del admin-only" data-ci-img-del="${i}" title="حذف الصورة">✕</button>
+            <figcaption>صورة ${i + 1} • ${Math.max(1, Math.round(String(img.dataUrl).length * 0.75 / 1024))} KB</figcaption>
+          </figure>`).join('');
+        const hint = $('cImagesHint');
+        if (hint) hint.textContent = currentContractImages.length
+          ? `${currentContractImages.length} من ${MAX_CONTRACT_IMAGES} صور • الحجم بعد الضغط ${Math.max(1, Math.round(contractImagesTotalChars() * 0.75 / 1024))} KB • تنطبع في ورقة ثانية مع العقد.`
+          : 'حتى 6 صور، تُضغط تلقائياً قبل الحفظ وتنطبع في ورقة ثانية مع العقد.';
+      }
+      function compressContractImage(file) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            URL.revokeObjectURL(url);
+            let maxDim = 1000, quality = 0.62, dataUrl = '';
+            for (let attempt = 0; attempt < 5; attempt++) {
+              const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+              canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+              if (dataUrl.length <= 150000) break;
+              maxDim = Math.round(maxDim * 0.8); quality = Math.max(0.42, quality - 0.07);
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('تعذرت قراءة الصورة')); };
+          img.src = url;
+        });
+      }
+      if ($('addContractImagesBtn')) $('addContractImagesBtn').addEventListener('click', () => $('cImagesInput').click());
+      if ($('cImagesInput')) $('cImagesInput').addEventListener('change', async e => {
+        const files = [...(e.target.files || [])];
+        e.target.value = '';
+        for (const file of files) {
+          if (currentContractImages.length >= MAX_CONTRACT_IMAGES) {
+            showToast(`الحد الأقصى ${MAX_CONTRACT_IMAGES} صور للعقد الواحد حمايةً لحصة قاعدة البيانات.`, true);
+            break;
+          }
+          try {
+            const dataUrl = await compressContractImage(file);
+            if (contractImagesTotalChars() + dataUrl.length > MAX_IMAGES_TOTAL_CHARS) {
+              showToast('وصل حجم صور هذا العقد للحد الآمن، احذف صورة قبل إضافة غيرها.', true);
+              break;
+            }
+            currentContractImages.push({ name: file.name || '', dataUrl });
+            renderContractImages();
+          } catch { showToast('تعذرت إضافة إحدى الصور.', true); }
+        }
+        if (files.length) showToast('أُضيفت الصور مضغوطة، اضغط حفظ العقد لتثبيتها.');
+      });
+      if ($('cImagesGrid')) $('cImagesGrid').addEventListener('click', e => {
+        const del = e.target.closest('[data-ci-img-del]');
+        if (!del || currentUserRole !== 'admin') return;
+        currentContractImages.splice(Number(del.dataset.ciImgDel), 1);
+        renderContractImages();
+      });
+
       $('addContractItemBtn').addEventListener('click', () => { currentContractItems.push({ name: 'بند جديد', qty: 1, note: '' }); renderContractItems(); });
       $('resetDefaultItemsBtn').addEventListener('click', () => { currentContractItems = DEFAULT_CONTRACT_ITEMS.map(x => ({ ...x })); renderContractItems(); });
       $('newContractBtn').addEventListener('click', resetContractForm);
@@ -4239,7 +4361,7 @@ function exportStatementExcelForContract(cObj = null) {
             contractNo, dueDate: dueDate || '',
             archived: autoArchive,
             paymentNote: $('cPaymentNote').value.trim(), notes: $('cNotes').value.trim(),
-            items: currentContractItems, updatedAt: Date.now()
+            items: currentContractItems, images: currentContractImages, updatedAt: Date.now()
           });
           $('cId').value = id; $('cContractNo').value = contractNo; $('cDueDate').value = dueDate || '';
           $('deleteContractBtn').style.display = 'inline-flex';
