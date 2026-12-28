@@ -1909,6 +1909,21 @@ body.sidebar-collapsed .icon-btn {
       #pageContracts { padding-bottom: 24px; }
     }
 
+  
+    /* ============================================================
+       جوال: القائمة الجانبية مغلقة افتراضياً ولا شيء يطفو فوقها
+       ============================================================ */
+    @media (max-width: 820px) {
+      .sidebar { z-index: 300 !important; }
+      .mobile-nav-backdrop { z-index: 290 !important; }
+      #pageContracts .contract-editor-card,
+      #pageContracts .contract-editor-head,
+      #pageContracts .editor-actions,
+      #pageContracts .menu-wrap { z-index: auto !important; }
+      #pageContracts .menu-dropdown { z-index: 90 !important; }
+      #pageContracts .contract-save-bar { z-index: 40 !important; }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -4571,6 +4586,8 @@ function exportStatementExcelForContract(cObj = null) {
       $('navBookingsBtn').addEventListener('click', () => setMobileDrawer(false));
       $('navContractsBtn').addEventListener('click', () => setMobileDrawer(false));
 
+      setMobileDrawer(false);
+      window.addEventListener('resize', () => { if (window.innerWidth > 820) setMobileDrawer(false); });
       initHeaderAndHijri();
       resetContractForm();
 
