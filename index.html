@@ -4252,7 +4252,18 @@ function exportStatementExcelForContract(cObj = null) {
           $('accountModal').classList.remove('open');
           await window.fb.signOut(window.fb.auth);
           showToast('تم تغيير كلمة المرور وإخراج جميع الجلسات.', true);
-        } catch (err) { $('accountMsg').textContent = 'خطأ: ' + (err.message || err); $('accountMsg').className = 'account-msg err'; }
+        } catch (err) {
+          const code = String(err?.code || '');
+          const friendly =
+            code.includes('invalid-credential') || code.includes('wrong-password') ? 'كلمة المرور الحالية غير صحيحة — رمز الأمان صحيح، تأكد من كلمة مرور حسابك الحالية.'
+            : code.includes('too-many-requests') ? 'محاولات كثيرة، انتظر قليلاً ثم حاول مرة أخرى.'
+            : code.includes('weak-password') ? 'كلمة المرور الجديدة ضعيفة، اختر 6 أحرف فأكثر.'
+            : code.includes('requires-recent-login') ? 'انتهت الجلسة، سجل الخروج وادخل من جديد ثم غيّر كلمة المرور.'
+            : code.includes('permission-denied') ? 'لا توجد صلاحية لقراءة رمز الأمان، تأكد من قواعد Firestore لمستند settings/security.'
+            : 'خطأ: ' + (err.message || err);
+          $('accountMsg').textContent = friendly;
+          $('accountMsg').className = 'account-msg err';
+        }
       });
 
       /* Print Studio (Bookings) */
