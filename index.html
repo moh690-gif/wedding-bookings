@@ -1802,6 +1802,17 @@ body.sidebar-collapsed .icon-btn {
     .cp-items th:nth-child(3), .cp-items td:nth-child(3) { width: 12%; }
     .cp-items th:nth-child(4), .cp-items td:nth-child(4) { width: 30%; }
 
+  
+    /* زر إغلاق العقد والرجوع لعقد جديد */
+    .close-contract-btn {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid var(--gold-border); background: var(--field-bg);
+      color: var(--espresso); font-size: 16px; font-weight: 700; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .close-contract-btn:hover { background: #FDF0EE; color: var(--danger); border-color: #F0C4BE; }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -2053,13 +2064,13 @@ body.sidebar-collapsed .icon-btn {
                     <div class="menu-dropdown" id="exportMenu" role="menu">
                       <button type="button" class="menu-item" id="menuDownloadPdf">تنزيل كشف حساب PDF<span>ملف صغير الحجم جاهز للإرسال للعميل</span></button>
                       <button type="button" class="menu-item" id="menuExportExcel">كشف حساب Excel<span>جدول قابل للتعديل</span></button>
-                      <button type="button" class="menu-item" id="menuDownloadHtml">تنزيل كشف حساب للطباعة<span>ملف يفتح بالمتصفح وفيه زر طباعة</span></button>
                     </div>
                   </div>
                   <span class="editor-actions-sep" aria-hidden="true"></span>
                   <button type="button" class="btn btn-outline btn-sm admin-only" id="restoreContractBtn" style="display:none;">استرجاع للنشطة</button>
                   <button type="button" class="btn btn-outline btn-sm admin-only" id="deleteContractBtn" style="color:var(--danger); display:none;">حذف العقد</button>
                   <button type="button" class="btn btn-gold btn-sm admin-only" id="saveContractBtn">حفظ العقد</button>
+                  <button type="button" class="close-contract-btn" id="closeContractBtn" title="إغلاق العقد والبدء بعقد جديد" aria-label="إغلاق العقد والبدء بعقد جديد">✕</button>
                 </div>
               </div>
 
@@ -3991,7 +4002,6 @@ body.sidebar-collapsed .icon-btn {
       if ($('menuPrintStatement')) $('menuPrintStatement').addEventListener('click', () => printStatementPdfForContract(null));
       if ($('menuDownloadPdf')) $('menuDownloadPdf').addEventListener('click', () => downloadStatementPdfForContract(null));
       if ($('menuExportExcel')) $('menuExportExcel').addEventListener('click', () => exportStatementExcelForContract(null));
-      if ($('menuDownloadHtml')) $('menuDownloadHtml').addEventListener('click', () => downloadStatementForContract(null));
       if ($('saveContractBtnBottom')) $('saveContractBtnBottom').addEventListener('click', () => $('saveContractBtn').click());
 
       async function saveContractNow(successMessage = '') {
@@ -4027,6 +4037,11 @@ body.sidebar-collapsed .icon-btn {
         } catch (err) { showToast('تعذر حفظ العقد: ' + err.message, true); return false; }
       }
       $('saveContractBtn').addEventListener('click', () => saveContractNow());
+      if ($('closeContractBtn')) $('closeContractBtn').addEventListener('click', () => {
+        resetContractForm();
+        document.querySelector('.contract-editor-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('أُغلق العقد — هذا عقد جديد جاهز.');
+      });
       async function autoSaveAfterPayment(message) {
         if (currentUserRole !== 'admin') { showToast(message); return false; }
         if (!$('cClientName').value.trim() || !$('cHallName').value.trim() || !$('cPackageName').value.trim()) {
