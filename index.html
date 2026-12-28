@@ -1924,6 +1924,51 @@ body.sidebar-collapsed .icon-btn {
       #pageContracts .contract-save-bar { z-index: 40 !important; }
     }
 
+  
+    /* ============================================================
+       إصلاح جوال حقيقي بعد التصوير: لا فيض ولا قص في العقود
+       ============================================================ */
+    @media (max-width: 768px) {
+      #pageContracts .contract-editor-body {
+        display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px;
+      }
+      #pageContracts .contract-section {
+        min-width: 0; max-width: 100%; overflow: hidden;
+      }
+      #pageContracts .contract-section *, #pageContracts .contracts-list-card * { min-width: 0; }
+      #pageContracts .grid-3, #pageContracts .grid-4 {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      #pageContracts .date-sync-bar { grid-template-columns: minmax(0, 1fr) !important; }
+      #pageContracts .finance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #pageContracts .summary-stat { flex: 0 0 46%; }
+      /* أزرار رأس المحرر في شبكة متساوية وزر الإكس معها في نفس الصف */
+      #pageContracts .editor-actions {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%;
+      }
+      #pageContracts .editor-actions .menu-wrap,
+      #pageContracts .editor-actions .btn { flex: none; width: 100%; }
+      #pageContracts .close-contract-btn { width: 100%; height: 46px; border-radius: 12px; }
+      /* القائمة الجانبية: زر الخروج ظاهر دائماً أسفلها */
+      .sidebar { height: 100dvh !important; overflow-y: auto !important; }
+      .sidebar-foot {
+        position: sticky; bottom: 0; background: #FFFFFF;
+        padding-bottom: calc(4px + env(safe-area-inset-bottom)) !important;
+      }
+    }
+
+  
+    @media (max-width: 768px) {
+      /* المؤشرات شبكة عمودين واضحة بدل تمرير مقصوص */
+      #pageContracts .contracts-summary-band {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        overflow: visible; padding: 16px; row-gap: 18px;
+      }
+      #pageContracts .summary-stat { flex: none; padding: 2px 8px; }
+      /* أزرار المحرر عمودان متساويان */
+      #pageContracts .editor-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -4667,7 +4712,7 @@ function exportStatementExcelForContract(cObj = null) {
             $('fbPassword').value = '';
           } catch { $('fbAuthErr').textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة.'; $('fbAuthErr').style.display = 'block'; }
         });
-        $('fbLogoutBtn').addEventListener('click', () => window.fb.signOut(window.fb.auth));
+        $('fbLogoutBtn').addEventListener('click', () => { setMobileDrawer(false); window.fb.signOut(window.fb.auth); });
       }
       
       function exportBookingsToExcel(list, fileLabel = 'سجل_الحجوزات') {
