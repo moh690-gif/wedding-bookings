@@ -1970,98 +1970,36 @@ body.sidebar-collapsed .icon-btn {
     }
 
   
+  
     /* ============================================================
-       جوال: صفحة العقود بمستوى تطبيق فاخر
+       جوال: ترتيب صفحة العقود بنفس الستايل، مثل صفحة الحجوزات
        ============================================================ */
     @media (max-width: 768px) {
-      #pageContracts .topbar h1, #pageContracts .brand-title h1 { font-size: 1.45rem; letter-spacing: -0.01em; }
-      #pageContracts #newContractBtn {
-        background: linear-gradient(135deg, #C29A4B, #8D6A2B); color: #FFFDF8; border: none;
-        border-radius: 16px; height: 52px; font-weight: 800; font-size: 1rem;
-        box-shadow: 0 12px 26px rgba(141, 106, 43, 0.35);
-      }
-      #pageContracts .fill-booking-select { border-radius: 16px; height: 52px; }
-
-      /* شريط المؤشرات: لوحة غامقة فاخرة ببطاقات زجاجية */
-      #pageContracts .contracts-summary-band {
-        background: linear-gradient(150deg, #2A241E 0%, #1E1B18 55%, #171310 100%);
-        border: 1px solid rgba(194, 154, 75, 0.45); border-radius: 24px;
-        padding: 18px 14px; gap: 12px; row-gap: 12px;
-        box-shadow: 0 20px 44px rgba(30, 27, 24, 0.30);
-      }
-      #pageContracts .summary-stat {
-        background: rgba(255, 253, 248, 0.055);
-        border: 1px solid rgba(255, 253, 248, 0.10);
-        border-radius: 18px; padding: 14px 12px; text-align: center;
-      }
-      #pageContracts .summary-stat .lbl { color: #D8BE8A; font-size: 0.78rem; font-weight: 700; }
-      #pageContracts .summary-stat .val { color: #FFFDF8; font-size: 1.55rem; font-weight: 800; line-height: 1.25; }
-      #pageContracts .summary-stat .sub { color: rgba(255, 253, 248, 0.62); font-size: 0.74rem; }
-      #pageContracts .summary-stat.paid .val { color: #7FE3C0; }
-      #pageContracts .summary-stat.remaining .val { color: #FFC4B8; }
-      #pageContracts .summary-stat.overdue.has-overdue { background: rgba(185, 28, 28, 0.20); border-color: rgba(255, 180, 168, 0.45); }
-
-      /* بطاقتا القائمة والمحرر */
+      #pageContracts .contract-layout { gap: 16px; }
       #pageContracts .contracts-list-card, #pageContracts .contract-editor-card {
-        border-radius: 24px; border: 1px solid var(--gold-border);
-        box-shadow: 0 16px 38px rgba(30, 27, 24, 0.10);
+        border-radius: 20px; box-shadow: var(--shadow-sm);
       }
-      #pageContracts .contracts-subtabs {
-        background: var(--field-bg); border: 1px solid var(--line);
-        border-radius: 16px; padding: 4px; gap: 4px;
-      }
-      #pageContracts .c-subtab { border: none; border-radius: 12px; height: 46px; font-weight: 800; background: transparent; }
-      #pageContracts .c-subtab.active {
-        background: linear-gradient(135deg, #2A241E, #1E1B18); color: #FFFDF8;
-        box-shadow: 0 8px 18px rgba(30, 27, 24, 0.28);
-      }
-      #pageContracts .contract-item {
-        border-radius: 18px; border: 1px solid var(--gold-border);
-        box-shadow: 0 8px 20px rgba(30, 27, 24, 0.06); padding: 16px;
-      }
-      #pageContracts .contract-item.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(169, 131, 61, 0.35), 0 12px 26px rgba(30,27,24,0.10); }
-
-      /* رأس المحرر وأزراره */
-      #pageContracts .contract-editor-head { padding: 18px 16px 14px; }
-      #pageContracts .contract-editor-title-wrap strong { font-size: 1.18rem; }
-      #pageContracts .editor-actions .btn {
-        height: 50px; border-radius: 14px; font-weight: 800; font-size: 0.94rem;
-      }
-      #pageContracts #saveContractBtn {
-        background: linear-gradient(135deg, #C29A4B, #8D6A2B); border: none; color: #FFFDF8;
-        box-shadow: 0 10px 22px rgba(141, 106, 43, 0.32);
-      }
-      #pageContracts .close-contract-btn { height: 50px; border-radius: 14px; font-size: 18px; }
-
-      /* الأقسام الثلاثة */
+      #pageContracts .contracts-list-head { padding: 16px 16px 12px; }
+      #pageContracts .contracts-list-body { padding: 12px; display: grid; gap: 10px; }
+      #pageContracts .contract-item { margin: 0; padding: 14px 16px; border-radius: 16px; }
+      #pageContracts .contract-editor-head { padding: 18px 16px 14px; gap: 14px; }
+      #pageContracts .contract-editor-body { padding: 14px; gap: 14px; background: #FAF6EE; }
       #pageContracts .contract-section {
-        border-radius: 20px; border: 1px solid var(--gold-border);
-        background: linear-gradient(180deg, #FFFDF8, #FBF7EF);
-        box-shadow: 0 10px 24px rgba(30, 27, 24, 0.05); padding: 18px 14px;
+        background: #FFFFFF; border: 1px solid var(--line); border-radius: 18px;
+        padding: 18px 16px; box-shadow: none;
       }
-      #pageContracts .contract-sec-title { font-size: 1.02rem; font-weight: 800; }
-      #pageContracts .soft-input {
-        background: #FFFFFF; border: 1.5px solid var(--gold-border); border-radius: 14px;
-      }
-      #pageContracts .soft-input:focus {
-        border-color: var(--gold); box-shadow: 0 0 0 4px rgba(169, 131, 61, 0.18); outline: none;
-      }
-      #pageContracts .finance-grid {
-        background: #FFFFFF; border: 1px solid var(--gold-border); border-radius: 18px;
-      }
-      #pageContracts .pay-form { border-radius: 18px; box-shadow: 0 10px 24px rgba(30,27,24,0.06); }
-
-      /* شريط الحفظ العائم الزجاجي */
-      #pageContracts .contract-save-bar {
-        background: rgba(30, 27, 24, 0.94); backdrop-filter: blur(14px);
-        border: 1px solid rgba(194, 154, 75, 0.45); border-radius: 20px;
-        box-shadow: 0 20px 44px rgba(30, 27, 24, 0.38); padding: 14px;
-      }
-      #pageContracts .contract-save-bar .btn-gold {
-        background: linear-gradient(135deg, #C29A4B, #8D6A2B); border: none;
-        border-radius: 14px; height: 52px; font-weight: 800;
-        box-shadow: 0 10px 22px rgba(141, 106, 43, 0.40);
-      }
+      #pageContracts .contract-sec-title { margin-bottom: 14px; }
+      #pageContracts .field { margin-bottom: 14px; }
+      #pageContracts .field:last-child { margin-bottom: 0; }
+      #pageContracts .grid-3, #pageContracts .grid-4 { gap: 0; }
+      #pageContracts .date-sync-bar { gap: 12px; }
+      #pageContracts .finance-grid { padding: 14px; gap: 12px; border-radius: 16px; }
+      #pageContracts .payments-summary { gap: 10px; }
+      #pageContracts .pay-form { padding: 16px; border-radius: 16px; }
+      #pageContracts .editor-actions { gap: 10px; }
+      #pageContracts .editor-actions .btn, #pageContracts .close-contract-btn { height: 48px; border-radius: 12px; }
+      #pageContracts .contracts-summary-band { border-radius: 20px; padding: 18px 14px; }
+      #pageContracts .contract-save-bar { border-radius: 18px; padding: 14px 16px; }
     }
 
   </style>
