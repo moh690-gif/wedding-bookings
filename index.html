@@ -1777,6 +1777,31 @@ body.sidebar-collapsed .icon-btn {
       margin-inline-start: -26px; position: relative; z-index: 1; opacity: 0.95;
     }
 
+  
+    /* ============================================================
+       تساوي أعمدة جداول المستندات على خطوط واحدة
+       ============================================================ */
+    #contractPrintArea .cp-grid, .pdf-render-area .cp-grid { table-layout: fixed; }
+    #contractPrintArea .cp-grid th, .pdf-render-area .cp-grid th { white-space: normal; }
+    #contractPrintArea .cp-grid td, .pdf-render-area .cp-grid td { overflow-wrap: break-word; }
+    /* جداول البيانات: عنوان 13% وقيمة 20.33% بالتناوب في كل الجداول */
+    .cp-meta th:nth-child(odd), .cp-info th:nth-child(odd) { width: 13%; }
+    .cp-meta td:nth-child(even), .cp-info td:nth-child(even) { width: 20.333%; }
+    /* جدول الحساب: خمسة أعمدة متساوية */
+    .cp-finance th, .cp-finance td { width: 20%; }
+    /* جدول الدفعات */
+    .cp-payments th:nth-child(1), .cp-payments td:nth-child(1) { width: 5%; }
+    .cp-payments th:nth-child(2), .cp-payments td:nth-child(2) { width: 15%; }
+    .cp-payments th:nth-child(3), .cp-payments td:nth-child(3) { width: 14%; }
+    .cp-payments th:nth-child(4), .cp-payments td:nth-child(4) { width: 20%; }
+    .cp-payments th:nth-child(5), .cp-payments td:nth-child(5) { width: 28%; }
+    .cp-payments th:nth-child(6), .cp-payments td:nth-child(6) { width: 18%; }
+    /* جدول بنود الضيافة في العقد */
+    .cp-items th:nth-child(1), .cp-items td:nth-child(1) { width: 6%; }
+    .cp-items th:nth-child(2), .cp-items td:nth-child(2) { width: 52%; }
+    .cp-items th:nth-child(3), .cp-items td:nth-child(3) { width: 12%; }
+    .cp-items th:nth-child(4), .cp-items td:nth-child(4) { width: 30%; }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -3404,18 +3429,18 @@ body.sidebar-collapsed .icon-btn {
         }).join('');
         $('contractPrintArea').innerHTML = `
           ${buildPrintBannerHtml('عقد اتفاقية ضيافة')}
-          <table class="cp-grid">
+          <table class="cp-grid cp-info">
             <tr><th>اسم العميل</th><td>${escapeHtml($('cClientName').value)}</td><th>القبيلة</th><td>${escapeHtml($('cTribe').value || '—')}</td><th>أسماء العرسان</th><td>${escapeHtml($('cCoupleNames').value || '—')}</td></tr>
             <tr><th>الجوال 1</th><td dir="ltr">${escapeHtml($('cPhone1').value || '—')}</td><th>الجوال 2</th><td dir="ltr">${escapeHtml($('cPhone2').value || '—')}</td><th>اليوم</th><td>${escapeHtml($('cWeekday').value || '—')}</td></tr>
             <tr><th>الصالة</th><td>${escapeHtml($('cHallName').value)}</td><th>البكج</th><td>${escapeHtml($('cPackageName').value)}</td><th>تفاصيل الدفع</th><td>${escapeHtml($('cPaymentNote').value || '—')}</td></tr>
             <tr><th>رقم العقد</th><td>${escapeHtml($('cContractNo').value || 'يُنشأ عند الحفظ')}</td><th>موعد سداد المتبقي</th><td colspan="3">${escapeHtml($('cDueDate').value || '—')}</td></tr>
           </table>
-          <table class="cp-grid">
+          <table class="cp-grid cp-finance">
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
-            <tr><td style="text-align:center;font-weight:700;">${agreed.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;">${discount.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;">${net.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;">${paid.toLocaleString('en-US')}</td><td style="text-align:center;font-weight:700;color:#B91C1C;">${remaining.toLocaleString('en-US')}</td></tr>
+            <tr><td>${fmtMoney(agreed)} ريال</td><td>${fmtMoney(discount)} ريال</td><td class="cp-net">${fmtMoney(net)} ريال</td><td style="color:#1D6E55;">${fmtMoney(paid)} ريال</td><td style="color:${remaining > 0 ? '#B91C1C' : '#1D6E55'};">${fmtMoney(remaining)} ريال</td></tr>
           </table>
-          <table class="cp-grid">
-            <thead><tr><th style="width:36px;text-align:center;">م</th><th>البيان</th><th style="width:70px;text-align:center;">العدد</th><th>ملاحظات</th></tr></thead>
+          <table class="cp-grid cp-items">
+            <thead><tr><th style="text-align:center;">م</th><th>البيان</th><th style="text-align:center;">العدد</th><th>ملاحظات</th></tr></thead>
             <tbody>${rowsHtml || '<tr><td colspan="4" style="text-align:center;">لا توجد بنود إضافية</td></tr>'}</tbody>
           </table>
           ${$('cNotes').value ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>ملاحظات:</strong> ${escapeHtml($('cNotes').value)}</div>` : ''}
@@ -3469,7 +3494,7 @@ body.sidebar-collapsed .icon-btn {
           <table class="cp-grid cp-meta">
             <tr><th>رقم العقد</th><td>${escapeHtml(data.contractNo || '—')}</td><th>حالة السداد</th><td>${escapeHtml(statusText)}</td><th>تاريخ إصدار الكشف</th><td>${getTodayIso()}</td></tr>
           </table>
-          <table class="cp-grid">
+          <table class="cp-grid cp-info">
             <tr><th>اسم العميل</th><td>${escapeHtml(data.clientName || '—')}</td><th>القبيلة</th><td>${escapeHtml(data.tribe || '—')}</td><th>أسماء العرسان</th><td>${escapeHtml(data.coupleNames || '—')}</td></tr>
             <tr><th>الجوال</th><td dir="ltr">${escapeHtml(data.phone1 || '—')}</td><th>الصالة</th><td>${escapeHtml(data.hallName || '—')}</td><th>البكج</th><td>${escapeHtml(data.packageName || '—')}</td></tr>
             <tr><th>تاريخ المناسبة</th><td>${escapeHtml(data.weekday || '')} ${escapeHtml(data.gregDate || '—')} م</td><th>الهجري</th><td>${escapeHtml(data.hijriDate || '—')}</td><th>موعد سداد المتبقي</th><td>${escapeHtml(data.dueDate || '—')}</td></tr>
@@ -3549,6 +3574,16 @@ body.sidebar-collapsed .icon-btn {
   .cp-sign-space { min-height: 40px; }
   .cp-finance th { background: #1E1B18 !important; color: #FFFDF8; text-align: center; }
   .cp-finance td { text-align: center; font-weight: 700; font-size: 14px; }
+  .cp-grid { table-layout: fixed; }
+  .cp-meta th:nth-child(odd), .cp-info th:nth-child(odd) { width: 13%; }
+  .cp-meta td:nth-child(even), .cp-info td:nth-child(even) { width: 20.333%; }
+  .cp-finance th, .cp-finance td { width: 20%; }
+  .cp-payments th:nth-child(1), .cp-payments td:nth-child(1) { width: 5%; }
+  .cp-payments th:nth-child(2), .cp-payments td:nth-child(2) { width: 15%; }
+  .cp-payments th:nth-child(3), .cp-payments td:nth-child(3) { width: 14%; }
+  .cp-payments th:nth-child(4), .cp-payments td:nth-child(4) { width: 20%; }
+  .cp-payments th:nth-child(5), .cp-payments td:nth-child(5) { width: 28%; }
+  .cp-payments th:nth-child(6), .cp-payments td:nth-child(6) { width: 18%; }
   .cp-sign div { width: 42%; border-top: 1px dashed #444; padding-top: 8px; text-align: center; }
   .cp-stamp-box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 120px; }
   .cp-stamp-img { width: 124px; height: 124px; object-fit: contain; opacity: 0.92; margin-bottom: 4px; }
@@ -3665,7 +3700,7 @@ body.sidebar-collapsed .icon-btn {
         const remainingAfter = data.net - cumulative;
         $('contractPrintArea').innerHTML = `
           ${buildPrintBannerHtml('سند قبض')}
-          <table class="cp-grid">
+          <table class="cp-grid cp-info">
             <tr><th>رقم العقد</th><td>${escapeHtml(data.contractNo || '—')}</td><th>رقم الدفعة</th><td>${index + 1}</td><th>تاريخ إصدار السند</th><td>${getTodayIso()}</td></tr>
             <tr><th>استلمنا من العميل</th><td colspan="3">${escapeHtml(data.clientName || '—')}</td><th>الجوال</th><td dir="ltr">${escapeHtml(data.phone1 || '—')}</td></tr>
             <tr><th>مبلغ وقدره</th><td colspan="3" style="font-weight:700;font-size:14px;">${fmtMoney(pay.amount)} ريال</td><th>طريقة الدفع</th><td>${escapeHtml(pay.method || 'كاش')}</td></tr>
