@@ -1813,6 +1813,81 @@ body.sidebar-collapsed .icon-btn {
     }
     .close-contract-btn:hover { background: #FDF0EE; color: var(--danger); border-color: #F0C4BE; }
 
+  
+    /* ============================================================
+       الجوال فقط: صفحة العقود كتطبيق — اللابتوب لا يتغير إطلاقاً
+       ============================================================ */
+    @media (max-width: 768px) {
+      #pageContracts { padding-bottom: 96px; }
+      #pageContracts .topbar { flex-direction: column; align-items: stretch; gap: 10px; }
+      #pageContracts .fill-booking-select, #pageContracts #newContractBtn { width: 100%; min-width: 0; height: 48px; }
+
+      /* شريط المؤشرات: تمرير أفقي بلمسة تطبيق */
+      #pageContracts .contracts-summary-band {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+        gap: 0; padding: 14px 6px; border-radius: 20px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      #pageContracts .contracts-summary-band::-webkit-scrollbar { display: none; }
+      #pageContracts .summary-stat { flex: 0 0 42%; scroll-snap-align: start; padding: 2px 12px; }
+      #pageContracts .summary-stat .val { font-size: 1.25rem; }
+
+      /* عمود واحد: القائمة ثم المحرر */
+      #pageContracts .contract-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      #pageContracts .contracts-list-card, #pageContracts .contract-editor-card { border-radius: 20px; }
+      #pageContracts .contracts-list-body { max-height: 46vh; }
+      #pageContracts .contract-item { border-radius: 16px; padding: 14px; }
+      #pageContracts .contracts-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      #pageContracts .c-subtab { height: 44px; border-radius: 12px; }
+
+      /* رأس المحرر وأزراره */
+      #pageContracts .contract-editor-head { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; }
+      #pageContracts .editor-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+      #pageContracts .editor-actions .menu-wrap { flex: 1 1 28%; }
+      #pageContracts .editor-actions .btn { flex: 1 1 28%; height: 46px; border-radius: 12px; font-size: 0.9rem; }
+      #pageContracts .editor-actions .menu-btn { width: 100%; }
+      #pageContracts .editor-actions-sep { display: none; }
+      #pageContracts .close-contract-btn { width: 46px; height: 46px; border-radius: 12px; }
+      #pageContracts .menu-dropdown { min-width: min(280px, 84vw); border-radius: 16px; }
+      #pageContracts .menu-item { padding: 14px 16px; font-size: 0.95rem; }
+
+      /* الأقسام والحقول: لمس مريح وبدون زوم آيفون */
+      #pageContracts .contract-editor-body { padding: 12px; display: grid; gap: 12px; }
+      #pageContracts .contract-section { padding: 16px 14px; border-radius: 18px; }
+      #pageContracts input, #pageContracts select, #pageContracts textarea { font-size: 16px !important; }
+      #pageContracts .soft-input, #pageContracts select.soft-input { height: 50px; border-radius: 14px; }
+      #pageContracts textarea.soft-input { height: auto; min-height: 76px; }
+      #pageContracts .field label { font-size: 0.86rem; margin-bottom: 6px; }
+
+      /* الملخص المالي: عمودان والمتبقي بعرض كامل */
+      #pageContracts .finance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+      #pageContracts .finance-grid .field:last-child { grid-column: 1 / -1; }
+      #pageContracts .finance-grid .soft-input, #pageContracts .finance-result-box { height: 50px; border-radius: 14px; }
+
+      /* نموذج الدفعة */
+      #pageContracts .pay-form { padding: 14px; border-radius: 16px; }
+      #pageContracts .pay-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      #pageContracts .pay-method-chips, #pageContracts .pay-quick { flex-wrap: wrap; }
+      #pageContracts .pay-method-chip, #pageContracts .pay-quick-btn, #pageContracts .pay-chip-btn { min-height: 44px; border-radius: 12px; }
+      #pageContracts .pay-form-actions .btn { flex: 1; height: 50px; border-radius: 14px; }
+      #pageContracts .payments-table-wrap { border-radius: 14px; -webkit-overflow-scrolling: touch; }
+      #pageContracts .payments-table { min-width: 560px; }
+      #pageContracts .payments-table th, #pageContracts .payments-table td { padding: 10px; }
+
+      /* بنود الضيافة */
+      #pageContracts .c-items-table-wrap, #pageContracts .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      #pageContracts .c-items-table { min-width: 520px; }
+      #pageContracts .c-items-table input { height: 44px; border-radius: 10px; }
+
+      /* شريط الحفظ: ثابت أسفل الشاشة كتطبيق */
+      #pageContracts .contract-save-bar {
+        position: fixed; inset-inline: 10px; bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 60; border-radius: 18px; padding: 12px 14px; flex-wrap: nowrap;
+      }
+      #pageContracts .contract-save-bar .save-summary { font-size: 0.8rem; line-height: 1.5; }
+      #pageContracts .contract-save-bar .btn-gold { height: 50px; padding: 0 26px; border-radius: 14px; flex-shrink: 0; }
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
