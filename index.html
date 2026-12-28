@@ -2568,7 +2568,7 @@ body.sidebar-collapsed .icon-btn {
         <div class="field"><label>كلمة المرور الجديدة (6 أحرف فأكثر)</label><input type="password" class="soft-input" id="accNewPass" minlength="6" required autocomplete="new-password" /></div>
         <div class="field"><label>تأكيد كلمة المرور الجديدة</label><input type="password" class="soft-input" id="accConfirmPass" minlength="6" required autocomplete="new-password" /></div>
         <div class="field"><label>رمز الأمان</label><input type="password" class="soft-input" id="accSecurityHint" required autocomplete="off" placeholder="أدخل رمز الأمان السري" /></div>
-        <div class="modal-actions"><button type="submit" class="btn btn-gold" id="savePasswordBtn" style="width:100%;">حفظ كلمة المرور وإخراج الجميع</button></div>
+        <div class="modal-actions"><button type="submit" class="btn btn-gold" id="savePasswordBtn" style="width:100%;">حفظ كلمة المرور وإخراج الباقين</button></div>
       </form>
     </div>
   </div>
@@ -4248,10 +4248,12 @@ function exportStatementExcelForContract(cObj = null) {
           }
           await window.fb.reauthenticateWithCredential(user, window.fb.EmailAuthProvider.credential(user.email, curPass));
           await window.fb.updatePassword(user, newPass);
-          await window.fb.setDoc(window.fb.doc(window.fb.db, 'settings', 'session'), { forceLogoutAt: Date.now() }, { merge: true });
+          const forceLogoutAt = Date.now();
+          sessionLoginTime = forceLogoutAt; // جلستي الحالية تبقى، والباقون يخرجون
+          await window.fb.setDoc(window.fb.doc(window.fb.db, 'settings', 'session'), { forceLogoutAt }, { merge: true });
           $('accountModal').classList.remove('open');
-          await window.fb.signOut(window.fb.auth);
-          showToast('تم تغيير كلمة المرور وإخراج جميع الجلسات.', true);
+          $('changePasswordForm').reset();
+          showToast('تم تغيير كلمة المرور وإخراج باقي الجلسات، وأنت باقٍ داخل حسابك ✓');
         } catch (err) {
           const code = String(err?.code || '');
           const friendly =
