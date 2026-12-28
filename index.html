@@ -8,7 +8,7 @@
   <title>سجل الحجوزات والعقود</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #F7F4EE;
@@ -1713,6 +1713,33 @@ body.sidebar-collapsed .icon-btn {
     .cp-end-stamp .cp-stamp-img { width: 108px; height: 108px; object-fit: contain; opacity: 0.94; }
     .sheet-logo { max-height: 72px; width: auto; max-width: 280px; object-fit: contain; }
 
+  
+    /* ============================================================
+       خط مستندات الطباعة والتصدير: نفس خط الموقع لكن أخف
+       ============================================================ */
+    #contractPrintArea, .pdf-render-area {
+      font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 300;
+    }
+    #contractPrintArea .cp-grid, .pdf-render-area .cp-grid { font-weight: 300; }
+    #contractPrintArea .cp-grid th, .pdf-render-area .cp-grid th { font-weight: 500; }
+    #contractPrintArea .cp-grid td, .pdf-render-area .cp-grid td { font-weight: 300; }
+    #contractPrintArea .cp-meta td, .pdf-render-area .cp-meta td { font-weight: 500; }
+    #contractPrintArea .cp-finance th, .pdf-render-area .cp-finance th { font-weight: 500; }
+    #contractPrintArea .cp-finance td, .pdf-render-area .cp-finance td { font-weight: 500; }
+    #contractPrintArea .cp-payments tfoot td, .pdf-render-area .cp-payments tfoot td { font-weight: 500; }
+    .cp-end { margin-top: 18px; padding-top: 10px; font-weight: 400; }
+    .cp-end-label { font-weight: 500; margin-bottom: 2px; }
+    .cp-sign-space { min-height: 46px; }
+    .cp-sign-stamp-wrap {
+      position: relative; display: flex; align-items: flex-end; justify-content: center;
+      min-height: 86px; width: 100%;
+    }
+    .cp-signature { width: 158px; height: 50px; margin-bottom: 8px; }
+    .cp-end-stamp .cp-stamp-img {
+      width: 82px; height: 82px; margin-inline-start: -34px; opacity: 0.94;
+    }
+
   </style>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -3356,7 +3383,7 @@ body.sidebar-collapsed .icon-btn {
           ${$('cNotes').value ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>ملاحظات:</strong> ${escapeHtml($('cNotes').value)}</div>` : ''}
           <div class="cp-end">
             <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
-            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div>
+            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><svg class="cp-signature" viewBox="0 0 220 70" fill="none" role="img" aria-label="توقيع الإدارة"><path d="M14 50 C38 12, 56 60, 80 36 C96 20, 104 54, 126 42 C148 30, 164 46, 208 30" stroke="#1D3A8F" stroke-width="2.6" stroke-linecap="round"/><path d="M96 20 C104 34, 108 46, 112 56" stroke="#1D3A8F" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M28 58 C82 68, 152 64, 204 50" stroke="#1D3A8F" stroke-width="1.7" stroke-linecap="round" opacity="0.7"/></svg><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div>
           </div>
         `;
         document.body.classList.add('printing-contract');
@@ -3421,7 +3448,7 @@ body.sidebar-collapsed .icon-btn {
           ${data.paymentNote ? `<div style="border:1px solid #888;padding:8px;font-size:11px;margin-top:8px;"><strong>تفاصيل الدفع:</strong> ${escapeHtml(data.paymentNote)}</div>` : ''}
           <div class="cp-end">
             <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
-            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div>
+            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><svg class="cp-signature" viewBox="0 0 220 70" fill="none" role="img" aria-label="توقيع الإدارة"><path d="M14 50 C38 12, 56 60, 80 36 C96 20, 104 54, 126 42 C148 30, 164 46, 208 30" stroke="#1D3A8F" stroke-width="2.6" stroke-linecap="round"/><path d="M96 20 C104 34, 108 46, 112 56" stroke="#1D3A8F" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M28 58 C82 68, 152 64, 204 50" stroke="#1D3A8F" stroke-width="1.7" stroke-linecap="round" opacity="0.7"/></svg><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div>
           </div>`;
       }
       function statementReady(data) {
@@ -3459,7 +3486,7 @@ body.sidebar-collapsed .icon-btn {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>كشف حساب — ${escapeHtml(data.clientName)}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   * { box-sizing: border-box; }
   body { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif; color: #111; background: #F7F4EE; margin: 0; padding: 18px; }
@@ -3516,8 +3543,8 @@ body.sidebar-collapsed .icon-btn {
               img.complete ? Promise.resolve() : new Promise(res => { img.onload = img.onerror = res; }))),
             new Promise(res => setTimeout(res, 900))
           ]);
-          const canvas = await html2canvas(holder, { scale: 2.4, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
-          const imgData = canvas.toDataURL('image/jpeg', 0.88);
+          const canvas = await html2canvas(holder, { scale: 2.8, useCORS: true, backgroundColor: '#FFFFFF', logging: false });
+          const imgData = canvas.toDataURL('image/jpeg', 0.9);
           const { jsPDF } = window.jspdf;
           const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
           const pageW = 210, pageH = 297, margin = 8;
@@ -3605,7 +3632,7 @@ body.sidebar-collapsed .icon-btn {
           </table>
           <div class="cp-end">
             <div class="cp-end-sign"><div class="cp-end-label">توقيع العميل</div><div class="cp-sign-space"></div><div class="cp-sign-line"></div></div>
-            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div>
+            <div class="cp-end-stamp"><div class="cp-end-label">توقيع الإدارة والختم</div><div class="cp-sign-stamp-wrap"><svg class="cp-signature" viewBox="0 0 220 70" fill="none" role="img" aria-label="توقيع الإدارة"><path d="M14 50 C38 12, 56 60, 80 36 C96 20, 104 54, 126 42 C148 30, 164 46, 208 30" stroke="#1D3A8F" stroke-width="2.6" stroke-linecap="round"/><path d="M96 20 C104 34, 108 46, 112 56" stroke="#1D3A8F" stroke-width="2" stroke-linecap="round" opacity="0.8"/><path d="M28 58 C82 68, 152 64, 204 50" stroke="#1D3A8F" stroke-width="1.7" stroke-linecap="round" opacity="0.7"/></svg><img class="cp-stamp-img" src="${WAKER_STAMP_URI}" alt="ختم وكر الصقر" /></div></div>
           </div>`;
         document.body.classList.add('printing-contract');
         window.print();
@@ -3721,7 +3748,7 @@ body.sidebar-collapsed .icon-btn {
         editingPaymentIndex = -1;
         $('cPaymentsQuickForm').classList.remove('open');
       }
-      function confirmPayment() {
+      async function confirmPayment() {
         const amt = Number(toEnDigits($('pAmount').value));
         if (!amt || amt <= 0) { showToast('أدخل مبلغ دفعة صحيح أكبر من صفر.', true); $('pAmount').focus(); return; }
         const iso = readDateFields('p');
@@ -3736,7 +3763,7 @@ body.sidebar-collapsed .icon-btn {
           currentContractPayments[editingPaymentIndex] = entry;
           closePaymentForm();
           syncPaidFromPayments();
-          showToast('تم حفظ تعديل الدفعة وتحديث الحساب.');
+          await autoSaveAfterPayment('تم حفظ تعديل الدفعة وتحديث الحساب.');
           return;
         }
         const manualPaid = Number($('cPaid').value) || 0;
@@ -3752,7 +3779,7 @@ body.sidebar-collapsed .icon-btn {
         closePaymentForm();
         syncPaidFromPayments();
         const { remaining } = calcContractFinance();
-        showToast(
+        await autoSaveAfterPayment(
           (openingAdded ? 'حُفظ الواصل السابق كرصيد سابق، و' : '') +
           (remaining > 0 ? `تمت إضافة الدفعة. المتبقي الآن ${fmtMoney(remaining)} ريال.`
             : remaining < 0 ? `تمت إضافة الدفعة، وهناك زيادة ${fmtMoney(Math.abs(remaining))} ريال عن الصافي.`
@@ -3799,7 +3826,7 @@ body.sidebar-collapsed .icon-btn {
           $('pAmount').focus();
         });
       });
-      if ($('cPaymentsBody')) $('cPaymentsBody').addEventListener('click', e => {
+      if ($('cPaymentsBody')) $('cPaymentsBody').addEventListener('click', async e => {
         const receiptBtn = e.target.closest('[data-pay-receipt]');
         if (receiptBtn) { printPaymentReceipt(Number(receiptBtn.dataset.payReceipt)); return; }
         const editBtn = e.target.closest('[data-pay-edit]');
@@ -3813,7 +3840,7 @@ body.sidebar-collapsed .icon-btn {
         currentContractPayments.splice(idx, 1);
         if (editingPaymentIndex === idx) closePaymentForm();
         syncPaidFromPayments();
-        showToast('تم حذف الدفعة وتحديث الحساب.');
+        await autoSaveAfterPayment('تم حذف الدفعة وتحديث الحساب.');
       });
 
       $('cItemsBody').addEventListener('input', e => {
@@ -3884,14 +3911,14 @@ body.sidebar-collapsed .icon-btn {
       if ($('menuDownloadHtml')) $('menuDownloadHtml').addEventListener('click', () => downloadStatementForContract(null));
       if ($('saveContractBtnBottom')) $('saveContractBtnBottom').addEventListener('click', () => $('saveContractBtn').click());
 
-      $('saveContractBtn').addEventListener('click', async () => {
-        if (currentUserRole !== 'admin') return;
+      async function saveContractNow(successMessage = '') {
+        if (currentUserRole !== 'admin') return false;
         const clientName = $('cClientName').value.trim(), hallName = $('cHallName').value.trim(), packageName = $('cPackageName').value.trim();
-        if (!clientName || !hallName || !packageName) { showToast('يرجى إدخال اسم العميل والصالة والبكج.', true); return; }
+        if (!clientName || !hallName || !packageName) { showToast('يرجى إدخال اسم العميل والصالة والبكج.', true); return false; }
         const { agreed: agreedAmount, discount: discountAmount, paid: paidAmount, net, remaining } = calcContractFinance();
         const autoArchive = net > 0 && remaining <= 0;
         const dueDate = readDateFields('cDue');
-        if (dueDate === null) { showToast('موعد سداد المتبقي غير مكتمل أو غير صحيح — أكمل اليوم والشهر والسنة أو امسحه.', true); return; }
+        if (dueDate === null) { showToast('موعد سداد المتبقي غير مكتمل أو غير صحيح — أكمل اليوم والشهر والسنة أو امسحه.', true); return false; }
         const contractNo = $('cContractNo').value.trim() || ('C-' + new Date().getFullYear() + '-' + randomHex(2).toUpperCase());
         const id = $('cId').value || ('ct_' + Date.now().toString(36) + randomHex(2));
         try {
@@ -3910,9 +3937,21 @@ body.sidebar-collapsed .icon-btn {
           $('deleteContractBtn').style.display = 'inline-flex';
           calcContractFinance();
           $('restoreContractBtn').style.display = autoArchive ? 'inline-flex' : 'none';
-          showToast(autoArchive ? 'اكتمل السداد وتم نقل العقد للأرشيف تلقائياً.' : 'تم حفظ العقد بنجاح.');
-        } catch (err) { showToast('تعذر حفظ العقد: ' + err.message, true); }
-      });
+          showToast(successMessage
+            ? successMessage + (autoArchive ? ' واكتمل السداد ونُقل العقد للأرشيف.' : '')
+            : (autoArchive ? 'اكتمل السداد وتم نقل العقد للأرشيف تلقائياً.' : 'تم حفظ العقد بنجاح.'));
+          return true;
+        } catch (err) { showToast('تعذر حفظ العقد: ' + err.message, true); return false; }
+      }
+      $('saveContractBtn').addEventListener('click', () => saveContractNow());
+      async function autoSaveAfterPayment(message) {
+        if (currentUserRole !== 'admin') { showToast(message); return; }
+        if (!$('cClientName').value.trim() || !$('cHallName').value.trim() || !$('cPackageName').value.trim()) {
+          showToast(message + ' أكمل اسم العميل والصالة والبكج ثم احفظ العقد أول مرة.', true);
+          return;
+        }
+        await saveContractNow(message + ' وتم حفظ العقد تلقائياً ✓');
+      }
 
       if ($('restoreContractBtn')) $('restoreContractBtn').addEventListener('click', async () => {
         const id = $('cId').value; if (!id || currentUserRole !== 'admin') return;
