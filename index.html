@@ -4370,8 +4370,14 @@ function exportStatementExcelForContract(cObj = null) {
         if (currentUserRole !== 'admin') return false;
         const clientName = $('cClientName').value.trim(), hallName = $('cHallName').value.trim(), packageName = $('cPackageName').value.trim();
         if (!clientName || !hallName || !packageName) { showToast('يرجى إدخال اسم العميل والصالة والبكج.', true); return false; }
-        const imagesChars = currentContractImages.reduce((s, x) => s + String(x.dataUrl || '').length, 0);
-        if (imagesChars > 700000) { showToast('حجم صور العقد كبير على قاعدة البيانات، احذف صورة أو صورتين ثم احفظ.', true); return false; }
+        const validImages = currentContractImages.filter(x => /^(data:image\/|https:\/\/)/.test(String(x?.dataUrl || '')));
+        if (validImages.length !== currentContractImages.length) { showToast('فيه صورة غير صالحة في العقد، احذفها ثم احفظ.', true); return false; }
+        const approxDocBytes = new Blob([JSON.stringify({
+          clientName, hallName, packageName, agreedAmount, discountAmount, paidAmount,
+          items: currentContractItems, payments: currentContractPayments, images: currentContractImages,
+          notes: $('cNotes').value, paymentNote: $('cPaymentNote').value
+        })]).size;
+        if (approxDocBytes > 900000) { showToast('حجم العقد بصوره كبير على قاعدة البيانات، احذف صورة أو صورتين ثم احفظ.', true); return false; }
         const { agreed: agreedAmount, discount: discountAmount, paid: paidAmount, net, remaining } = calcContractFinance();
         const autoArchive = net > 0 && remaining <= 0 && !currentContractRestored;
         const dueDate = readDateFields('cDue');
