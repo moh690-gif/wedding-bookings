@@ -2567,6 +2567,7 @@ body.sidebar-collapsed .icon-btn {
         <div class="field"><label>كلمة المرور الحالية</label><input type="password" class="soft-input" id="accCurrentPassForPass" required autocomplete="current-password" /></div>
         <div class="field"><label>كلمة المرور الجديدة (6 أحرف فأكثر)</label><input type="password" class="soft-input" id="accNewPass" minlength="6" required autocomplete="new-password" /></div>
         <div class="field"><label>تأكيد كلمة المرور الجديدة</label><input type="password" class="soft-input" id="accConfirmPass" minlength="6" required autocomplete="new-password" /></div>
+        <div class="field"><label>رمز الأمان</label><input type="password" class="soft-input" id="accSecurityHint" required autocomplete="off" placeholder="أدخل رمز الأمان السري" /></div>
         <div class="modal-actions"><button type="submit" class="btn btn-gold" id="savePasswordBtn" style="width:100%;">حفظ كلمة المرور وإخراج الجميع</button></div>
       </form>
     </div>
@@ -2592,7 +2593,7 @@ body.sidebar-collapsed .icon-btn {
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
       EmailAuthProvider, reauthenticateWithCredential, updatePassword
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, setDoc, deleteDoc, getDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB-HCGuAFqg4BGdJP38GvR65NimMPT8gt4",
@@ -2609,7 +2610,7 @@ body.sidebar-collapsed .icon-btn {
       auth: getAuth(app), db: getFirestore(app),
       signInWithEmailAndPassword, signOut, onAuthStateChanged,
       EmailAuthProvider, reauthenticateWithCredential, updatePassword,
-      collection, doc, setDoc, deleteDoc, getDocs, onSnapshot
+      collection, doc, setDoc, deleteDoc, getDoc, getDocs, onSnapshot
     };
     window.dispatchEvent(new Event('fb-ready'));
   </script>
@@ -4234,8 +4235,17 @@ function exportStatementExcelForContract(cObj = null) {
         e.preventDefault();
         const user = window.fb.auth.currentUser; if (!user) return;
         const curPass = $('accCurrentPassForPass').value, newPass = $('accNewPass').value, conf = $('accConfirmPass').value;
+        const securityPin = $('accSecurityHint').value.trim();
         if (newPass !== conf) { $('accountMsg').textContent = 'تأكيد كلمة المرور غير مطابق.'; $('accountMsg').className = 'account-msg err'; return; }
+        if (!securityPin) { $('accountMsg').textContent = 'أدخل رمز الأمان.'; $('accountMsg').className = 'account-msg err'; return; }
         try {
+          const securitySnap = await window.fb.getDoc(window.fb.doc(window.fb.db, 'settings', 'security'));
+          const savedPin = securitySnap.exists() ? String(securitySnap.data()?.pin ?? '') : '';
+          if (!savedPin || securityPin !== savedPin) {
+            $('accountMsg').textContent = 'رمز الأمان غير صحيح.';
+            $('accountMsg').className = 'account-msg err';
+            return;
+          }
           await window.fb.reauthenticateWithCredential(user, window.fb.EmailAuthProvider.credential(user.email, curPass));
           await window.fb.updatePassword(user, newPass);
           await window.fb.setDoc(window.fb.doc(window.fb.db, 'settings', 'session'), { forceLogoutAt: Date.now() }, { merge: true });
