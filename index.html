@@ -315,6 +315,8 @@
     .selection-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .event-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+    .print-table .event-badge { font-size: 0.74rem; padding: 3px 10px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .print-table td[data-key="eventType"] { text-align: center; white-space: nowrap; }
     .event-men { background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%); color: #991B1B; border: 1px solid #EAB308; box-shadow: 0 1px 2px rgba(234, 179, 8, 0.25); }
     .event-women { background: var(--women-bg); color: var(--women-ink); border: 1px solid var(--women-border); }
     .event-baby-boy { background: var(--baby-boy-bg); color: var(--baby-boy-ink); border: 1px solid var(--baby-boy-border); }
@@ -511,7 +513,7 @@
     .sheet-meta-right { position: absolute; left: 0; bottom: 8px; font-size: 0.72rem; color: var(--ink-muted); }
     .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
     .print-table th { background: var(--sheet-accent); color: #FFFFFF; font-weight: 600; text-align: right; padding: 7px 5px; border: 1px solid rgba(0, 0, 0, 0.14); }
-    .print-table td { padding: 6px 5px; border: 1px solid #D5CFC5; color: var(--sheet-text, #1C1917); word-break: break-word; }
+    .print-table td { padding: 8px 5px; border: 1px solid #C9B995; border-bottom: 1.5px solid #A9833D; color: var(--sheet-text, #1C1917); word-break: break-word; }
     .print-table.striped tbody tr:nth-child(even):not(.row-tinted) { background: #FAF8F5; }
     .sheet-footer { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #D5CFC5; display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-muted); }
 
@@ -728,8 +730,12 @@
   }
   body:not(.printing-contract) .print-table th,
   body:not(.printing-contract) .print-table td {
-    padding: 5px 6px !important;
-    line-height: 1.35 !important;
+    padding: 7px 6px !important;
+    line-height: 1.5 !important;
+  }
+  body:not(.printing-contract) .print-table td {
+    border: 1px solid #C9B995 !important;
+    border-bottom: 1.5px solid #A9833D !important;
   }
 }
 
@@ -4551,7 +4557,7 @@ function exportStatementExcelForContract(cObj = null) {
       function openPrintStudio(source) {
         if (!source.length) return showToast('لا توجد حجوزات للطباعة.');
         studioRows = source.map((b, i) => ({
-          idx: String(i + 1), eventType: getEventTypeBadgeLabel(b), clientName: b.clientName, clientPhone: b.clientPhone,
+          idx: String(i + 1), eventType: getEventTypeBadgeLabel(b), _eventType: b.eventType, _babyGender: b.babyGender, clientName: b.clientName, clientPhone: b.clientPhone,
           hallName: b.hallName, groomName: b.groomName, brideName: b.brideName, weekday: b.weekday,
           gregorianDate: b.gregorianDate, hijriDate: getNumericHijriForBooking(b), packageType: b.packageType,
           notes: b.notes || '—', bookingStatus: b.bookingStatus || (isBookingArchived(b) ? 'منتهي' : 'نشط')
@@ -4571,13 +4577,16 @@ function exportStatementExcelForContract(cObj = null) {
         $('printThead').innerHTML = `<tr>${cols.map(c => `<th style="width:${c.w};">${c.label}</th>`).join('')}<th class="no-print" style="width:96px;text-align:center;">تظليل</th></tr>`;
         $('printTbody').innerHTML = studioRows.map((row, rIdx) => {
           const bg = row._bg && row._bg !== '#FFFFFF' ? ` class="row-tinted" style="background:${row._bg};"` : '';
-          return `<tr${bg}>${cols.map(c => `<td contenteditable="true" data-key="${c.key}">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}<td class="no-print"><div class="row-paint-controls" data-row-idx="${rIdx}" style="display:flex;align-items:center;gap:4px;justify-content:center;"><input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${/^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF'}" style="width:22px;height:18px;border:1px solid #ccc;border-radius:4px;cursor:pointer;" /><button type="button" class="row-dot" data-paint="#E0F2FE" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#E0F2FE;cursor:pointer;"></button><button type="button" class="row-dot" data-paint="#FCE7F3" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#FCE7F3;cursor:pointer;"></button><button type="button" class="row-dot" data-paint="#FDECEC" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#FDECEC;cursor:pointer;"></button><button type="button" class="row-clear-btn" data-paint="" style="width:16px;height:16px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;">✕</button></div></td></tr>`;
+          return `<tr${bg}>${cols.map(c => c.key === 'eventType' && row._eventType
+            ? `<td data-key="eventType">${getEventTypeBadgeHtml({ eventType: row._eventType, babyGender: row._babyGender })}</td>`
+            : `<td contenteditable="true" data-key="${c.key}">${escapeHtml(row[c.key] ?? '')}</td>`).join('')}<td class="no-print"><div class="row-paint-controls" data-row-idx="${rIdx}" style="display:flex;align-items:center;gap:4px;justify-content:center;"><input type="color" class="row-color-picker" data-paint-picker="${rIdx}" value="${/^#[0-9a-fA-F]{6}$/.test(row._bg || '') ? row._bg : '#FFFFFF'}" style="width:22px;height:18px;border:1px solid #ccc;border-radius:4px;cursor:pointer;" /><button type="button" class="row-dot" data-paint="#E0F2FE" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#E0F2FE;cursor:pointer;"></button><button type="button" class="row-dot" data-paint="#FCE7F3" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#FCE7F3;cursor:pointer;"></button><button type="button" class="row-dot" data-paint="#FDECEC" style="width:14px;height:14px;border-radius:50%;border:1px solid #999;background:#FDECEC;cursor:pointer;"></button><button type="button" class="row-clear-btn" data-paint="" style="width:16px;height:16px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer;">✕</button></div></td></tr>`;
         }).join('');
       }
       function syncStudioDomToRows() {
         document.querySelectorAll('#printTbody tr').forEach((tr, rIdx) => {
           if (!studioRows[rIdx]) return;
           tr.querySelectorAll('td[data-key]').forEach(td => {
+            if (td.dataset.key === 'eventType') return;
             studioRows[rIdx][td.dataset.key] = td.textContent.trim();
           });
         });
