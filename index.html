@@ -315,7 +315,7 @@
     .selection-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .event-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
-    .print-table .event-badge { font-size: 0.74rem; padding: 3px 10px; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .print-table .event-badge { font-size: 0.68rem; padding: 2px 7px; max-width: 100%; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     .print-table td[data-key="eventType"] { text-align: center; white-space: nowrap; }
     .event-men { background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%); color: #991B1B; border: 1px solid #EAB308; box-shadow: 0 1px 2px rgba(234, 179, 8, 0.25); }
     .event-women { background: var(--women-bg); color: var(--women-ink); border: 1px solid var(--women-border); }
@@ -513,7 +513,7 @@
     .sheet-meta-right { position: absolute; left: 0; bottom: 8px; font-size: 0.72rem; color: var(--ink-muted); }
     .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
     .print-table th { background: var(--sheet-accent); color: #FFFFFF; font-weight: 600; text-align: right; padding: 7px 5px; border: 1px solid rgba(0, 0, 0, 0.14); }
-    .print-table td { padding: 8px 5px; border: 1px solid #C9B995; border-bottom: 1.5px solid #A9833D; color: var(--sheet-text, #1C1917); word-break: break-word; }
+    .print-table td { padding: 8px 5px; border: 1px solid #C9B995; border-bottom: 1.5px solid #A9833D; color: var(--sheet-text, #1C1917); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .print-table.striped tbody tr:nth-child(even):not(.row-tinted) { background: #FAF8F5; }
     .sheet-footer { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #D5CFC5; display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-muted); }
 
@@ -725,8 +725,14 @@
 }
 @media print {
   body:not(.printing-contract) .print-table {
-    table-layout: auto !important;
+    table-layout: fixed !important;
     width: 100% !important;
+  }
+  body:not(.printing-contract) .print-table td,
+  body:not(.printing-contract) .print-table th {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
   body:not(.printing-contract) .print-table th,
   body:not(.printing-contract) .print-table td {
@@ -2822,17 +2828,17 @@ body.sidebar-collapsed .icon-btn {
 
       const PRINT_COLUMNS = [
         { key: 'idx', label: '#', visible: true, w: '3%' },
-        { key: 'eventType', label: 'النوع', visible: true, w: '8%' },
-        { key: 'clientName', label: 'اسم العميل', visible: true, w: '12%' },
-        { key: 'clientPhone', label: 'الجوال', visible: true, w: '9%' },
-        { key: 'hallName', label: 'القاعة', visible: true, w: '10%' },
+        { key: 'eventType', label: 'النوع', visible: true, w: '11%' },
+        { key: 'clientName', label: 'اسم العميل', visible: true, w: '15%' },
+        { key: 'clientPhone', label: 'الجوال', visible: true, w: '8%' },
+        { key: 'hallName', label: 'القاعة', visible: true, w: '9%' },
         { key: 'groomName', label: 'العريس', visible: true, w: '7%' },
         { key: 'brideName', label: 'العروس', visible: true, w: '6%' },
         { key: 'weekday', label: 'اليوم', visible: true, w: '6%' },
         { key: 'gregorianDate', label: 'الميلادي', visible: true, w: '8%' },
         { key: 'hijriDate', label: 'الهجري', visible: true, w: '8%' },
         { key: 'packageType', label: 'البكج', visible: true, w: '6%' },
-        { key: 'notes', label: 'الملاحظات', visible: true, w: '11%' },
+        { key: 'notes', label: 'الملاحظات', visible: true, w: '6%' },
         { key: 'bookingStatus', label: 'الحالة', visible: true, w: '6%' }
       ];
 
