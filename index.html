@@ -4098,6 +4098,10 @@ body.sidebar-collapsed .icon-btn {
       padding: 6px 3px !important;
     }
     body .print-table td[data-key="notes"] { white-space: normal !important; word-break: break-word !important; }
+
+    /* حد أدنى لكل عمود يمنع التكسير */
+    body .print-table td, body .print-table th { min-width: max-content !important; }
+    body .print-table td[data-key="notes"] { min-width: 180px !important; }
 </style>
 </head>
 <body>
