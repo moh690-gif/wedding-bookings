@@ -4064,6 +4064,28 @@ body.sidebar-collapsed .icon-btn {
   .cp-stamp-img { width: 124px; height: 124px; object-fit: contain; opacity: 0.92; margin-bottom: 4px; }
   @page { size: A4 portrait; margin: 10mm; }
   @media print { body { background: #FFFFFF; padding: 0; } .sheet { border: none; border-radius: 0; max-width: none; padding: 4px; } .toolbar { display: none; } }
+
+    /* ===== جدول الطباعة وPDF — القاعدة الأخيرة الحاكمة ===== */
+    body .print-sheet { overflow-x: auto !important; }
+    body .print-table { table-layout: auto !important; width: max-content !important; min-width: 100% !important; border-collapse: collapse !important; }
+    body .print-table th, body .print-table td {
+      white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important;
+      word-break: normal !important; overflow-wrap: normal !important; vertical-align: middle !important;
+    }
+    body .print-table td[data-key="notes"], body .print-table th[data-key="notes"] {
+      white-space: normal !important; overflow: hidden !important; word-break: break-word !important;
+      min-width: 180px !important; max-width: 260px !important;
+    }
+    body .print-table .event-badge { white-space: nowrap !important; }
+    @media print {
+      body:not(.printing-contract) .print-table { width: 100% !important; table-layout: auto !important; }
+      body:not(.printing-contract) .print-table th, body:not(.printing-contract) .print-table td {
+        white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important;
+      }
+      body:not(.printing-contract) .print-table td[data-key="notes"] {
+        white-space: normal !important; overflow: hidden !important; word-break: break-word !important;
+      }
+    }
 </style>
 </head>
 <body>
