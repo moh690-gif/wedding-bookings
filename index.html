@@ -4086,6 +4086,11 @@ body.sidebar-collapsed .icon-btn {
         white-space: normal !important; overflow: hidden !important; word-break: break-word !important;
       }
     }
+
+    /* بدون خطوط مسببة للتكسير — بديلها تظليل صفوف */
+    body .print-table th, body .print-table td { border: none !important; }
+    body .print-table tbody tr:nth-child(even) { background: #FAF6EE !important; }
+    body .print-table thead th { background: #A9833D !important; color: #FFFDF8 !important; }
 </style>
 </head>
 <body>
@@ -4785,7 +4790,7 @@ function exportStatementExcelForContract(cObj = null) {
         const cols = PRINT_COLUMNS.filter(c => c.visible);
         $('printTable').style.fontSize = $('printFontSize').value;
         $('sheetCountMeta').textContent = `إجمالي السجلات: ${studioRows.length}`;
-        $('printThead').innerHTML = `<tr>${cols.map(c => `<th style="width:${c.w};">${c.label}</th>`).join('')}<th class="no-print" style="width:96px;text-align:center;">تظليل</th></tr>`;
+        $('printThead').innerHTML = `<tr>${cols.map(c => `<th data-key="${c.key}">${c.label}</th>`).join('')}<th class="no-print" style="width:96px;text-align:center;">تظليل</th></tr>`;
         $('printTbody').innerHTML = studioRows.map((row, rIdx) => {
           const bg = row._bg && row._bg !== '#FFFFFF' ? ` class="row-tinted" style="background:${row._bg};"` : '';
           return `<tr${bg}>${cols.map(c => c.key === 'eventType' && row._eventType
