@@ -4102,6 +4102,11 @@ body.sidebar-collapsed .icon-btn {
     /* حد أدنى لكل عمود يمنع التكسير */
     body .print-table td, body .print-table th { min-width: max-content !important; }
     body .print-table td[data-key="notes"] { min-width: 180px !important; }
+
+    /* الجدول يتمدد على قد أطول سطر */
+    body .print-sheet { overflow-x: auto !important; }
+    body .print-table { width: max-content !important; min-width: max-content !important; }
+    body .print-table td, body .print-table th { min-width: 0 !important; }
 </style>
 </head>
 <body>
