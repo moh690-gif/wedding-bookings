@@ -383,7 +383,7 @@
     @media (max-width: 768px) { .service-row { grid-template-columns: 1fr 1fr; } }
     .pdf-render-area .no-print { display: none !important; }
     .pdf-render-area .print-sheet { width: 100%; box-shadow: none; border: none; margin: 0; }
-    .print-table { font-size: 10.5px !important; }
+    @media print { .print-sheet { width: 100% !important; box-shadow: none !important; border: none !important; margin: 0 !important; } }
     .print-table td, .print-table th { padding: 5px 4px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-word; line-height: 1.45; }
     .print-table td[data-key="clientPhone"], .print-table td[data-key="gregorianDate"], .print-table td[data-key="hijriDate"] { white-space: nowrap !important; direction: ltr; }
     .cp-services th:nth-child(1), .cp-services td:nth-child(1) { width: 6%; }
@@ -2698,9 +2698,10 @@ body.sidebar-collapsed .icon-btn {
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;">لون الخط: <input type="color" id="printTextColor" value="#1C1917" style="width:26px;height:22px;border:1px solid var(--line-strong);border-radius:4px;cursor:pointer;" /></label>
             <select id="printFontSize" class="soft-input" style="width:auto; padding:5px 12px; font-size:0.78rem;">
               <option value="10px">خط مضغوط (10px)</option>
-              <option value="11.5px" selected>خط متوازن (11.5px)</option>
-              <option value="13px">خط كبير (13px)</option>
+              <option value="11.5px">خط متوازن (11.5px)</option>
+              <option value="13px" selected>خط كبير (13px)</option>
               <option value="14.5px">خط كبير جداً (14.5px)</option>
+              <option value="16px">خط للتعليق (16px)</option>
             </select>
           </div>
         </div>
