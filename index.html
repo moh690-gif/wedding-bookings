@@ -372,6 +372,16 @@
     .m-card.row-grad { border-right: 4px solid #5273B8; }
     .m-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .m-couple { font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .extra-groom-wrap { border: 1.5px dashed var(--gold-border); border-radius: 14px; padding: 12px; margin-bottom: 12px; background: var(--gold-soft); }
+    .extra-groom-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-weight: 800; color: var(--gold-dark); }
+    .services-box { border: 1.5px solid var(--gold-border); border-radius: 14px; padding: 14px; margin: 12px 0; background: #FFFDF8; }
+    .services-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .services-title { font-weight: 800; color: var(--gold-dark); }
+    .services-total { font-weight: 800; color: var(--espresso); background: var(--gold-soft); border: 1px solid var(--gold-border); padding: 4px 12px; border-radius: 999px; }
+    .service-row { display: grid; grid-template-columns: 2fr 0.7fr 1fr 1.6fr auto; gap: 8px; margin-bottom: 8px; align-items: end; }
+    .service-row label { font-size: 0.72rem; }
+    @media (max-width: 768px) { .service-row { grid-template-columns: 1fr 1fr; } }
+    .pdf-render-area .no-print { display: none !important; }
     .m-client-name { font-size: 1.08rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
     .m-couple-names { font-size: 0.86rem; font-weight: 600; color: var(--gold-dark); margin-top: 2px; line-height: 1.4; }
     .m-date-strip { background: var(--field-bg); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 3px; }
@@ -2101,6 +2111,7 @@ body.sidebar-collapsed .icon-btn {
         </button>
       </nav>
       <div class="sidebar-foot">
+        <button type="button" class="btn btn-outline btn-sm admin-only" id="downloadBackupBtn" title="تنزيل نسخة احتياطية كاملة من الحجوزات والعقود"><span class="btn-label">نسخة احتياطية</span></button>
         <button type="button" class="btn btn-outline btn-sm" id="openAccountBtn" title="كلمة المرور"><span class="btn-label">كلمة المرور</span></button>
         <button type="button" class="btn btn-outline btn-sm" id="fbLogoutBtn" title="خروج" style="color:var(--danger); border-color:rgba(200,40,41,0.28);"><span class="btn-label">خروج</span></button>
       </div>
@@ -2370,6 +2381,15 @@ body.sidebar-collapsed .icon-btn {
                   <div class="field" style="margin:0;"><label>المبلغ المتبقي</label><div class="finance-result-box rem" id="cRemainingBox"><span class="val" id="cRemainingDisplay">0</span></div></div>
                 </div>
                 <div class="finance-alert" id="cFinanceAlert"></div>
+                <div class="services-box">
+                  <div class="services-head">
+                    <span class="services-title">خدمات إضافية</span>
+                    <span class="services-total" id="cServicesTotal">مجموع الخدمات: 0 ريال</span>
+                    <button type="button" class="btn btn-outline btn-sm admin-only" id="addServiceBtn">+ إضافة خدمة</button>
+                  </div>
+                  <div id="cServicesBody"></div>
+                  <div id="cServicesEmpty" style="color:var(--ink-muted); font-weight:600; font-size:0.82rem;">لا توجد خدمات إضافية — اضغط «إضافة خدمة» عند الحاجة، ومجموعها يندمج مع الإجمالي الصافي تلقائياً.</div>
+                </div>
                 <div class="field">
                   <label>طريقة الدفع السريعة + تفاصيل الدفعة / التحويل</label>
                   <div class="pay-chips-row" id="cPayChips">
@@ -2578,6 +2598,14 @@ body.sidebar-collapsed .icon-btn {
         <div class="field"><label for="groomName">اسم العريس <span class="req">*</span></label><input type="text" class="soft-input" id="groomName" required /></div>
         <div class="field"><label for="brideName">اسم العروس <span class="req">*</span></label><input type="text" class="soft-input" id="brideName" required /></div>
       </div>
+      <div id="extraGroomWrap" class="extra-groom-wrap" style="display:none;">
+        <div class="extra-groom-head"><span>عريس إضافي — نفس اليوم ونفس العقد</span><button type="button" class="close-circle" id="removeExtraGroomBtn" title="حذف العريس الإضافي">✕</button></div>
+        <div class="grid-2" style="margin:0;">
+          <div class="field" style="margin:0;"><label for="groomName2">اسم العريس الثاني</label><input type="text" class="soft-input" id="groomName2" /></div>
+          <div class="field" style="margin:0;"><label for="brideName2">اسم عروسه</label><input type="text" class="soft-input" id="brideName2" /></div>
+        </div>
+      </div>
+      <div class="field" id="addExtraGroomWrap"><button type="button" class="btn btn-outline btn-sm" id="addExtraGroomBtn">+ عريس إضافي</button></div>
       <div id="babyNameWrap" style="display:none;">
         <div class="field"><label>جنس المولود</label><div class="baby-gender-toggle"><div><input type="radio" name="babyGender" id="babyBoy" value="ذكر" checked /><label for="babyBoy">👶 ذكر</label></div><div><input type="radio" name="babyGender" id="babyGirl" value="أنثى" /><label for="babyGirl">👧 أنثى</label></div></div></div>
         <div class="field"><label for="babyName">اسم المولود</label><input type="text" class="soft-input" id="babyName" /></div>
@@ -2641,6 +2669,7 @@ body.sidebar-collapsed .icon-btn {
         </div>
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" id="addBlankPrintRowBtn">+ صف يدوي</button>
+          <button type="button" class="btn btn-outline btn-sm" id="downloadBookingsPdfBtn">تنزيل PDF</button>
           <button type="button" class="btn btn-gold btn-sm" id="doPrintBtn">طباعة</button>
         </div>
       </div>
@@ -2972,7 +3001,10 @@ body.sidebar-collapsed .icon-btn {
         if (t === 'مواليد') return `مولود${b.babyGender === 'أنثى' ? 'ة' : ''}: ${b.groomName || '—'}`;
         if (t === 'إحلال') return b.clientName || 'إحلال';
         if (t === 'تخرج') return `${b.gradGender === 'خريجة' ? 'خريجة' : 'خريج'}: ${b.groomName || '—'}`;
-        return t === 'رجالي' ? (b.groomName || '—') : `${b.groomName || '—'} و ${b.brideName || '—'}`;
+        const first = t === 'رجالي' ? (b.groomName || '—') : `${b.groomName || '—'} و ${b.brideName || '—'}`;
+        if (!b.groomName2) return first;
+        const second = t === 'رجالي' ? b.groomName2 : `${b.groomName2} و ${b.brideName2 || '—'}`;
+        return `${first} + ${second}`;
       }
       function getEventTypeBadgeLabel(b) {
         const t = normalizeEventType(b.eventType);
@@ -3019,7 +3051,7 @@ body.sidebar-collapsed .icon-btn {
           if (activeFilter === 'thisMonth' && (arch || !(b.gregorianDate.startsWith(mp) && b.gregorianDate >= today))) return false;
           if (PACKAGE_PRESETS.includes(activeFilter) && b.packageType !== activeFilter) return false;
           if (!q) return true;
-          return [ev, b.clientName, b.clientPhone, b.hallName, b.groomName, b.brideName, b.gregorianDate, b.packageType, b.notes, st].join(' ').toLowerCase().includes(q);
+          return [ev, b.clientName, b.clientPhone, b.hallName, b.groomName, b.brideName, b.groomName2, b.brideName2, b.gregorianDate, b.packageType, b.notes, st].join(' ').toLowerCase().includes(q);
         }).sort((a, b) => (activeFilter === 'archive' || activeFilter === 'postponed' || activeFilter === 'cancelled') ? b.gregorianDate.localeCompare(a.gregorianDate) : a.gregorianDate.localeCompare(b.gregorianDate));
       }
 
@@ -3077,7 +3109,7 @@ body.sidebar-collapsed .icon-btn {
             <td class="nowrap-cell">${getEventTypeBadgeHtml(b)}</td>
             <td><strong>${escapeHtml(b.clientName)}</strong></td>
             <td class="nowrap-cell" dir="ltr" style="text-align:right;">${escapeHtml(b.clientPhone)}</td>
-            <td>${escapeHtml(b.hallName)}</td><td>${escapeHtml(b.groomName)}</td><td>${escapeHtml(b.brideName)}</td>
+            <td>${escapeHtml(b.hallName)}</td><td>${escapeHtml(b.groomName)}${b.groomName2 ? `<div style="color:var(--gold-dark); font-weight:700;">+ ${escapeHtml(b.groomName2)}</div>` : ''}</td><td>${escapeHtml(b.brideName)}${b.brideName2 ? `<div style="color:var(--gold-dark); font-weight:700;">+ ${escapeHtml(b.brideName2)}</div>` : ''}</td>
             <td class="nowrap-cell">${escapeHtml(b.weekday)}</td>
             <td class="nowrap-cell" dir="ltr" style="text-align:right;">${escapeHtml(b.gregorianDate)}</td>
             <td class="nowrap-cell"><span class="hijri-val">${escapeHtml(getNumericHijriForBooking(b))}</span></td>
@@ -3108,12 +3140,24 @@ body.sidebar-collapsed .icon-btn {
       function updateEventTypeFieldsUI() {
         const t = document.querySelector('input[name="eventType"]:checked')?.value || 'رجالي';
         $('weddingNamesWrap').style.display = (t === 'رجالي' || t === 'نسائي') ? 'grid' : 'none';
+        if ($('addExtraGroomWrap')) $('addExtraGroomWrap').style.display = (t === 'رجالي' || t === 'نسائي') ? 'block' : 'none';
+        if (t !== 'رجالي' && t !== 'نسائي' && $('extraGroomWrap')) $('extraGroomWrap').style.display = 'none';
         $('brideName').closest('.field').style.display = t === 'نسائي' ? 'block' : 'none';
         $('babyNameWrap').style.display = t === 'مواليد' ? 'block' : 'none';
         $('gradWrap').style.display = t === 'تخرج' ? 'block' : 'none';
         const gradGender = document.querySelector('input[name="gradGender"]:checked')?.value || 'خريج';
         if ($('graduateNameLabel')) $('graduateNameLabel').textContent = gradGender === 'خريجة' ? 'اسم الخريجة' : 'اسم الخريج';
       }
+      if ($('addExtraGroomBtn')) $('addExtraGroomBtn').addEventListener('click', () => {
+        $('extraGroomWrap').style.display = 'block';
+        $('addExtraGroomWrap').style.display = 'none';
+        $('groomName2').focus();
+      });
+      if ($('removeExtraGroomBtn')) $('removeExtraGroomBtn').addEventListener('click', () => {
+        $('groomName2').value = ''; $('brideName2').value = '';
+        $('extraGroomWrap').style.display = 'none';
+        $('addExtraGroomWrap').style.display = 'block';
+      });
       function openDrawer(item = null) {
         if (currentUserRole !== 'admin') return;
         $('bookingForm').reset();
@@ -3126,6 +3170,10 @@ body.sidebar-collapsed .icon-btn {
           $('clientName').value = item.clientName || ''; $('clientPhone').value = item.clientPhone || ''; $('hallName').value = item.hallName || '';
           $('groomName').value = (item.groomName && item.groomName !== '—') ? item.groomName : '';
           $('brideName').value = (item.brideName && item.brideName !== '—') ? item.brideName : '';
+          $('groomName2').value = item.groomName2 || '';
+          $('brideName2').value = item.brideName2 || '';
+          $('extraGroomWrap').style.display = item.groomName2 ? 'block' : 'none';
+          $('addExtraGroomWrap').style.display = item.groomName2 ? 'none' : 'block';
           $('babyName').value = item.babyName || (normalizeEventType(item.eventType) === 'مواليد' && item.groomName !== '—' ? (item.groomName || '') : '');
           $('graduateName').value = item.graduateName || (normalizeEventType(item.eventType) === 'تخرج' && item.groomName !== '—' ? (item.groomName || '') : '');
           $('gregorianDate').value = item.gregorianDate || getTodayIso(); syncFromGregorian($('gregorianDate').value);
@@ -3134,6 +3182,7 @@ body.sidebar-collapsed .icon-btn {
           $('notes').value = item.notes || '';
         } else {
           $('editId').value = ''; $('drawerHeading').textContent = 'إضافة حجز جديد';
+          $('extraGroomWrap').style.display = 'none'; $('addExtraGroomWrap').style.display = 'block';
           $('etMen').checked = true; updateEventTypeFieldsUI();
           $('pkgGold').checked = true; $('customPackageWrap').style.display = 'none';
           $('gregorianDate').value = getTodayIso(); syncFromGregorian($('gregorianDate').value);
@@ -3197,13 +3246,18 @@ body.sidebar-collapsed .icon-btn {
         if (!clientPhone) return fail('أدخل رقم الجوال.', 'clientPhone');
         if (!hallName) return fail('أدخل اسم الصالة / القاعة.', 'hallName');
         if (!parseIsoUtc(iso)) return fail('أدخل تاريخاً ميلادياً صحيحاً (يوم / شهر / سنة).', 'gregDay');
-        let groomName = '—', brideName = '—';
+        let groomName = '—', brideName = '—', groomName2 = '', brideName2 = '';
         if (eventType === 'رجالي' || eventType === 'نسائي') {
           groomName = $('groomName').value.trim();
           if (!groomName) return fail('أدخل اسم العريس.', 'groomName');
           if (eventType === 'نسائي') {
             brideName = $('brideName').value.trim();
             if (!brideName) return fail('أدخل اسم العروس.', 'brideName');
+          }
+          if ($('extraGroomWrap').style.display !== 'none') {
+            groomName2 = $('groomName2').value.trim();
+            brideName2 = $('brideName2').value.trim();
+            if (!groomName2) return fail('أدخل اسم العريس الثاني أو احذف خانته.', 'groomName2');
           }
         } else if (eventType === 'مواليد') {
           groomName = $('babyName').value.trim() || '—';
@@ -3219,7 +3273,7 @@ body.sidebar-collapsed .icon-btn {
         const bookingStatus = (existing && ALLOWED_STATUSES.has(existing.bookingStatus)) ? existing.bookingStatus : 'نشط';
         const payload = {
           ...(existing || {}),
-          id, clientName, clientPhone, hallName, groomName, brideName, eventType,
+          id, clientName, clientPhone, hallName, groomName, brideName, groomName2, brideName2, eventType,
           babyGender: document.querySelector('input[name="babyGender"]:checked')?.value || 'ذكر',
           babyName: $('babyName').value.trim(),
           gradGender: document.querySelector('input[name="gradGender"]:checked')?.value || 'خريج',
@@ -3354,10 +3408,10 @@ body.sidebar-collapsed .icon-btn {
         const discount = Math.max(0, Number($('cDiscount').value) || 0);
         const paid = Math.max(0, Number($('cPaid').value) || 0);
         const alertBox = $('cFinanceAlert');
-        const net = Math.max(0, agreed - discount);
+        const net = Math.max(0, agreed + servicesTotal() - discount);
         const remaining = net - paid;
 
-        if (discount > agreed && agreed > 0) {
+        if (discount > agreed + servicesTotal() && agreed > 0) {
           alertBox.textContent = 'تنبيه: الخصم المباشر أكبر من المبلغ المتفق عليه — تم ضبط الصافي على 0.';
           alertBox.classList.add('show');
         } else if (remaining < 0) {
@@ -3372,6 +3426,27 @@ body.sidebar-collapsed .icon-btn {
         $('cRemainingDisplay').textContent = fmtMoney(remaining);
         updatePaymentsSummary({ net, paid, remaining });
         return { agreed, discount, paid, net, remaining };
+      }
+
+      if ($('addServiceBtn')) $('addServiceBtn').addEventListener('click', () => {
+        currentContractServices.push({ name: '', qty: 1, price: 0, note: '' });
+        renderContractServices(); calcContractFinance();
+      });
+      if ($('cServicesBody')) {
+        $('cServicesBody').addEventListener('input', e => {
+          const d = e.target.dataset;
+          if (d.svcName !== undefined) currentContractServices[d.svcName].name = e.target.value;
+          if (d.svcQty !== undefined) currentContractServices[d.svcQty].qty = Number(e.target.value) || 0;
+          if (d.svcPrice !== undefined) currentContractServices[d.svcPrice].price = Number(e.target.value) || 0;
+          if (d.svcNote !== undefined) currentContractServices[d.svcNote].note = e.target.value;
+          if ($('cServicesTotal')) $('cServicesTotal').textContent = `مجموع الخدمات: ${fmtMoney(servicesTotal())} ريال`;
+          calcContractFinance();
+        });
+        $('cServicesBody').addEventListener('click', e => {
+          const del = e.target.closest('[data-svc-del]'); if (!del) return;
+          currentContractServices.splice(Number(del.dataset.svcDel), 1);
+          renderContractServices(); calcContractFinance();
+        });
       }
 
       /* ملخص الحسابات أعلى سجل الدفعات: الصافي / الواصل / المتبقي / نسبة السداد */
@@ -3435,11 +3510,29 @@ body.sidebar-collapsed .icon-btn {
 
       let activeContractTab = 'active';
       let currentContractPayments = [];
+      let currentContractServices = [];
+      function servicesTotal() {
+        return currentContractServices.reduce((s, x) => s + (Math.max(0, Number(x.qty) || 0) * Math.max(0, Number(x.price) || 0)), 0);
+      }
+      function renderContractServices() {
+        const body = $('cServicesBody'); if (!body) return;
+        $('cServicesEmpty').style.display = currentContractServices.length ? 'none' : 'block';
+        body.innerHTML = currentContractServices.map((s, i) => `
+          <div class="service-row">
+            <div class="field" style="margin:0;"><label>الطلب / الخدمة</label><input type="text" class="soft-input" data-svc-name="${i}" value="${escapeHtml(s.name || '')}" placeholder="مثال: ضيافة إضافية" /></div>
+            <div class="field" style="margin:0;"><label>الكمية</label><input type="number" min="0" step="any" class="soft-input" data-svc-qty="${i}" value="${Number(s.qty) || 1}" /></div>
+            <div class="field" style="margin:0;"><label>السعر المتفق عليه</label><input type="number" min="0" step="any" class="soft-input" data-svc-price="${i}" value="${Number(s.price) || 0}" /></div>
+            <div class="field" style="margin:0;"><label>ملاحظات</label><input type="text" class="soft-input" data-svc-note="${i}" value="${escapeHtml(s.note || '')}" /></div>
+            <button type="button" class="close-circle admin-only" data-svc-del="${i}" title="حذف الخدمة">✕</button>
+          </div>`).join('');
+        if ($('cServicesTotal')) $('cServicesTotal').textContent = `مجموع الخدمات: ${fmtMoney(servicesTotal())} ريال`;
+      }
 
       function getContractNetAndRem(c) {
         const agreed = Math.max(0, Number(c.agreedAmount) || 0);
         const discount = Math.max(0, Number(c.discountAmount) || 0);
-        const net = Math.max(0, agreed - discount);
+        const svc = Array.isArray(c.services) ? c.services.reduce((s, x) => s + (Math.max(0, Number(x.qty) || 0) * Math.max(0, Number(x.price) || 0)), 0) : 0;
+        const net = Math.max(0, agreed + svc - discount);
         const paid = Array.isArray(c.payments) && c.payments.length
           ? c.payments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0)
           : (Number(c.paidAmount) || 0);
@@ -3506,7 +3599,7 @@ body.sidebar-collapsed .icon-btn {
           if (foot) foot.innerHTML = '';
           return;
         }
-        const net = Math.max(0, (Number($('cAgreed').value) || 0) - (Number($('cDiscount').value) || 0));
+        const net = Math.max(0, (Number($('cAgreed').value) || 0) + servicesTotal() - (Number($('cDiscount').value) || 0));
         let cumulative = 0;
         body.innerHTML = currentContractPayments.map((p, i) => {
           cumulative += Number(p.amount || 0);
@@ -3553,6 +3646,8 @@ body.sidebar-collapsed .icon-btn {
         currentContractImages = [];
         renderContractImages();
         currentContractPayments = [];
+        currentContractServices = [];
+        renderContractServices();
         if ($('cPaymentsQuickForm')) $('cPaymentsQuickForm').classList.remove('open');
         if ($('cContractNo')) $('cContractNo').value = '';
         setDateFields('cDue', ''); if ($('cDueDate')) $('cDueDate').value = '';
@@ -3580,6 +3675,8 @@ body.sidebar-collapsed .icon-btn {
         $('cAgreed').value = Number(c.agreedAmount) || 0;
         $('cDiscount').value = Number(c.discountAmount) || 0;
         currentContractPayments = Array.isArray(c.payments) ? c.payments.map(p => ({ ...p })) : [];
+        currentContractServices = Array.isArray(c.services) ? c.services.map(s => ({ ...s })) : [];
+        renderContractServices();
         $('cPaid').value = currentContractPayments.length
           ? currentContractPayments.reduce((s, p) => s + (Number(p.amount) || 0), 0)
           : (Number(c.paidAmount) || 0);
@@ -3612,7 +3709,7 @@ body.sidebar-collapsed .icon-btn {
         $('cPhone1').value = b.clientPhone || '';
         $('cHallName').value = b.hallName || '';
         $('cPackageName').value = b.packageType || '';
-        $('cCoupleNames').value = [b.groomName, b.brideName].filter(x => x && x !== '—').join(' / ');
+        $('cCoupleNames').value = [b.groomName, b.brideName, b.groomName2, b.brideName2].filter(x => x && x !== '—').join(' / ');
         if (b.gregorianDate) {
           $('cGregDate').value = b.gregorianDate;
           syncContractFromGregorian(b.gregorianDate);
@@ -3726,6 +3823,7 @@ body.sidebar-collapsed .icon-btn {
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
             <tr><td>${fmtMoney(agreed)} ريال</td><td>${fmtMoney(discount)} ريال</td><td class="cp-net">${fmtMoney(net)} ريال</td><td style="color:#1D6E55;">${fmtMoney(paid)} ريال</td><td style="color:${remaining > 0 ? '#B91C1C' : '#1D6E55'};">${fmtMoney(remaining)} ريال</td></tr>
           </table>
+          ${(currentContractServices).length ? `<table class="cp-grid cp-items"><thead><tr><th style="text-align:center;">م</th><th>خدمات إضافية</th><th style="text-align:center;">الكمية</th><th>السعر</th><th>الإجمالي</th><th>ملاحظات</th></tr></thead><tbody>${(currentContractServices).map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${escapeHtml(s.name||'—')}</td><td style="text-align:center;">${Number(s.qty)||0}</td><td>${fmtMoney(s.price)} ريال</td><td>${fmtMoney((Number(s.qty)||0)*(Number(s.price)||0))} ريال</td><td>${escapeHtml(s.note||'—')}</td></tr>`).join('')}</tbody></table>` : ''}
           <table class="cp-grid cp-items">
             <thead><tr><th style="text-align:center;">م</th><th>البيان</th><th style="text-align:center;">العدد</th><th>ملاحظات</th></tr></thead>
             <tbody>${rowsHtml || '<tr><td colspan="4" style="text-align:center;">لا توجد بنود إضافية</td></tr>'}</tbody>
@@ -3782,7 +3880,7 @@ body.sidebar-collapsed .icon-btn {
           packageName: $('cPackageName').value.trim(), gregDate: $('cGregDate').value,
           hijriDate: $('cHijriDate').value.trim(), weekday: $('cWeekday').value.trim(),
           paymentNote: $('cPaymentNote').value.trim(), dueDate: $('cDueDate').value || '',
-          payments: currentContractPayments, ...calcContractFinance()
+          payments: currentContractPayments, services: currentContractServices, ...calcContractFinance()
         };
       }
       function buildStatementBodyHtml(data) {
@@ -3812,6 +3910,7 @@ body.sidebar-collapsed .icon-btn {
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
             <tr><td>${fmtMoney(data.agreed)} ريال</td><td>${fmtMoney(data.discount)} ريال</td><td class="cp-net">${fmtMoney(data.net)} ريال</td><td style="color:#1D6E55;">${fmtMoney(data.paid)} ريال</td><td style="color:${data.remaining > 0 ? '#B91C1C' : '#1D6E55'};">${fmtMoney(data.remaining)} ريال</td></tr>
           </table>
+          ${((data.services || [])).length ? `<table class="cp-grid cp-items"><thead><tr><th style="text-align:center;">م</th><th>خدمات إضافية</th><th style="text-align:center;">الكمية</th><th>السعر</th><th>الإجمالي</th><th>ملاحظات</th></tr></thead><tbody>${((data.services || [])).map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${escapeHtml(s.name||'—')}</td><td style="text-align:center;">${Number(s.qty)||0}</td><td>${fmtMoney(s.price)} ريال</td><td>${fmtMoney((Number(s.qty)||0)*(Number(s.price)||0))} ريال</td><td>${escapeHtml(s.note||'—')}</td></tr>`).join('')}</tbody></table>` : ''}
           <table class="cp-grid cp-payments">
             <thead><tr><th style="width:40px;text-align:center;">#</th><th>المبلغ</th><th>طريقة الدفع</th><th>التاريخ والوقت</th><th>ملاحظات / مرجع</th><th>المتبقي بعدها</th></tr></thead>
             <tbody>${payRows}</tbody>
@@ -3908,7 +4007,7 @@ body.sidebar-collapsed .icon-btn {
         downloadTextFile(statementFileBase(data) + '.html', standalone);
         showToast('تم تنزيل كشف الحساب — افتح الملف في أي وقت للعرض أو الطباعة.');
       }
-      async function renderPdfDownload(bodyHtml, fileName, btn, label) {
+      async function renderPdfDownload(bodyHtml, fileName, btn, label, orientation = 'portrait') {
         if (typeof html2canvas === 'undefined' || !window.jspdf) {
           showToast('تعذر تحميل مكتبة PDF، تأكد من اتصال الإنترنت — أو استخدم الطباعة واحفظها PDF.', true);
           return;
@@ -3921,8 +4020,8 @@ body.sidebar-collapsed .icon-btn {
         document.body.appendChild(holder);
         try {
           const { jsPDF } = window.jspdf;
-          const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
-          const pageW = 210, pageH = 297, margin = 8;
+          const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation, compress: true });
+          const pageW = orientation === 'landscape' ? 297 : 210, pageH = orientation === 'landscape' ? 210 : 297, margin = 8;
           const imgW = pageW - margin * 2;
           const usableH = pageH - margin * 2;
           let firstPage = true;
@@ -4417,7 +4516,7 @@ function exportStatementExcelForContract(cObj = null) {
         if (validImages.length !== currentContractImages.length) { showToast('فيه صورة غير صالحة في العقد، احذفها ثم احفظ.', true); return false; }
         const approxDocBytes = new Blob([JSON.stringify({
           clientName, hallName, packageName, agreedAmount, discountAmount, paidAmount,
-          items: currentContractItems, payments: currentContractPayments, images: currentContractImages,
+          items: currentContractItems, payments: currentContractPayments, services: currentContractServices, images: currentContractImages,
           notes: $('cNotes').value, paymentNote: $('cPaymentNote').value
         })]).size;
         if (approxDocBytes > 900000) { showToast('حجم العقد بصوره كبير على قاعدة البيانات، احذف صورة أو صورتين ثم احفظ.', true); return false; }
@@ -4432,7 +4531,7 @@ function exportStatementExcelForContract(cObj = null) {
             phone1: $('cPhone1').value.trim(), phone2: $('cPhone2').value.trim(),
             hallName, packageName, weekday: $('cWeekday').value.trim(),
             gregorianDate: $('cGregDate').value, hijriDate: $('cHijriDate').value.trim(),
-            agreedAmount, discountAmount, paidAmount, payments: currentContractPayments,
+            agreedAmount, discountAmount, paidAmount, payments: currentContractPayments, services: currentContractServices,
             contractNo, dueDate: dueDate || '',
             archived: autoArchive,
             paymentNote: $('cPaymentNote').value.trim(), notes: $('cNotes').value.trim(),
@@ -4513,6 +4612,22 @@ function exportStatementExcelForContract(cObj = null) {
       if ($('appConfirmCancel')) $('appConfirmCancel').addEventListener('click', () => closeAppConfirm(false));
       if ($('appConfirmModal')) $('appConfirmModal').addEventListener('click', e => { if (e.target.id === 'appConfirmModal') closeAppConfirm(false); });
 
+      /* نسخة احتياطية كاملة: الحجوزات والعقود فقط، بدون رمز الأمان */
+      if ($('downloadBackupBtn')) $('downloadBackupBtn').addEventListener('click', () => {
+        if (currentUserRole !== 'admin') { showToast('النسخة الاحتياطية للمشرف فقط.', true); return; }
+        if (!bookings.length && !contracts.length) { showToast('لا توجد بيانات لتنزيلها بعد — انتظر اكتمال المزامنة ثم حاول.', true); return; }
+        const backup = {
+          app: 'ضيافة وكر الصقر — سجل الحجوزات والعقود',
+          backupVersion: 1,
+          exportedAt: new Date().toISOString(),
+          counts: { bookings: bookings.length, contracts: contracts.length },
+          bookings,
+          contracts
+        };
+        downloadTextFile(`نسخة-احتياطية-وكر-الصقر-${getTodayIso()}.json`, JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
+        showToast(`نُزّلت النسخة الاحتياطية: ${bookings.length} حجز و${contracts.length} عقد ✓ احفظها في مكان آمن.`);
+      });
+
       /* Account Modal (Password Only) */
       $('openAccountBtn').addEventListener('click', () => {
         $('accCurrentUser').textContent = currentAccountLabel || '—';
@@ -4564,7 +4679,7 @@ function exportStatementExcelForContract(cObj = null) {
         if (!source.length) return showToast('لا توجد حجوزات للطباعة.');
         studioRows = source.map((b, i) => ({
           idx: String(i + 1), eventType: getEventTypeBadgeLabel(b), _eventType: b.eventType, _babyGender: b.babyGender, clientName: b.clientName, clientPhone: b.clientPhone,
-          hallName: b.hallName, groomName: b.groomName, brideName: b.brideName, weekday: b.weekday,
+          hallName: b.hallName, groomName: b.groomName2 ? `${b.groomName} + ${b.groomName2}` : b.groomName, brideName: b.brideName2 ? `${b.brideName} + ${b.brideName2}` : b.brideName, weekday: b.weekday,
           gregorianDate: b.gregorianDate, hijriDate: getNumericHijriForBooking(b), packageType: b.packageType,
           notes: b.notes || '—', bookingStatus: b.bookingStatus || (isBookingArchived(b) ? 'منتهي' : 'نشط')
         }));
@@ -4636,6 +4751,13 @@ function exportStatementExcelForContract(cObj = null) {
         $('printSheet').style.setProperty('--sheet-text', e.target.value);
       });
 
+      if ($('downloadBookingsPdfBtn')) $('downloadBookingsPdfBtn').addEventListener('click', async () => {
+        syncStudioDomToRows();
+        renderStudioTable();
+        const sheet = $('printSheet').cloneNode(true);
+        sheet.querySelectorAll('.no-print').forEach(el => el.remove());
+        await renderPdfDownload(sheet.outerHTML, `جدول-الحجوزات-${getTodayIso()}.pdf`, $('downloadBookingsPdfBtn'), 'جدول الحجوزات', 'landscape');
+      });
       $('doPrintBtn').addEventListener('click', () => {
         if (typeof syncStudioDomToRows === 'function') syncStudioDomToRows();
         document.body.classList.remove('printing-contract');
@@ -4985,8 +5107,8 @@ function exportStatementExcelForContract(cObj = null) {
           'اسم العميل': b.clientName || '',
           'الجوال': b.clientPhone || '',
           'الصالة / القاعة': b.hallName || '',
-          'العريس': b.groomName || '',
-          'العروس': b.brideName || '',
+          'العريس': b.groomName2 ? `${b.groomName} + ${b.groomName2}` : (b.groomName || ''),
+          'العروس': b.brideName2 ? `${b.brideName} + ${b.brideName2}` : (b.brideName || ''),
           'اليوم': b.weekday || '',
           'الميلادي': b.gregorianDate || '',
           'الهجري': getNumericHijriForBooking(b),
