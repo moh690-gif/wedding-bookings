@@ -2718,13 +2718,15 @@ body.sidebar-collapsed .icon-btn {
           <div class="studio-group">
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;"><input type="checkbox" id="stripedToggle" checked />تظليل متناوب</label>
             <select id="printFontWeight" class="soft-input" title="سُمك الخط" style="width:auto; padding:5px 12px; font-size:0.78rem;">
-              <option value="500" selected>سُمك الخط: متوسط (500)</option>
+              <option value="500" selected>سُمك الخط: متوازن (500)</option>
+              <option value="700">سُمك الخط: عريض (700)</option>
               <option value="600">سُمك الخط: شبه عريض (600)</option>
               </select>
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;">لون الخط: <input type="color" id="printTextColor" value="#1C1917" style="width:26px;height:22px;border:1px solid var(--line-strong);border-radius:4px;cursor:pointer;" /></label>
             <select id="printFontSize" class="soft-input" style="width:auto; padding:5px 12px; font-size:0.78rem;">
               <option value="10px">خط متوسط</option>
-              <option value="11px" selected>خط كبير</option>
+              <option value="11px" selected>خط متوازن</option>
+              <option value="13px">خط عريض أكبر شوية</option>
               <option value="12px">خط أكبر</option>
               </select>
           </div>
@@ -4107,6 +4109,10 @@ body.sidebar-collapsed .icon-btn {
     /* صفوف مضغوطة بدون مساحة زايدة */
     body .print-table td, body .print-table th { padding: 4px 3px !important; }
     body .print-table td[data-key="notes"] { max-height: 64px !important; overflow: hidden !important; }
+
+    /* جدول عريض بعرض الورقة كامل */
+    body .print-sheet { width: 100% !important; }
+    body .print-table { width: 100% !important; min-width: 1400px !important; }
 </style>
 </head>
 <body>
