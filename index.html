@@ -2389,6 +2389,7 @@ body.sidebar-collapsed .icon-btn {
                   <div class="field" style="margin:0;"><label>المبلغ المتبقي</label><div class="finance-result-box rem" id="cRemainingBox"><span class="val" id="cRemainingDisplay">0</span></div></div>
                 </div>
                 <div class="finance-alert" id="cFinanceAlert"></div>
+                <div id="cFinanceBreakdown" style="font-weight:700; color:var(--gold-dark); background:var(--gold-soft); border:1px solid var(--gold-border); border-radius:10px; padding:8px 12px; margin-bottom:12px; text-align:center;"></div>
                 <div class="services-box">
                   <div class="services-head">
                     <span class="services-title">خدمات إضافية</span>
@@ -2606,13 +2607,7 @@ body.sidebar-collapsed .icon-btn {
         <div class="field"><label for="groomName">اسم العريس <span class="req">*</span></label><input type="text" class="soft-input" id="groomName" required /></div>
         <div class="field"><label for="brideName">اسم العروس <span class="req">*</span></label><input type="text" class="soft-input" id="brideName" required /></div>
       </div>
-      <div id="extraGroomWrap" class="extra-groom-wrap" style="display:none;">
-        <div class="extra-groom-head"><span>عريس إضافي — نفس اليوم ونفس العقد</span><button type="button" class="close-circle" id="removeExtraGroomBtn" title="حذف العريس الإضافي">✕</button></div>
-        <div class="grid-2" style="margin:0;">
-          <div class="field" style="margin:0;"><label for="groomName2">اسم العريس الثاني</label><input type="text" class="soft-input" id="groomName2" /></div>
-          <div class="field" style="margin:0;" id="brideName2Wrap"><label for="brideName2">اسم عروسه</label><input type="text" class="soft-input" id="brideName2" /></div>
-        </div>
-      </div>
+      <div id="extraPeopleList"></div>
       <div class="field" id="addExtraGroomWrap"><button type="button" class="btn btn-outline btn-sm" id="addExtraGroomBtn">+ عريس إضافي</button></div>
       <div id="babyNameWrap" style="display:none;">
         <div class="field"><label>جنس المولود</label><div class="baby-gender-toggle"><div><input type="radio" name="babyGender" id="babyBoy" value="ذكر" checked /><label for="babyBoy">👶 ذكر</label></div><div><input type="radio" name="babyGender" id="babyGirl" value="أنثى" /><label for="babyGirl">👧 أنثى</label></div></div></div>
@@ -3009,10 +3004,10 @@ body.sidebar-collapsed .icon-btn {
         if (t === 'مواليد') return `مولود${b.babyGender === 'أنثى' ? 'ة' : ''}: ${b.groomName || '—'}`;
         if (t === 'إحلال') return b.clientName || 'إحلال';
         if (t === 'تخرج') return `${b.gradGender === 'خريجة' ? 'خريجة' : 'خريج'}: ${b.groomName || '—'}`;
-        const first = t === 'رجالي' ? (b.groomName || '—') : `${b.groomName || '—'} و ${b.brideName || '—'}`;
-        if (!b.groomName2) return first;
-        const second = t === 'رجالي' ? b.groomName2 : `${b.groomName2} و ${b.brideName2 || '—'}`;
-        return `${first} + ${second}`;
+        const first = t === 'رجالي' || t === 'مواليد' || t === 'تخرج' ? (b.groomName || '—') : `${b.groomName || '—'} و ${b.brideName || '—'}`;
+        const extras = (Array.isArray(b.extraPeople) && b.extraPeople.length ? b.extraPeople : (b.groomName2 ? [{ name: b.groomName2, partner: b.brideName2 }] : []))
+          .map(x => t === 'نسائي' ? `${x.name} و ${x.partner || '—'}` : x.name);
+        return extras.length ? [first, ...extras].join(' + ') : first;
       }
       function getEventTypeBadgeLabel(b) {
         const t = normalizeEventType(b.eventType);
@@ -3059,7 +3054,7 @@ body.sidebar-collapsed .icon-btn {
           if (activeFilter === 'thisMonth' && (arch || !(b.gregorianDate.startsWith(mp) && b.gregorianDate >= today))) return false;
           if (PACKAGE_PRESETS.includes(activeFilter) && b.packageType !== activeFilter) return false;
           if (!q) return true;
-          return [ev, b.clientName, b.clientPhone, b.hallName, b.groomName, b.brideName, b.groomName2, b.brideName2, b.gregorianDate, b.packageType, b.notes, st].join(' ').toLowerCase().includes(q);
+          return [ev, b.clientName, b.clientPhone, b.hallName, b.groomName, b.brideName, ...(b.extraPeople || []).flatMap(x => [x.name, x.partner]), b.gregorianDate, b.packageType, b.notes, st].join(' ').toLowerCase().includes(q);
         }).sort((a, b) => (activeFilter === 'archive' || activeFilter === 'postponed' || activeFilter === 'cancelled') ? b.gregorianDate.localeCompare(a.gregorianDate) : a.gregorianDate.localeCompare(b.gregorianDate));
       }
 
@@ -3117,7 +3112,7 @@ body.sidebar-collapsed .icon-btn {
             <td class="nowrap-cell">${getEventTypeBadgeHtml(b)}</td>
             <td><strong>${escapeHtml(b.clientName)}</strong></td>
             <td class="nowrap-cell" dir="ltr" style="text-align:right;">${escapeHtml(b.clientPhone)}</td>
-            <td>${escapeHtml(b.hallName)}</td><td>${escapeHtml(b.groomName)}${b.groomName2 ? `<div style="color:var(--gold-dark); font-weight:700;">+ ${escapeHtml(b.groomName2)}</div>` : ''}</td><td>${escapeHtml(b.brideName)}${b.brideName2 ? `<div style="color:var(--gold-dark); font-weight:700;">+ ${escapeHtml(b.brideName2)}</div>` : ''}</td>
+            <td>${escapeHtml(b.hallName)}</td><td>${escapeHtml(b.groomName)}${(b.extraPeople || []).map(x => `<div style="color:var(--gold-dark); font-weight:700;">+ ${escapeHtml(x.name)}</div>`).join('')}</td><td>${escapeHtml(b.brideName)}${(b.extraPeople || []).filter(x => x.partner).map(x => `<div style="color:var(--gold-dark); font-weight:700;">+ ${escapeHtml(x.partner)}</div>`).join('')}</td>
             <td class="nowrap-cell">${escapeHtml(b.weekday)}</td>
             <td class="nowrap-cell" dir="ltr" style="text-align:right;">${escapeHtml(b.gregorianDate)}</td>
             <td class="nowrap-cell"><span class="hijri-val">${escapeHtml(getNumericHijriForBooking(b))}</span></td>
@@ -3148,26 +3143,53 @@ body.sidebar-collapsed .icon-btn {
       function updateEventTypeFieldsUI() {
         const t = document.querySelector('input[name="eventType"]:checked')?.value || 'رجالي';
         $('weddingNamesWrap').style.display = (t === 'رجالي' || t === 'نسائي') ? 'grid' : 'none';
-        if ($('addExtraGroomWrap')) $('addExtraGroomWrap').style.display = (t === 'رجالي' || t === 'نسائي') ? 'block' : 'none';
-        if ($('brideName2Wrap')) $('brideName2Wrap').style.display = t === 'نسائي' ? 'block' : 'none';
-        if ($('addExtraGroomBtn')) $('addExtraGroomBtn').textContent = t === 'نسائي' ? '+ عريس وعروس إضافيان' : '+ عريس إضافي';
-        if (t !== 'رجالي' && t !== 'نسائي' && $('extraGroomWrap')) $('extraGroomWrap').style.display = 'none';
+        if ($('addExtraGroomBtn')) $('addExtraGroomBtn').textContent =
+          t === 'نسائي' ? '+ عريس وعروس إضافيان' : t === 'مواليد' ? '+ مولود إضافي' : t === 'تخرج' ? '+ خريج إضافي' : '+ عريس إضافي';
+        renderExtraPeople();
         $('brideName').closest('.field').style.display = t === 'نسائي' ? 'block' : 'none';
         $('babyNameWrap').style.display = t === 'مواليد' ? 'block' : 'none';
         $('gradWrap').style.display = t === 'تخرج' ? 'block' : 'none';
         const gradGender = document.querySelector('input[name="gradGender"]:checked')?.value || 'خريج';
         if ($('graduateNameLabel')) $('graduateNameLabel').textContent = gradGender === 'خريجة' ? 'اسم الخريجة' : 'اسم الخريج';
       }
+      let extraPeople = [];
+      function extraLabels() {
+        const t = document.querySelector('input[name="eventType"]:checked')?.value || 'رجالي';
+        if (t === 'نسائي') return { head: 'عريس وعروس إضافيان — نفس اليوم ونفس العقد', name: 'اسم العريس الإضافي', partner: 'اسم عروسه' };
+        if (t === 'مواليد') return { head: 'مولود إضافي — نفس اليوم', name: 'اسم المولود الإضافي', partner: null };
+        if (t === 'تخرج') return { head: 'خريج إضافي — نفس اليوم', name: 'اسم الخريج الإضافي', partner: null };
+        return { head: 'عريس إضافي — نفس اليوم ونفس العقد', name: 'اسم العريس الإضافي', partner: null };
+      }
+      function renderExtraPeople() {
+        const list = $('extraPeopleList'); if (!list) return;
+        const L = extraLabels();
+        list.innerHTML = extraPeople.map((x, i) => `
+          <div class="extra-groom-wrap">
+            <div class="extra-groom-head"><span>${L.head} (${i + 2})</span><button type="button" class="close-circle" data-extra-del="${i}" title="حذف الإضافة">✕</button></div>
+            <div class="${L.partner ? 'grid-2' : ''}" style="margin:0;">
+              <div class="field" style="margin:0;"><label>${L.name}</label><input type="text" class="soft-input" data-extra-name="${i}" value="${escapeHtml(x.name || '')}" /></div>
+              ${L.partner ? `<div class="field" style="margin:0;"><label>${L.partner}</label><input type="text" class="soft-input" data-extra-partner="${i}" value="${escapeHtml(x.partner || '')}" /></div>` : ''}
+            </div>
+          </div>`).join('');
+      }
       if ($('addExtraGroomBtn')) $('addExtraGroomBtn').addEventListener('click', () => {
-        $('extraGroomWrap').style.display = 'block';
-        $('addExtraGroomWrap').style.display = 'none';
-        $('groomName2').focus();
+        extraPeople.push({ name: '', partner: '' });
+        renderExtraPeople();
+        const inputs = document.querySelectorAll('[data-extra-name]');
+        if (inputs.length) inputs[inputs.length - 1].focus();
       });
-      if ($('removeExtraGroomBtn')) $('removeExtraGroomBtn').addEventListener('click', () => {
-        $('groomName2').value = ''; $('brideName2').value = '';
-        $('extraGroomWrap').style.display = 'none';
-        $('addExtraGroomWrap').style.display = 'block';
-      });
+      if ($('extraPeopleList')) {
+        $('extraPeopleList').addEventListener('input', e => {
+          const d = e.target.dataset;
+          if (d.extraName !== undefined) extraPeople[d.extraName].name = e.target.value;
+          if (d.extraPartner !== undefined) extraPeople[d.extraPartner].partner = e.target.value;
+        });
+        $('extraPeopleList').addEventListener('click', e => {
+          const del = e.target.closest('[data-extra-del]'); if (!del) return;
+          extraPeople.splice(Number(del.dataset.extraDel), 1);
+          renderExtraPeople();
+        });
+      }
       function openDrawer(item = null) {
         if (currentUserRole !== 'admin') return;
         $('bookingForm').reset();
@@ -3180,10 +3202,10 @@ body.sidebar-collapsed .icon-btn {
           $('clientName').value = item.clientName || ''; $('clientPhone').value = item.clientPhone || ''; $('hallName').value = item.hallName || '';
           $('groomName').value = (item.groomName && item.groomName !== '—') ? item.groomName : '';
           $('brideName').value = (item.brideName && item.brideName !== '—') ? item.brideName : '';
-          $('groomName2').value = item.groomName2 || '';
-          $('brideName2').value = item.brideName2 || '';
-          $('extraGroomWrap').style.display = item.groomName2 ? 'block' : 'none';
-          $('addExtraGroomWrap').style.display = item.groomName2 ? 'none' : 'block';
+          extraPeople = Array.isArray(item.extraPeople) && item.extraPeople.length
+            ? item.extraPeople.map(x => ({ name: x.name || '', partner: x.partner || '' }))
+            : (item.groomName2 ? [{ name: item.groomName2, partner: item.brideName2 || '' }] : []);
+          renderExtraPeople();
           $('babyName').value = item.babyName || (normalizeEventType(item.eventType) === 'مواليد' && item.groomName !== '—' ? (item.groomName || '') : '');
           $('graduateName').value = item.graduateName || (normalizeEventType(item.eventType) === 'تخرج' && item.groomName !== '—' ? (item.groomName || '') : '');
           $('gregorianDate').value = item.gregorianDate || getTodayIso(); syncFromGregorian($('gregorianDate').value);
@@ -3192,7 +3214,7 @@ body.sidebar-collapsed .icon-btn {
           $('notes').value = item.notes || '';
         } else {
           $('editId').value = ''; $('drawerHeading').textContent = 'إضافة حجز جديد';
-          $('extraGroomWrap').style.display = 'none'; $('addExtraGroomWrap').style.display = 'block';
+          extraPeople = []; renderExtraPeople();
           $('etMen').checked = true; updateEventTypeFieldsUI();
           $('pkgGold').checked = true; $('customPackageWrap').style.display = 'none';
           $('gregorianDate').value = getTodayIso(); syncFromGregorian($('gregorianDate').value);
@@ -3256,7 +3278,10 @@ body.sidebar-collapsed .icon-btn {
         if (!clientPhone) return fail('أدخل رقم الجوال.', 'clientPhone');
         if (!hallName) return fail('أدخل اسم الصالة / القاعة.', 'hallName');
         if (!parseIsoUtc(iso)) return fail('أدخل تاريخاً ميلادياً صحيحاً (يوم / شهر / سنة).', 'gregDay');
-        let groomName = '—', brideName = '—', groomName2 = '', brideName2 = '';
+        let groomName = '—', brideName = '—';
+        const cleanExtra = extraPeople.map(x => ({ name: (x.name || '').trim(), partner: eventType === 'نسائي' ? (x.partner || '').trim() : '' })).filter(x => x.name || x.partner);
+        if (cleanExtra.some(x => !x.name)) return fail('أدخل اسم الإضافة أو احذف خانته.');
+        const groomName2 = cleanExtra[0]?.name || '', brideName2 = cleanExtra[0]?.partner || '';
         if (eventType === 'رجالي' || eventType === 'نسائي') {
           groomName = $('groomName').value.trim();
           if (!groomName) return fail('أدخل اسم العريس.', 'groomName');
@@ -3264,11 +3289,7 @@ body.sidebar-collapsed .icon-btn {
             brideName = $('brideName').value.trim();
             if (!brideName) return fail('أدخل اسم العروس.', 'brideName');
           }
-          if ($('extraGroomWrap').style.display !== 'none') {
-            groomName2 = $('groomName2').value.trim();
-            brideName2 = eventType === 'نسائي' ? $('brideName2').value.trim() : '';
-            if (!groomName2) return fail('أدخل اسم العريس الثاني أو احذف خانته.', 'groomName2');
-          }
+
         } else if (eventType === 'مواليد') {
           groomName = $('babyName').value.trim() || '—';
         } else if (eventType === 'تخرج') {
@@ -3283,7 +3304,7 @@ body.sidebar-collapsed .icon-btn {
         const bookingStatus = (existing && ALLOWED_STATUSES.has(existing.bookingStatus)) ? existing.bookingStatus : 'نشط';
         const payload = {
           ...(existing || {}),
-          id, clientName, clientPhone, hallName, groomName, brideName, groomName2, brideName2, eventType,
+          id, clientName, clientPhone, hallName, groomName, brideName, groomName2, brideName2, extraPeople: cleanExtra, eventType,
           babyGender: document.querySelector('input[name="babyGender"]:checked')?.value || 'ذكر',
           babyName: $('babyName').value.trim(),
           gradGender: document.querySelector('input[name="gradGender"]:checked')?.value || 'خريج',
@@ -3432,6 +3453,8 @@ body.sidebar-collapsed .icon-btn {
         }
 
         $('cNetDisplay').textContent = fmtMoney(net);
+        if ($('cFinanceBreakdown')) $('cFinanceBreakdown').textContent =
+          `المتفق عليه ${fmtMoney(agreed)} + خدمات إضافية ${fmtMoney(servicesTotal())} − خصم ${fmtMoney(discount)} = الإجمالي الصافي ${fmtMoney(net)} ريال`;
         if ($('cRemainingBox')) $('cRemainingBox').classList.toggle('done', net > 0 && remaining <= 0);
         $('cRemainingDisplay').textContent = fmtMoney(remaining);
         updatePaymentsSummary({ net, paid, remaining });
@@ -3719,7 +3742,7 @@ body.sidebar-collapsed .icon-btn {
         $('cPhone1').value = b.clientPhone || '';
         $('cHallName').value = b.hallName || '';
         $('cPackageName').value = b.packageType || '';
-        $('cCoupleNames').value = [b.groomName, b.brideName, b.groomName2, b.brideName2].filter(x => x && x !== '—').join(' / ');
+        $('cCoupleNames').value = [b.groomName, b.brideName, ...(b.extraPeople || []).flatMap(x => [x.name, x.partner])].filter(x => x && x !== '—').join(' / ');
         if (b.gregorianDate) {
           $('cGregDate').value = b.gregorianDate;
           syncContractFromGregorian(b.gregorianDate);
@@ -4690,7 +4713,7 @@ function exportStatementExcelForContract(cObj = null) {
         if (!source.length) return showToast('لا توجد حجوزات للطباعة.');
         studioRows = source.map((b, i) => ({
           idx: String(i + 1), eventType: getEventTypeBadgeLabel(b), _eventType: b.eventType, _babyGender: b.babyGender, clientName: b.clientName, clientPhone: b.clientPhone,
-          hallName: b.hallName, groomName: b.groomName2 ? `${b.groomName} + ${b.groomName2}` : b.groomName, brideName: b.brideName2 ? `${b.brideName} + ${b.brideName2}` : b.brideName, weekday: b.weekday,
+          hallName: b.hallName, groomName: [b.groomName, ...(b.extraPeople || []).map(x => x.name)].filter(Boolean).join(' + '), brideName: [b.brideName, ...(b.extraPeople || []).map(x => x.partner)].filter(x => x && x !== '—').join(' + ') || b.brideName, weekday: b.weekday,
           gregorianDate: b.gregorianDate, hijriDate: getNumericHijriForBooking(b), packageType: b.packageType,
           notes: b.notes || '—', bookingStatus: b.bookingStatus || (isBookingArchived(b) ? 'منتهي' : 'نشط')
         }));
@@ -5118,8 +5141,8 @@ function exportStatementExcelForContract(cObj = null) {
           'اسم العميل': b.clientName || '',
           'الجوال': b.clientPhone || '',
           'الصالة / القاعة': b.hallName || '',
-          'العريس': b.groomName2 ? `${b.groomName} + ${b.groomName2}` : (b.groomName || ''),
-          'العروس': b.brideName2 ? `${b.brideName} + ${b.brideName2}` : (b.brideName || ''),
+          'العريس': [b.groomName, ...(b.extraPeople || []).map(x => x.name)].filter(Boolean).join(' + '),
+          'العروس': [b.brideName, ...(b.extraPeople || []).map(x => x.partner)].filter(x => x && x !== '—').join(' + '),
           'اليوم': b.weekday || '',
           'الميلادي': b.gregorianDate || '',
           'الهجري': getNumericHijriForBooking(b),
