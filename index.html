@@ -4041,6 +4041,122 @@ body.sidebar-collapsed .icon-btn {
     body .print-table thead th { background: #A9833D !important; color: #FFFDF8 !important; }
     body .print-table { border: 1.5px solid #A9833D !important; }
     body .print-table td { border-bottom: 1px solid #E5D6B8 !important; }
+/* ============================================================
+   تنسيق جدول الحجوزات — استوديو الطباعة + A4 Landscape + PDF
+   ============================================================ */
+.print-sheet {
+  --sheet-accent: #A9833D;
+  --sheet-text: #1C1917;
+  --sheet-weight: 500;
+  background: #FFFFFF;
+  color: var(--sheet-text);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+  overflow-x: auto;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+  font-weight: var(--sheet-weight, 500);
+  color: var(--sheet-text, #1C1917);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.print-table thead th {
+  background: var(--sheet-accent, #A9833D) !important;
+  color: #FFFDF8 !important;
+  font-weight: 700;
+  text-align: right;
+  padding: 7px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.print-table tbody td {
+  padding: 6px 5px;
+  border: 1px solid #E5D6B8;
+  vertical-align: middle;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-align: right;
+}
+
+.print-table.striped tbody tr:nth-child(even):not(.row-tinted) {
+  background: #FAF6EE !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+/* مقاسات أعمدة متوازنة على ورقة A4 بالعرض */
+.print-table th[data-key="idx"], .print-table td[data-key="idx"] { width: 3%; text-align: center; }
+.print-table th[data-key="eventType"], .print-table td[data-key="eventType"] { width: 8%; white-space: nowrap; }
+.print-table th[data-key="clientName"], .print-table td[data-key="clientName"] { width: 12%; }
+.print-table th[data-key="clientPhone"], .print-table td[data-key="clientPhone"] { width: 9%; direction: ltr; text-align: right; white-space: nowrap; }
+.print-table th[data-key="hallName"], .print-table td[data-key="hallName"] { width: 10%; }
+.print-table th[data-key="groomName"], .print-table td[data-key="groomName"] { width: 9%; }
+.print-table th[data-key="brideName"], .print-table td[data-key="brideName"] { width: 8%; }
+.print-table th[data-key="weekday"], .print-table td[data-key="weekday"] { width: 6%; white-space: nowrap; }
+.print-table th[data-key="gregorianDate"], .print-table td[data-key="gregorianDate"] { width: 8%; direction: ltr; text-align: right; white-space: nowrap; }
+.print-table th[data-key="hijriDate"], .print-table td[data-key="hijriDate"] { width: 8%; direction: rtl; white-space: nowrap; }
+.print-table th[data-key="packageType"], .print-table td[data-key="packageType"] { width: 5%; white-space: nowrap; }
+.print-table th[data-key="notes"], .print-table td[data-key="notes"] { width: 10%; }
+.print-table th[data-key="bookingStatus"], .print-table td[data-key="bookingStatus"] { width: 4%; white-space: nowrap; text-align: center; }
+
+.print-table .event-badge {
+  font-size: 9.5px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+/* طباعة المتصفح A4 بالعرض */
+@media print {
+  body:not(.printing-contract) .print-sheet {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body:not(.printing-contract) .print-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    font-size: 10px !important;
+  }
+  body:not(.printing-contract) .print-table thead { display: table-header-group; }
+  body:not(.printing-contract) .print-table tr { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* عند التصدير لـ PDF عبر html2canvas */
+.pdf-render-area .print-sheet {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.pdf-render-area .print-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  font-size: 10.5px !important;
+}
+
 </style>
 </head>
 <body>
