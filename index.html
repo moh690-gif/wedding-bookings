@@ -4091,6 +4091,13 @@ body.sidebar-collapsed .icon-btn {
     body .print-table th, body .print-table td { border: none !important; }
     body .print-table tbody tr:nth-child(even) { background: #FAF6EE !important; }
     body .print-table thead th { background: #A9833D !important; color: #FFFDF8 !important; }
+
+    /* كلام ما يتكسر نهائيًا + فراغ بسيط من الجهتين */
+    body .print-table th, body .print-table td {
+      white-space: nowrap !important; word-break: normal !important; overflow-wrap: normal !important;
+      padding: 6px 3px !important;
+    }
+    body .print-table td[data-key="notes"] { white-space: normal !important; word-break: break-word !important; }
 </style>
 </head>
 <body>
