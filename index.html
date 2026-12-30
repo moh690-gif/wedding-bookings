@@ -2718,19 +2718,15 @@ body.sidebar-collapsed .icon-btn {
           <div class="studio-group">
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;"><input type="checkbox" id="stripedToggle" checked />تظليل متناوب</label>
             <select id="printFontWeight" class="soft-input" title="سُمك الخط" style="width:auto; padding:5px 12px; font-size:0.78rem;">
-              <option value="400">سُمك الخط: عادي (400)</option>
               <option value="500" selected>سُمك الخط: متوسط (500)</option>
               <option value="600">سُمك الخط: شبه عريض (600)</option>
-              <option value="700">سُمك الخط: عريض (700)</option>
-            </select>
+              </select>
             <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem;">لون الخط: <input type="color" id="printTextColor" value="#1C1917" style="width:26px;height:22px;border:1px solid var(--line-strong);border-radius:4px;cursor:pointer;" /></label>
             <select id="printFontSize" class="soft-input" style="width:auto; padding:5px 12px; font-size:0.78rem;">
-              <option value="9px">خط صغير</option>
               <option value="10px">خط متوسط</option>
               <option value="11px" selected>خط كبير</option>
               <option value="12px">خط أكبر</option>
-              <option value="13px">خط للتعليق</option>
-            </select>
+              </select>
           </div>
         </div>
         <div class="studio-row"><div class="studio-group" style="width:100%;"><span class="studio-label">الأعمدة:</span><div class="studio-group" id="colTogglesWrap"></div></div></div>
@@ -4107,6 +4103,10 @@ body.sidebar-collapsed .icon-btn {
     body .print-sheet { overflow-x: auto !important; }
     body .print-table { width: max-content !important; min-width: max-content !important; }
     body .print-table td, body .print-table th { min-width: 0 !important; }
+
+    /* صفوف مضغوطة بدون مساحة زايدة */
+    body .print-table td, body .print-table th { padding: 4px 3px !important; }
+    body .print-table td[data-key="notes"] { max-height: 64px !important; overflow: hidden !important; }
 </style>
 </head>
 <body>
