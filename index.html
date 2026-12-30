@@ -384,7 +384,7 @@
     .pdf-render-area .no-print { display: none !important; }
     .pdf-render-area .print-sheet { width: 100%; box-shadow: none; border: none; margin: 0; }
     @media print { .print-sheet { width: 100% !important; box-shadow: none !important; border: none !important; margin: 0 !important; } }
-    .print-table td, .print-table th { padding: 5px 4px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-word; line-height: 1.45; }
+    .print-table td, .print-table th { padding: 5px 4px !important; white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.45; }
     .print-table { table-layout: fixed; width: 100%; }
     .print-table td[data-key="clientPhone"], .print-table td[data-key="gregorianDate"], .print-table td[data-key="hijriDate"] { direction: ltr; word-break: break-all; }
     .print-table .event-badge { white-space: normal; text-align: center; }
@@ -535,7 +535,7 @@
     .sheet-meta-right { position: absolute; left: 0; bottom: 8px; font-size: 0.72rem; color: var(--ink-muted); }
     .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
     .print-table th { background: var(--sheet-accent); color: #FFFFFF; font-weight: 600; text-align: right; padding: 7px 5px; border: 1px solid rgba(0, 0, 0, 0.14); }
-    .print-table td { padding: 8px 5px; border: 1px solid #C9B995; border-bottom: 1.5px solid #A9833D; color: var(--sheet-text, #1C1917); white-space: normal; overflow: visible; text-overflow: clip; word-break: break-word; }
+    .print-table td { padding: 8px 5px; border: 1px solid #C9B995; border-bottom: 1.5px solid #A9833D; color: var(--sheet-text, #1C1917); white-space: nowrap; overflow: visible; text-overflow: clip; }
     .print-table.striped tbody tr:nth-child(even):not(.row-tinted) { background: #FAF8F5; }
     .sheet-footer { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #D5CFC5; display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-muted); }
 
@@ -752,10 +752,9 @@
   }
   body:not(.printing-contract) .print-table td,
   body:not(.printing-contract) .print-table th {
-    white-space: normal !important;
+    white-space: nowrap !important;
     overflow: visible !important;
     text-overflow: clip !important;
-    word-break: break-word;
   }
   body:not(.printing-contract) .print-table th,
   body:not(.printing-contract) .print-table td {
@@ -2865,19 +2864,19 @@ body.sidebar-collapsed .icon-btn {
       ];
 
       const PRINT_COLUMNS = [
-        { key: 'idx', label: '#', visible: true, w: '3%' },
-        { key: 'eventType', label: 'النوع', visible: true, w: '9%' },
+        { key: 'idx', label: '#', visible: true, w: '2%' },
+        { key: 'eventType', label: 'النوع', visible: true, w: '8%' },
         { key: 'clientName', label: 'اسم العميل', visible: true, w: '15%' },
-        { key: 'clientPhone', label: 'الجوال', visible: true, w: '9%' },
-        { key: 'hallName', label: 'القاعة', visible: true, w: '11%' },
-        { key: 'groomName', label: 'العريس', visible: true, w: '8%' },
-        { key: 'brideName', label: 'العروس', visible: true, w: '7%' },
-        { key: 'weekday', label: 'اليوم', visible: true, w: '5%' },
-        { key: 'gregorianDate', label: 'الميلادي', visible: true, w: '7%' },
-        { key: 'hijriDate', label: 'الهجري', visible: true, w: '8%' },
-        { key: 'packageType', label: 'البكج', visible: true, w: '5%' },
-        { key: 'notes', label: 'الملاحظات', visible: true, w: '9%' },
-        { key: 'bookingStatus', label: 'الحالة', visible: true, w: '4%' }
+        { key: 'clientPhone', label: 'الجوال', visible: true, w: '11%' },
+        { key: 'hallName', label: 'القاعة', visible: true, w: '12%' },
+        { key: 'groomName', label: 'العريس', visible: true, w: '10%' },
+        { key: 'brideName', label: 'العروس', visible: true, w: '9%' },
+        { key: 'weekday', label: 'اليوم', visible: true, w: '4%' },
+        { key: 'gregorianDate', label: 'الميلادي', visible: true, w: '8%' },
+        { key: 'hijriDate', label: 'الهجري', visible: true, w: '9%' },
+        { key: 'packageType', label: 'البكج', visible: true, w: '4%' },
+        { key: 'notes', label: 'الملاحظات', visible: true, w: '5%' },
+        { key: 'bookingStatus', label: 'الحالة', visible: true, w: '3%' }
       ];
 
       const hijriNumFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' });
