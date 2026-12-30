@@ -385,7 +385,9 @@
     .pdf-render-area .print-sheet { width: 100%; box-shadow: none; border: none; margin: 0; }
     @media print { .print-sheet { width: 100% !important; box-shadow: none !important; border: none !important; margin: 0 !important; } }
     .print-table td, .print-table th { padding: 5px 4px !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; word-break: break-word; line-height: 1.45; }
-    .print-table td[data-key="clientPhone"], .print-table td[data-key="gregorianDate"], .print-table td[data-key="hijriDate"] { white-space: nowrap !important; direction: ltr; }
+    .print-table { table-layout: fixed; width: 100%; }
+    .print-table td[data-key="clientPhone"], .print-table td[data-key="gregorianDate"], .print-table td[data-key="hijriDate"] { direction: ltr; word-break: break-all; }
+    .print-table .event-badge { white-space: normal; text-align: center; }
     .cp-services th:nth-child(1), .cp-services td:nth-child(1) { width: 6%; }
     .cp-services th:nth-child(2), .cp-services td:nth-child(2) { width: 32%; }
     .cp-services th:nth-child(3), .cp-services td:nth-child(3) { width: 10%; }
