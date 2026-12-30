@@ -382,6 +382,14 @@
     .service-row label { font-size: 0.72rem; }
     @media (max-width: 768px) { .service-row { grid-template-columns: 1fr 1fr; } }
     .pdf-render-area .no-print { display: none !important; }
+    .pdf-render-area .print-sheet { width: 100%; box-shadow: none; border: none; margin: 0; }
+    .print-table td[data-key="groomName"], .print-table td[data-key="brideName"] { white-space: normal; overflow: visible; text-overflow: clip; word-break: break-word; line-height: 1.45; }
+    .cp-services th:nth-child(1), .cp-services td:nth-child(1) { width: 6%; }
+    .cp-services th:nth-child(2), .cp-services td:nth-child(2) { width: 32%; }
+    .cp-services th:nth-child(3), .cp-services td:nth-child(3) { width: 10%; }
+    .cp-services th:nth-child(4), .cp-services td:nth-child(4) { width: 15%; }
+    .cp-services th:nth-child(5), .cp-services td:nth-child(5) { width: 16%; }
+    .cp-services th:nth-child(6), .cp-services td:nth-child(6) { width: 21%; }
     .m-client-name { font-size: 1.08rem; font-weight: 800; color: var(--ink); line-height: 1.35; }
     .m-couple-names { font-size: 0.86rem; font-weight: 600; color: var(--gold-dark); margin-top: 2px; line-height: 1.4; }
     .m-date-strip { background: var(--field-bg); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 3px; }
@@ -2602,7 +2610,7 @@ body.sidebar-collapsed .icon-btn {
         <div class="extra-groom-head"><span>عريس إضافي — نفس اليوم ونفس العقد</span><button type="button" class="close-circle" id="removeExtraGroomBtn" title="حذف العريس الإضافي">✕</button></div>
         <div class="grid-2" style="margin:0;">
           <div class="field" style="margin:0;"><label for="groomName2">اسم العريس الثاني</label><input type="text" class="soft-input" id="groomName2" /></div>
-          <div class="field" style="margin:0;"><label for="brideName2">اسم عروسه</label><input type="text" class="soft-input" id="brideName2" /></div>
+          <div class="field" style="margin:0;" id="brideName2Wrap"><label for="brideName2">اسم عروسه</label><input type="text" class="soft-input" id="brideName2" /></div>
         </div>
       </div>
       <div class="field" id="addExtraGroomWrap"><button type="button" class="btn btn-outline btn-sm" id="addExtraGroomBtn">+ عريس إضافي</button></div>
@@ -3141,6 +3149,8 @@ body.sidebar-collapsed .icon-btn {
         const t = document.querySelector('input[name="eventType"]:checked')?.value || 'رجالي';
         $('weddingNamesWrap').style.display = (t === 'رجالي' || t === 'نسائي') ? 'grid' : 'none';
         if ($('addExtraGroomWrap')) $('addExtraGroomWrap').style.display = (t === 'رجالي' || t === 'نسائي') ? 'block' : 'none';
+        if ($('brideName2Wrap')) $('brideName2Wrap').style.display = t === 'نسائي' ? 'block' : 'none';
+        if ($('addExtraGroomBtn')) $('addExtraGroomBtn').textContent = t === 'نسائي' ? '+ عريس وعروس إضافيان' : '+ عريس إضافي';
         if (t !== 'رجالي' && t !== 'نسائي' && $('extraGroomWrap')) $('extraGroomWrap').style.display = 'none';
         $('brideName').closest('.field').style.display = t === 'نسائي' ? 'block' : 'none';
         $('babyNameWrap').style.display = t === 'مواليد' ? 'block' : 'none';
@@ -3256,7 +3266,7 @@ body.sidebar-collapsed .icon-btn {
           }
           if ($('extraGroomWrap').style.display !== 'none') {
             groomName2 = $('groomName2').value.trim();
-            brideName2 = $('brideName2').value.trim();
+            brideName2 = eventType === 'نسائي' ? $('brideName2').value.trim() : '';
             if (!groomName2) return fail('أدخل اسم العريس الثاني أو احذف خانته.', 'groomName2');
           }
         } else if (eventType === 'مواليد') {
@@ -3823,7 +3833,7 @@ body.sidebar-collapsed .icon-btn {
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
             <tr><td>${fmtMoney(agreed)} ريال</td><td>${fmtMoney(discount)} ريال</td><td class="cp-net">${fmtMoney(net)} ريال</td><td style="color:#1D6E55;">${fmtMoney(paid)} ريال</td><td style="color:${remaining > 0 ? '#B91C1C' : '#1D6E55'};">${fmtMoney(remaining)} ريال</td></tr>
           </table>
-          ${(currentContractServices).length ? `<table class="cp-grid cp-items"><thead><tr><th style="text-align:center;">م</th><th>خدمات إضافية</th><th style="text-align:center;">الكمية</th><th>السعر</th><th>الإجمالي</th><th>ملاحظات</th></tr></thead><tbody>${(currentContractServices).map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${escapeHtml(s.name||'—')}</td><td style="text-align:center;">${Number(s.qty)||0}</td><td>${fmtMoney(s.price)} ريال</td><td>${fmtMoney((Number(s.qty)||0)*(Number(s.price)||0))} ريال</td><td>${escapeHtml(s.note||'—')}</td></tr>`).join('')}</tbody></table>` : ''}
+          ${(currentContractServices).length ? `<table class="cp-grid cp-services"><thead><tr><th style="text-align:center;">م</th><th>خدمات إضافية</th><th style="text-align:center;">الكمية</th><th>السعر</th><th>الإجمالي</th><th>ملاحظات</th></tr></thead><tbody>${(currentContractServices).map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${escapeHtml(s.name||'—')}</td><td style="text-align:center;">${Number(s.qty)||0}</td><td>${fmtMoney(s.price)} ريال</td><td>${fmtMoney((Number(s.qty)||0)*(Number(s.price)||0))} ريال</td><td>${escapeHtml(s.note||'—')}</td></tr>`).join('')}</tbody></table>` : ''}
           <table class="cp-grid cp-items">
             <thead><tr><th style="text-align:center;">م</th><th>البيان</th><th style="text-align:center;">العدد</th><th>ملاحظات</th></tr></thead>
             <tbody>${rowsHtml || '<tr><td colspan="4" style="text-align:center;">لا توجد بنود إضافية</td></tr>'}</tbody>
@@ -3910,7 +3920,7 @@ body.sidebar-collapsed .icon-btn {
             <tr><th>المبلغ المتفق عليه</th><th>خصم مباشر</th><th>الإجمالي الصافي</th><th>الواصل</th><th>المبلغ المتبقي</th></tr>
             <tr><td>${fmtMoney(data.agreed)} ريال</td><td>${fmtMoney(data.discount)} ريال</td><td class="cp-net">${fmtMoney(data.net)} ريال</td><td style="color:#1D6E55;">${fmtMoney(data.paid)} ريال</td><td style="color:${data.remaining > 0 ? '#B91C1C' : '#1D6E55'};">${fmtMoney(data.remaining)} ريال</td></tr>
           </table>
-          ${((data.services || [])).length ? `<table class="cp-grid cp-items"><thead><tr><th style="text-align:center;">م</th><th>خدمات إضافية</th><th style="text-align:center;">الكمية</th><th>السعر</th><th>الإجمالي</th><th>ملاحظات</th></tr></thead><tbody>${((data.services || [])).map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${escapeHtml(s.name||'—')}</td><td style="text-align:center;">${Number(s.qty)||0}</td><td>${fmtMoney(s.price)} ريال</td><td>${fmtMoney((Number(s.qty)||0)*(Number(s.price)||0))} ريال</td><td>${escapeHtml(s.note||'—')}</td></tr>`).join('')}</tbody></table>` : ''}
+          ${((data.services || [])).length ? `<table class="cp-grid cp-services"><thead><tr><th style="text-align:center;">م</th><th>خدمات إضافية</th><th style="text-align:center;">الكمية</th><th>السعر</th><th>الإجمالي</th><th>ملاحظات</th></tr></thead><tbody>${((data.services || [])).map((s,i)=>`<tr><td style="text-align:center;">${i+1}</td><td>${escapeHtml(s.name||'—')}</td><td style="text-align:center;">${Number(s.qty)||0}</td><td>${fmtMoney(s.price)} ريال</td><td>${fmtMoney((Number(s.qty)||0)*(Number(s.price)||0))} ريال</td><td>${escapeHtml(s.note||'—')}</td></tr>`).join('')}</tbody></table>` : ''}
           <table class="cp-grid cp-payments">
             <thead><tr><th style="width:40px;text-align:center;">#</th><th>المبلغ</th><th>طريقة الدفع</th><th>التاريخ والوقت</th><th>ملاحظات / مرجع</th><th>المتبقي بعدها</th></tr></thead>
             <tbody>${payRows}</tbody>
@@ -4017,6 +4027,7 @@ body.sidebar-collapsed .icon-btn {
         const bodies = Array.isArray(bodyHtml) ? bodyHtml : [bodyHtml];
         const holder = document.createElement('div');
         holder.className = 'pdf-render-area';
+        if (orientation === 'landscape') { holder.style.width = '1123px'; holder.style.padding = '26px 30px'; }
         document.body.appendChild(holder);
         try {
           const { jsPDF } = window.jspdf;
