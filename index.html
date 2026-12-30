@@ -315,8 +315,6 @@
     .selection-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .event-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
-    .print-table .event-badge { font-size: 0.68rem; padding: 2px 7px; max-width: 100%; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-    .print-table td[data-key="eventType"] { text-align: center; white-space: nowrap; }
     .event-men { background: linear-gradient(135deg, #FEF9C3 0%, #FDE047 100%); color: #991B1B; border: 1px solid #EAB308; box-shadow: 0 1px 2px rgba(234, 179, 8, 0.25); }
     .event-women { background: var(--women-bg); color: var(--women-ink); border: 1px solid var(--women-border); }
     .event-baby-boy { background: var(--baby-boy-bg); color: var(--baby-boy-ink); border: 1px solid var(--baby-boy-border); }
@@ -383,37 +381,20 @@
     @media (max-width: 768px) { .service-row { grid-template-columns: 1fr 1fr; } }
     .pdf-render-area .no-print { display: none !important; }
     /* مقاس أوتوماتيك على قد المحتوى */
-    .print-table { width: max-content !important; min-width: 100% !important; }
-    .print-sheet { width: 100%; }
-    @media print { .print-table { width: 100% !important; } }
 
     /* أعمدة على قد الكلام بالعرض */
-    .print-table { table-layout: auto !important; width: 100% !important; }
-    .print-table th, .print-table td { white-space: nowrap !important; overflow: visible !important; word-break: normal !important; overflow-wrap: normal !important; }
-    .print-table td[data-key="notes"], .print-table th[data-key="notes"] {
       white-space: normal !important; overflow: hidden !important; word-break: break-word !important;
       min-width: 170px; max-width: 240px;
     }
-    .print-sheet { overflow-x: auto; }
 
     /* جدول الطباعة وPDF — بناء احترافي ثابت */
-    .print-table { table-layout: fixed !important; width: 100% !important; border-collapse: collapse; }
-    .print-table th, .print-table td {
       white-space: normal !important; overflow: hidden !important; text-overflow: clip !important;
       word-break: break-word !important; overflow-wrap: anywhere !important;
       vertical-align: middle; line-height: 1.4;
     }
-    .print-table td[data-key="clientPhone"], .print-table td[data-key="gregorianDate"], .print-table td[data-key="hijriDate"] {
       direction: ltr; word-break: break-all !important;
     }
-    .print-table .event-badge { white-space: normal !important; max-width: 100%; }
 
-    .pdf-render-area .print-sheet { width: 100%; box-shadow: none; border: none; margin: 0; }
-    @media print { .print-sheet { width: 100% !important; box-shadow: none !important; border: none !important; margin: 0 !important; } }
-    .print-table td, .print-table th { padding: 5px 4px !important; white-space: normal !important; overflow: hidden !important; text-overflow: clip !important; line-height: 1.45; }
-    .print-table { table-layout: fixed; width: 100%; }
-    .print-table td[data-key="clientPhone"], .print-table td[data-key="gregorianDate"], .print-table td[data-key="hijriDate"] { direction: ltr; word-break: break-all; }
-    .print-table .event-badge { white-space: normal; text-align: center; }
     .cp-services th:nth-child(1), .cp-services td:nth-child(1) { width: 6%; }
     .cp-services th:nth-child(2), .cp-services td:nth-child(2) { width: 32%; }
     .cp-services th:nth-child(3), .cp-services td:nth-child(3) { width: 10%; }
@@ -554,15 +535,10 @@
     .color-swatch.active { box-shadow: 0 0 0 2px var(--espresso); }
     .col-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line-strong); font-size: 0.76rem; cursor: pointer; }
     .studio-canvas { padding: 16px; overflow-y: auto; flex: 1; }
-    .print-sheet { background: #FFFFFF; border: 1px solid #DFD8CC; border-radius: 10px; padding: 18px 20px; --sheet-accent: #8D6A2B; }
     .sheet-header { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--sheet-accent); }
     .sheet-title-edit { font-size: 1.7rem; font-weight: 700; color: var(--espresso); outline: none; }
     .sheet-sub-edit { font-size: 0.96rem; color: var(--ink-muted); outline: none; }
     .sheet-meta-right { position: absolute; left: 0; bottom: 8px; font-size: 0.72rem; color: var(--ink-muted); }
-    .print-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.8rem; }
-    .print-table th { background: var(--sheet-accent); color: #FFFFFF; font-weight: 600; text-align: right; padding: 7px 5px; border: 1px solid rgba(0, 0, 0, 0.14); }
-    .print-table td { padding: 8px 5px; border: 1px solid #C9B995; border-bottom: 1.5px solid #A9833D; color: var(--sheet-text, #1C1917); white-space: normal; overflow: hidden; text-overflow: clip; }
-    .print-table.striped tbody tr:nth-child(even):not(.row-tinted) { background: #FAF8F5; }
     .sheet-footer { margin-top: 12px; padding-top: 8px; border-top: 1px dashed #D5CFC5; display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--ink-muted); }
 
     #contractPrintArea { display: none; }
@@ -675,7 +651,6 @@
         overflow: visible !important;
         padding: 0 !important;
       }
-      body:not(.printing-contract) .print-sheet {
         position: static !important;
         display: block !important;
         border: none !important;
@@ -685,16 +660,10 @@
         height: auto !important;
         overflow: visible !important;
       }
-      body:not(.printing-contract) .print-table {
         width: 100% !important;
         table-layout: auto !important;
         border-collapse: collapse !important;
       }
-      body:not(.printing-contract) .print-table thead { display: table-header-group !important; }
-      body:not(.printing-contract) .print-table tr { break-inside: avoid !important; page-break-inside: avoid !important; }
-      body:not(.printing-contract) .print-table th,
-      body:not(.printing-contract) .print-table td,
-      body:not(.printing-contract) .print-table tr {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
         color-adjust: exact !important;
@@ -724,7 +693,6 @@
       }
 
   
-      .print-table.is-bold td, .print-table.is-bold th { font-weight: 700 !important; }
 
   
       input, select, textarea, .metric-num, .hijri-val, .date-summary, .excel-table td, .sheet-meta-right {
@@ -746,48 +714,30 @@
       }
       .en-date-wrap:focus-within .en-date-display { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(169,131,61,0.14); }
       .num-en-input { font-family: 'IBM Plex Sans Arabic', sans-serif !important; font-variant-numeric: tabular-nums lining-nums !important; font-weight: 600; color: #7C4A21; }
-      .print-table td, .print-table th { font-weight: var(--sheet-weight, 500) !important; }
-      .print-table thead th { font-weight: 700 !important; }
 
   
 /* ضبط أعمدة الطباعة ومنع انكسار الجوال والتواريخ */
-.print-table td[data-key="clientPhone"],
-.print-table td[data-key="gregorianDate"],
-.print-table td[data-key="hijriDate"],
-.print-table td[data-key="weekday"],
-.print-table td[data-key="bookingStatus"],
-.print-table td[data-key="packageType"],
-.print-table td[data-key="idx"] {
   white-space: nowrap !important;
 }
-.print-table td[data-key="clientPhone"],
-.print-table td[data-key="gregorianDate"] {
   direction: ltr !important;
   unicode-bidi: isolate !important;
   text-align: right !important;
 }
-.print-table td[data-key="hijriDate"] {
   direction: rtl !important;
   unicode-bidi: isolate !important;
   text-align: right !important;
 }
 @media print {
-  body:not(.printing-contract) .print-table {
     table-layout: fixed !important;
     width: 100% !important;
   }
-  body:not(.printing-contract) .print-table td,
-  body:not(.printing-contract) .print-table th {
     white-space: normal !important;
     overflow: hidden !important;
     text-overflow: clip !important;
   }
-  body:not(.printing-contract) .print-table th,
-  body:not(.printing-contract) .print-table td {
     padding: 7px 6px !important;
     line-height: 1.5 !important;
   }
-  body:not(.printing-contract) .print-table td {
     border: 1px solid #C9B995 !important;
     border-bottom: 1.5px solid #A9833D !important;
   }
@@ -4064,55 +4014,47 @@ body.sidebar-collapsed .icon-btn {
   @media print { body { background: #FFFFFF; padding: 0; } .sheet { border: none; border-radius: 0; max-width: none; padding: 4px; } .toolbar { display: none; } }
 
     /* ===== جدول الطباعة وPDF — القاعدة الأخيرة الحاكمة ===== */
-    body .print-sheet { overflow-x: auto !important; }
-    body .print-table { table-layout: auto !important; width: max-content !important; min-width: 100% !important; border-collapse: collapse !important; }
-    body .print-table th, body .print-table td {
       white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important;
       word-break: normal !important; overflow-wrap: normal !important; vertical-align: middle !important;
     }
-    body .print-table td[data-key="notes"], body .print-table th[data-key="notes"] {
       white-space: normal !important; overflow: hidden !important; word-break: break-word !important;
       min-width: 180px !important; max-width: 260px !important;
     }
-    body .print-table .event-badge { white-space: nowrap !important; }
     @media print {
-      body:not(.printing-contract) .print-table { width: 100% !important; table-layout: auto !important; }
-      body:not(.printing-contract) .print-table th, body:not(.printing-contract) .print-table td {
         white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important;
       }
-      body:not(.printing-contract) .print-table td[data-key="notes"] {
         white-space: normal !important; overflow: hidden !important; word-break: break-word !important;
       }
     }
 
     /* بدون خطوط مسببة للتكسير — بديلها تظليل صفوف */
-    body .print-table th, body .print-table td { border: none !important; }
-    body .print-table tbody tr:nth-child(even) { background: #FAF6EE !important; }
-    body .print-table thead th { background: #A9833D !important; color: #FFFDF8 !important; }
 
     /* كلام ما يتكسر نهائيًا + فراغ بسيط من الجهتين */
-    body .print-table th, body .print-table td {
       white-space: nowrap !important; word-break: normal !important; overflow-wrap: normal !important;
       padding: 6px 3px !important;
     }
-    body .print-table td[data-key="notes"] { white-space: normal !important; word-break: break-word !important; }
 
     /* حد أدنى لكل عمود يمنع التكسير */
-    body .print-table td, body .print-table th { min-width: max-content !important; }
-    body .print-table td[data-key="notes"] { min-width: 180px !important; }
 
     /* الجدول يتمدد على قد أطول سطر */
-    body .print-sheet { overflow-x: auto !important; }
-    body .print-table { width: max-content !important; min-width: max-content !important; }
-    body .print-table td, body .print-table th { min-width: 0 !important; }
 
     /* صفوف مضغوطة بدون مساحة زايدة */
-    body .print-table td, body .print-table th { padding: 4px 3px !important; }
-    body .print-table td[data-key="notes"] { max-height: 64px !important; overflow: hidden !important; }
 
     /* جدول عريض بعرض الورقة كامل */
-    body .print-sheet { width: 100% !important; }
-    body .print-table { width: 100% !important; min-width: 1400px !important; }
+
+    /* ===== جدول الطباعة وPDF — بناء جديد نظيف ===== */
+    .print-sheet { width: 100%; overflow-x: auto; background: #fff; }
+    .print-table { width: 100%; min-width: 1500px; border-collapse: collapse; table-layout: auto; }
+    .print-table th { background: #A9833D; color: #FFFDF8; padding: 7px 6px; white-space: nowrap; text-align: right; }
+    .print-table td { padding: 6px; white-space: nowrap; vertical-align: middle; }
+    .print-table tbody tr:nth-child(even) { background: #FAF6EE; }
+    .print-table td[data-key="notes"] { white-space: normal; word-break: break-word; min-width: 180px; max-width: 260px; }
+    .print-table .event-badge { white-space: nowrap; }
+    @media print {
+      body:not(.printing-contract) .print-table { width: 100%; min-width: 0; }
+      body:not(.printing-contract) .print-table th, body:not(.printing-contract) .print-table td { white-space: nowrap; }
+      body:not(.printing-contract) .print-table td[data-key="notes"] { white-space: normal; word-break: break-word; }
+    }
 </style>
 </head>
 <body>
